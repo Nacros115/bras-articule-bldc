@@ -1,0 +1,41 @@
+{
+ "rapport_1etage": 5.0,
+ "rapport_2etages": 25.0,
+ "H": 117.7,
+ "L1": 100.0,
+ "L2": 100.0,
+ "D": -16.299999999999997,
+ "outil_depuis_centre_poignet": 246.44200507313127,
+ "actionneurs": [
+  {
+   "moteur": "5010",
+   "etages": 1,
+   "rapport": 5.0,
+   "longueur": 70.7
+  },
+  {
+   "moteur": "5010",
+   "etages": 2,
+   "rapport": 25.0,
+   "longueur": 87.2
+  },
+  {
+   "moteur": "2206",
+   "etages": 2,
+   "rapport": 25.0,
+   "longueur": 82.5
+  },
+  {
+   "moteur": "2804",
+   "etages": 2,
+   "rapport": 25.0,
+   "longueur": 83.5
+  },
+  {
+   "moteur": "2804",
+   "etages": 1,
+   "rapport": 5.0,
+   "longueur": 67.0
+  }
+ ]
+}
