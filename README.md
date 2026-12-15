@@ -57,6 +57,11 @@ couronne fixe de 48 dents : 5:1 par étage. Bras 100 mm + 100 mm, axe d'épaule 
 | Fichier | Changement |
 |---|---|
 | `carter_moteur_5010` | alésage Ø52 ouvert jusqu'en haut, 5 tirants traversants sur écrous M3 pris dans le plancher |
+| `carter_moteur_5010` (15/12) | trous du stator pour **vis CHC M3** (lamage Ø6,2 de 1 mm) au lieu de têtes fraisées |
+| `entretoise_carter_5010_6/7/8/10/12mm` | **le vrai FlyCat est plus haut que prévu** : anneau entre carter et couronne (6 trous de tirants) |
+| `carter_moteur_5010_plus6/7/8/10/12mm` | alternative à l'entretoise : carter dont la chambre moteur est plus profonde d'autant |
+| `adaptateur_rotor_5010` | doigt hexagonal allongé de 2 mm (à monter avec `solaire_entree` v2) |
+| `solaire_entree` | v2 : alésage hexagonal plus profond (jusqu'à 7,5 mm). Compatible avec tous les adaptateurs |
 | `adaptateur_rotor_5010` | 2 vis T-Mount à 12 mm, dégagement des têtes M3 |
 | `porte_aimant_arbre_4mm_5010` | capuchon emmanché sur l'arbre plein Ø4, aimant 6×4 dans la poche |
 | `porte_aimant_alesage_3.4_MiToot_2204_2206_teton+0.2` | téton 3,45 mm si la version normale est lâche |
@@ -202,9 +207,16 @@ Collez une étiquette J1 / J2 / J3 sur chaque carter dès l'étape 1 : les trois
 > | Tirants | **5 × M3×50** + 5 écrous M3 | **5 × M3×65** (ou tige filetée M3) + 5 écrous M3 |
 > | Inserts M3 | 8 (4 fixation + 4 bride) | 8 |
 >
+> - **Hauteur du FlyCat** : il est plus haut que la cote du plan générique. Posez tout à sec (moteur + adaptateur +
+>   solaire + couronne) et mesurez l'espace entre le carter et la couronne : imprimez l'**entretoise** de l'épaisseur
+>   juste au-dessus (6, 7, 8, 10 ou 12 mm), ou le **carter allongé** `carter_moteur_5010_plusXmm` correspondant.
+>   Les tirants s'allongent d'autant (ex. 10 mm : M3×60 pour J1, M3×75 ou tige filetée pour J2), et la hauteur
+>   d'épaule `ARM_H` du firmware augmente aussi d'autant (J1) : corrigez `arm_config.h`.
+> - **Vis du stator** : vis **CHC M3×6** (tête cylindrique), la tête se loge dans un lamage de 1 mm sous le plancher.
+> - **Adaptateur long + solaire v2** : à remplacer ensemble. L'adaptateur long ne va pas dans l'ancien solaire.
 > - **Étape 1** : pas d'inserts en haut du carter 5010. Glissez un **écrou M3** dans chacune des 5 fentes latérales
 >   du plancher (pas de tirant à 180°, c'est la sortie des fils) et tenez-les avec un bout de scotch.
-> - **Étape 2** : le moteur entre par le haut (alésage Ø52). Stator : 4 × M3×6 tête fraisée (croix 16 × 19).
+> - **Étape 2** : le moteur entre par le haut (alésage Ø52). Stator : 4 × M3×6 CHC (croix 16 × 19).
 > - **Étape 3** : l'arbre du 5010 est plein. Mettez une goutte de colle dans le capuchon, enfoncez-le sur le bout
 >   d'arbre qui dépasse sous la base **jusqu'en butée**, puis collez l'aimant 6×4 dans sa poche.
 > - **Étape 5** : le support hélice fileté 6 mm fourni n'est **pas** utilisé. L'adaptateur se visse à sa place sur

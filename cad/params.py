@@ -102,6 +102,7 @@ class Motor:
     enc_shim: float = 0.0     # colonnettes du support raccourcies de enc_shim : rondelles M2 de reglage
     stator_csk: bool = True   # vis du stator a tete fraisee sous le plancher
     mass_g: float = 0.0
+    hex_plus: float = 0.0     # doigt hexagonal de l'adaptateur allonge (mm)
     shaft_below: float = 0.0  # arbre PLEIN qui depasse sous la face du stator (5010) : aimant sur un capuchon
 
 
@@ -123,7 +124,9 @@ M2805 = Motor("2805", od=34.5, h=13.2, rotor_bc=12.0, rotor_n=4, rotor_d=2.4,
 #   Le support helice filete 6 mm n'est PAS utilise : l'adaptateur rotor se visse a sa place.
 M5010 = Motor("5010", od=50.0, h=12.25, rotor_bc=12.0, rotor_n=2, rotor_d=3.4,
               stator_holes=[(16.0, 2, 0.0), (19.0, 2, 90.0)], stator_d=3.4, shaft_d=4.0,
-              shaft_below=7.75, mass_g=90.0)
+              shaft_below=7.75, mass_g=90.0, stator_csk=False, hex_plus=2.0)
+# 15/12 : le vrai FlyCat est plus haut que 12,25 mm (de ~6 a 12 mm selon la mesure) -> soit une entretoise
+# entre carter et couronne (entretoise_carter_5010_Xmm), soit un carter allonge (carter_moteur_5010_plusXmm).
 
 # (moteur, nombre d'etages) pour : base, epaule, coude
 # 10/12 : 2805 casse -> J1 et J2 en 5010 750 KV (driver PWM plus costaud), J3 reste en 2206
