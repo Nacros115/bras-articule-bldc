@@ -44,12 +44,14 @@ def sun_teeth(p, z0, z1):
     return gear_solid(p.zs, p.m, z1 - z0, z0=z0, alpha_deg=p.alpha, backlash=p.backlash)
 
 
-def rotor_adapter(p, mo, extra=0.0):
+def rotor_adapter(p, mo, extra=0.0, hex_plus=None):
     """Adaptateur visse sur le rotor : disque + collerette d'appui + doigt hexagonal qui entraine le solaire.
     (les vis du rotor, sur un petit entraxe, seraient inaccessibles sous la denture d'un solaire monobloc)"""
     b = cyl(mo.rotor_bc + 8.0, -6.5 - extra, 3.0 + extra)   # extra : rehausse pour un carter prevu pour un moteur plus haut
     b = b.union(cyl(8.0, -3.5, 2.6))
-    b = b.union(cq.Workplane("XY").workplane(offset=-3.5).polygon(6, p.hex_af / math.cos(math.pi / 6)).extrude(8.5))
+    if hex_plus is None:
+        hex_plus = mo.hex_plus
+    b = b.union(cq.Workplane("XY").workplane(offset=-3.5).polygon(6, p.hex_af / math.cos(math.pi / 6)).extrude(8.5 + hex_plus))
     for x, y in polar(mo.rotor_bc / 2, mo.rotor_n, 45):
         b = b.cut(cyl(mo.rotor_d, -7 - extra, 4 + extra, x, y))
         if extra > 0:   # lamage : il reste 3 mm sous la tete, les vis M2x5 suffisent
@@ -64,7 +66,8 @@ def rotor_adapter(p, mo, extra=0.0):
 def sun_input(p):
     """Solaire d'entree, flottant sur le doigt hexagonal (meilleure repartition de charge)."""
     z_top = stage_base(p, 0) + p.plate_t + p.boss_h + p.face - 0.3
-    bore = cq.Workplane("XY").workplane(offset=-2).polygon(6, (p.hex_af + 0.2) / math.cos(math.pi / 6)).extrude(7.3)
+    # alesage hexagonal debouchant en bas, profond jusqu'a z = 7,5 (doigt allonge de 2 mm du 5010 + 0,5 de jeu)
+    bore = cq.Workplane("XY").workplane(offset=-2).polygon(6, (p.hex_af + 0.2) / math.cos(math.pi / 6)).extrude(9.5)
     return sun_teeth(p, -0.7, z_top).cut(bore)
 
 
@@ -169,8 +172,11 @@ def stator_holes_cut(b, mo, fbot, t):
         for x, y in polar(bc / 2, n, start):
             b = b.cut(cyl(mo.stator_d, fbot - 1, t + 2, x, y))
             hd = 2.0 * mo.stator_d
-            cone = cq.Solid.makeCone(hd / 2, mo.stator_d / 2, (hd - mo.stator_d) / 2, cq.Vector(x, y, fbot), cq.Vector(0, 0, 1))
-            b = b.cut(cq.Workplane("XY").add(cone))
+            if mo.stator_csk:
+                cone = cq.Solid.makeCone(hd / 2, mo.stator_d / 2, (hd - mo.stator_d) / 2, cq.Vector(x, y, fbot), cq.Vector(0, 0, 1))
+                b = b.cut(cq.Workplane("XY").add(cone))
+            else:   # vis CHC (tete cylindrique) : lamage de 1 mm, la tete depasse dans la chambre encodeur
+                b = b.cut(cyl(hd - 0.6, fbot - 1, 2.0, x, y))     # O6,2 pour tete M3 (5,5)
     return b
 
 
