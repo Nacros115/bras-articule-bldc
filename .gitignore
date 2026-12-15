@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+cad/out/step/*_assemblage.step
+test/sim
+test/sim6
+test/pince
+test/*.o

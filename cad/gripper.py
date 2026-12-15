@@ -1,0 +1,366 @@
+"""Pince a biellettes (2 doigts en parallelogramme) pour le bras : moteur gimbal 2804 + encodeur AS5048A,
+tige filetee M4 verticale, chariot central.
+
+Principe : le 2804 tourne la tige M4 ; l'ecrou captif du chariot le fait monter / descendre (8,9 mm de course).
+Deux bielles relient le chariot aux manivelles des biellettes basses ; chaque doigt est porte par
+2 biellettes paralleles (A-C et B-D), il reste donc vertical : les patins restent face a face.
+Ouverture : 1 a 60 mm entre patins. Les bouts des doigts sont recourbes et decales (un a gauche,
+un a droite) pour se croiser a la fermeture. Tous les pivots sont des goupilles acier 3 x 8 mm.
+
+Repere : origine au centre du dessus de la bride de J5, z vers les doigts, x = sens d'ouverture
+(doigt A cote -x, doigt B cote +x), y = epaisseur (les pieces mobiles sont en couches suivant y).
+"""
+import math
+import cadquery as cq
+from gears import cyl, polar
+from params import GRIPPER_MOTOR, wrist_params, enc_standoff, G
+import gearbox as gb
+
+pw = wrist_params()
+mo = GRIPPER_MOTOR
+g = G()
+
+# ------------------------------------------------------------------ cinematique (cf. README)
+AX, L, CR, DELTA = 12.0, 38.0, 8.0, math.radians(-70.0)   # pivot A, biellettes, manivelle, calage manivelle
+EX, ROD = 8.5, 14.0                                       # pivot du chariot, longueur de bielle
+H_PAR = 14.0                                              # B = A + (0, H_PAR)
+TH_CLOSED, TH_OPEN = math.radians(-10.0), math.radians(38.0)
+W_PAD = AX + L * math.sin(TH_CLOSED) - 0.5                # decalage pivot C -> face du patin (ecart mini 1 mm)
+PIN_FREE, PIN_PRESS = 3.2, 2.9                            # goupilles 3 mm : trou libre / trou serre
+
+# hauteurs
+PLATE_T = 4.0
+Z_ENC0 = PLATE_T
+Z_FLOOR0 = Z_ENC0 + enc_standoff(pw, mo) + 2.5            # dessous du plancher (2 = disque du support, 0,5 de jeu)
+Z_FLOOR1 = Z_FLOOR0 + pw.floor_t                          # base du stator
+Z_ROTOR = Z_FLOOR1 + mo.h
+Z_ADAPT1 = Z_ROTOR + 0.5 + 3.0 + 9.0                      # haut de l'adaptateur
+CAR_H = 10.0
+A_Z = Z_ADAPT1 + 24.9                       # pivots A (meme implantation relative qu'avec le 2204)
+B_Z = A_Z + H_PAR
+
+# couches suivant y (pieces mobiles)
+Y_FINGER = (-6.0, 6.0)
+Y_LOW = (6.3, 9.7)          # biellettes basses + manivelles
+Y_UP = (-9.7, -6.3)         # biellettes hautes
+Y_ROD = (2.6, 6.0)          # bielles
+Y_CHEEK = 10.0, 13.5        # flasques fixes (|y|)
+Y_BOSS = (-2.2, 2.4)        # tenons du chariot
+CAR_X, CAR_Y = 5.2, 9.6
+
+
+def u(th):
+    return math.sin(th), math.cos(th)
+
+
+def crank_F(th, side=1):
+    s, c = u(th + DELTA)
+    return side * (AX - CR * s), A_Z - CR * c
+
+
+def carriage_s(th):
+    """Hauteur du chariot sous A pour un angle de biellette th (branche retenue)."""
+    fx, fz = crank_F(th)
+    dx = fx - EX
+    return -(fz - A_Z) + math.sqrt(ROD * ROD - dx * dx)
+
+
+def gap_of_theta(th):
+    return 2.0 * (AX + L * math.sin(th) - W_PAD)
+
+
+def theta_of_gap(gap):
+    s = (gap / 2.0 + W_PAD - AX) / L
+    return math.asin(max(-1.0, min(1.0, s)))
+
+
+# ------------------------------------------------------------------ outils 2D (plan XZ) -> couche en y
+def layer(sk, y0, y1):
+    """sk : Workplane XY dessine avec (x, z) -> solide dans la couche y0..y1."""
+    t = y1 - y0
+    return sk.extrude(t).rotate((0, 0, 0), (1, 0, 0), 90).translate((0, y1, 0))
+
+
+def ycyl(d, x, z, y0, y1):
+    return cq.Workplane("XZ").workplane(offset=-y1).center(x, z).circle(d / 2).extrude(y1 - y0)
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+# ------------------------------------------------------------------ pieces fixes
+def plate():
+    """Plaque vissee sur la bride de J5 (4 x M3 fraisees), 4 inserts M3 pour le corps."""
+    p_ = cyl(PLATE_OD, 0, PLATE_T)
+    for x, y in polar(pw.link_bc / 2, 4, 45):
+        p_ = p_.cut(cyl(3.4, -1, PLATE_T + 2, x, y))
+        p_ = p_.cut(cq.Workplane("XY").add(cq.Solid.makeCone(1.7, 3.4, 1.7, cq.Vector(x, y, PLATE_T - 1.7), cq.Vector(0, 0, 1))))
+    for x, y in polar(R_PLATE, 4, 0):
+        p_ = p_.cut(cyl(4.0, PLATE_T - 4.0, 5, x, y))
+    for x, y in polar(15.0, 2, 90):    # v2 : lamages pour les tetes des vis du support encodeur (collision v1)
+        p_ = p_.cut(cyl(4.8, PLATE_T - 2.2, 3, x, y))
+    return p_
+
+
+HOUSING_OD = 52.0
+R_FORK = 22.0           # vis de la fourche dans le haut du socle
+PLATE_OD = 68.0
+R_PLATE = 29.5          # vis du socle dans la plaque
+
+
+def socle():
+    """Socle : chambre encodeur (fermee par la plaque), plancher, chambre moteur."""
+    b = cyl(PLATE_OD, PLATE_T, 4.0).union(cyl(HOUSING_OD, PLATE_T, Z_ADAPT1 + 1.0 - PLATE_T))
+    for x, y in polar(R_PLATE, 4, 0):
+        b = b.cut(cyl(3.4, PLATE_T - 1, 6, x, y))          # 4 x M3x8 dans les inserts de la plaque
+    b = b.cut(cyl(36.5, Z_ENC0 - 1, Z_FLOOR0 - Z_ENC0 + 1))
+    b = b.cut(box(-PLATE_OD / 2 - 1, -14, -5, 5, Z_ENC0 - 1, Z_FLOOR0 - 1.0))   # cable encodeur
+    b = b.cut(cyl(max(8.0, mo.boss_d + 0.6), Z_FLOOR0 - 1, pw.floor_t + 2))      # bossage d'arbre + aimant
+    b = gb.stator_holes_cut(b, mo, Z_FLOOR0, pw.floor_t)
+    for x, y in polar(15.0, 2, 90):
+        b = b.cut(cyl(1.6, Z_FLOOR0 - 1, 4.2, x, y))
+    b = b.cut(cyl(mo.od + 2.5, Z_FLOOR1, 60))
+    b = b.cut(box(-HOUSING_OD / 2 - 1, -12, -6, 6, Z_FLOOR1 + 0.5, Z_FLOOR1 + 9))  # fils moteur
+    for x, y in polar(R_FORK, 4, 0):
+        b = b.cut(cyl(4.0, Z_ADAPT1 + 1.0 - 6.0, 7, x, y))                     # inserts de la fourche
+    return b
+
+
+def fork():
+    """Fourche : anneau + 2 flasques (pivots A sur +y, B sur -y) + pont qui porte la tige M4."""
+    z0 = Z_ADAPT1 + 1.0
+    zt = B_Z + 6.0
+    f = cyl(HOUSING_OD, z0, 3.0).cut(cyl(mo.od + 2.5, z0 - 1, 5))
+    for x, y in polar(R_FORK, 4, 0):           # vis accessibles par le haut (hors des flasques)
+        f = f.cut(cyl(3.4, z0 - 1, 5, x, y))
+    for sy in (1, -1):
+        y0, y1 = (Y_CHEEK[0], Y_CHEEK[1]) if sy > 0 else (-Y_CHEEK[1], -Y_CHEEK[0])
+        ch = box(-20, 20, y0, y1, z0, zt)
+        zp = A_Z if sy > 0 else B_Z
+        for sx in (1, -1):
+            ch = ch.cut(ycyl(PIN_PRESS, sx * AX, zp, y0 - 1, y1 + 1))
+            if sy > 0:   # fentes pour enfoncer les goupilles E (bielle -> chariot) une fois la fourche posee
+                e_lo = A_Z - carriage_s(TH_OPEN) - 2.0
+                e_hi = A_Z - carriage_s(TH_CLOSED) + 2.0
+                ch = ch.cut(box(sx * EX - 1.8, sx * EX + 1.8, y0 - 1, y1 + 1, e_lo, e_hi))
+        f = f.union(ch)
+    zb = A_Z - 4.0
+    f = f.union(box(-CAR_X - 0.5, CAR_X + 0.5, -Y_CHEEK[0] - 0.5, Y_CHEEK[0] + 0.5, zb, zb + 4.0))
+    f = f.cut(cyl(4.3, zb - 1, 6))
+    # degager l'anneau la ou passent les vis de la fourche (acces tournevis) : rien a faire, vis par le haut
+    # passe-cables : 2 pontets sur la flasque -y (cables des capteurs et du moteur)
+    for x in (-16, 10):
+        eye = box(x, x + 6, -Y_CHEEK[1] - 4.5, -Y_CHEEK[1], A_Z - 16, A_Z - 11)
+        eye = eye.cut(box(x - 1, x + 7, -Y_CHEEK[1] - 3.2, -Y_CHEEK[1] - 0.8, A_Z - 15, A_Z - 12))
+        f = f.union(eye)
+    return f
+
+
+def rod_adapter():
+    """Adaptateur rotor du moteur -> tige M4 (ecrou M4 colle au frein-filet fort)."""
+    z0 = Z_ROTOR + 0.5
+    d = cyl(mo.rotor_bc + 8.0, z0, 3.0).union(cyl(12.0, z0 + 3.0, 9.0))
+    for x, y in polar(mo.rotor_bc / 2, mo.rotor_n, 45):
+        d = d.cut(cyl(mo.rotor_d, z0 - 1, 5, x, y)).cut(cyl(4.2, z0 + 3.0, 10, x, y))
+    d = d.cut(cyl(mo.shaft_d + 0.3, z0 - 1, 2.0)).cut(cyl(4.3, z0 + 1, 12))   # degagement de 1 mm sur l'arbre
+    hexp = cq.Workplane("XY").workplane(offset=Z_ADAPT1 - 3.4).polygon(6, 7.2 / math.cos(math.pi / 6)).extrude(3.5)
+    return d.cut(hexp)
+
+
+def rod():
+    return cyl(4.0, Z_ADAPT1 - 3.4, A_Z - (Z_ADAPT1 - 3.4) + 1.0)
+
+
+def motor_dummy():
+    return cyl(mo.od, Z_FLOOR1, mo.h)
+
+
+def encoder_support_placed():
+    so = enc_standoff(pw, mo)
+    return gb.encoder_support(pw, mo).translate((0, 0, Z_FLOOR0 - so - 2.0))
+
+
+# ------------------------------------------------------------------ pieces mobiles (a un angle th)
+def carriage(th):
+    ez = A_Z - carriage_s(th)
+    c = box(-CAR_X, CAR_X, -CAR_Y, CAR_Y, ez - CAR_H / 2, ez + CAR_H / 2)
+    for sx in (1, -1):
+        bo = box(min(sx * CAR_X, sx * (EX + 3.0)), max(sx * CAR_X, sx * (EX + 3.0)), *Y_BOSS, ez - 3.0, ez + 3.0)
+        bo = bo.union(ycyl(6.0, sx * EX, ez, *Y_BOSS))
+        bo = bo.cut(ycyl(PIN_PRESS, sx * EX, ez, Y_BOSS[0] - 1, Y_BOSS[1] + 1))
+        c = c.union(bo)
+    c = c.cut(cyl(4.6, ez - 10, 20))
+    nut = cq.Workplane("XY").workplane(offset=ez - 1.7).polygon(6, 7.2 / math.cos(math.pi / 6)).extrude(3.4)
+    c = c.cut(nut).cut(box(-3.6, 3.6, -CAR_Y - 1, 0, ez - 1.7, ez + 1.7))     # ecrou introduit par le cote
+    return c
+
+
+def _pts(th, sx):
+    a = (sx * AX, A_Z)
+    s, c = u(th)
+    cpt = (sx * (AX + L * s), A_Z + L * c)
+    fx, fz = crank_F(th, sx)
+    ez = A_Z - carriage_s(th)
+    return a, cpt, (fx, fz), (sx * EX, ez)
+
+
+def _bar_layer(pts, r, y0, y1, holes):
+    s = None
+    for (x, z) in pts:
+        c = cq.Workplane("XY").center(x, z).circle(r).extrude(y1 - y0)
+        s = c if s is None else s.union(c)
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+        dx, dz = x1 - x0, z1 - z0
+        n = math.hypot(dx, dz)
+        ox, oz = -dz / n * r, dx / n * r
+        s = s.union(cq.Workplane("XY").polyline([(x0 + ox, z0 + oz), (x1 + ox, z1 + oz), (x1 - ox, z1 - oz),
+                                                  (x0 - ox, z0 - oz)]).close().extrude(y1 - y0))
+    for (x, z, d) in holes:
+        s = s.cut(cq.Workplane("XY").center(x, z).circle(d / 2).extrude(y1 - y0 + 2).translate((0, 0, -1)))
+    return s.rotate((0, 0, 0), (1, 0, 0), 90).translate((0, y1, 0))
+
+
+def lower_link(th, sx):
+    """Biellette basse A-C avec sa manivelle A-F (couche Y_LOW)."""
+    a, cpt, f, _ = _pts(th, sx)
+    return _bar_layer([f, a, cpt], 3.8, *Y_LOW, [(*a, PIN_FREE), (*cpt, PIN_FREE), (*f, PIN_PRESS)])
+
+
+def upper_link(th, sx):
+    a, cpt, _, _ = _pts(th, sx)
+    b = (a[0], B_Z)
+    d = (cpt[0], cpt[1] + H_PAR)
+    return _bar_layer([b, d], 3.8, *Y_UP, [(*b, PIN_FREE), (*d, PIN_FREE)])
+
+
+def conn_rod(th, sx):
+    _, _, f, e = _pts(th, sx)
+    return _bar_layer([e, f], 3.0, *Y_ROD, [(*e, PIN_FREE), (*f, PIN_FREE)])
+
+
+def finger_frame(th, sx):
+    """Reperes du doigt : x de la face du patin, x de la face du doigt, z de C."""
+    _, cpt, _, _ = _pts(th, sx)
+    x_pad = cpt[0] - sx * W_PAD
+    return cpt, x_pad, x_pad + sx * g.pad_t
+
+
+def finger(th, sx):
+    """Doigt (sx = -1 : A, +1 : B). Zone des pivots : y = -6..6 ; zone du patin : y = -11..11 ;
+    bout recourbe sur une demi-largeur (y < 0 pour B, y > 0 pour A) pour croiser l'autre a la fermeture."""
+    cpt, x_pad, x_in = finger_frame(th, sx)
+    cx, cz = cpt
+    x_out = cx + sx * 5.0
+    lo, hi = min(x_in, x_out), max(x_in, x_out)
+    z_d = cz + H_PAR
+    z_pad0 = z_d + 6.0
+    z_top = z_pad0 + g.pad_h
+    f = box(lo, hi, *Y_FINGER, cz - 4.5, z_pad0 + 1)
+    f = f.union(ycyl(9.0, cx, cz, *Y_FINGER)).union(ycyl(9.0, cx, z_d, *Y_FINGER))
+    f = f.union(box(lo, hi, -11.0, 11.0, z_pad0, z_top))
+    f = f.cut(ycyl(PIN_PRESS, cx, cz, Y_FINGER[0] - 1, Y_FINGER[1] + 1))
+    f = f.cut(ycyl(PIN_PRESS, cx, z_d, Y_FINGER[0] - 1, Y_FINGER[1] + 1))
+    # bout recourbe (demi-largeur)
+    yy = (-11.0, -0.4) if sx > 0 else (0.4, 11.0)
+    tip = (cq.Workplane("XY").polyline([(x_in, 0), (x_out, 0), (x_out - sx * 4.0, 14.0), (x_in - sx * 7.0, 16.0),
+                                        (x_in - sx * 7.0, 12.0)]).close()
+           .extrude(yy[1] - yy[0]).rotate((0, 0, 0), (1, 0, 0), 90).translate((0, yy[1], z_top)))
+    f = f.union(tip)
+    yc, pz = 0.0, z_pad0 + g.pad_h / 2
+    # trous des 2 vis M2 du patin + fente de la queue du film
+    for dz in (-(g.pad_h / 2 - 2.5), g.pad_h / 2 - 2.5):
+        f = f.cut(cq.Workplane("YZ").workplane(offset=lo - 1).center(yc, pz + dz).circle(0.8).extrude(hi - lo + 2))
+    zs = pz - g.film_h / 2 - 1.5
+    f = f.cut(box(lo - 1, hi + 1, -6.5, 6.5, zs - 0.8, zs + 0.8))
+    # cadre de la carte adaptatrice au dos du doigt
+    xb0 = hi if sx > 0 else lo - 5.0
+    zb0, zb1 = pz - g.adapter_h / 2, pz + g.adapter_h / 2
+    fr = box(xb0, xb0 + 5.0, -g.adapter_w / 2 - 1.6, g.adapter_w / 2 + 1.6, zb0 - 1.6, zb1 + 1.6)
+    fr = fr.cut(box(xb0 - 1, xb0 + 6, -g.adapter_w / 2, g.adapter_w / 2, zb0, zb1))
+    fr = fr.cut(box(xb0 - 1, xb0 + 6, -6.5, 6.5, zb0 - 3, zb0 + 1))
+    fr = fr.cut(box(xb0 - 1, xb0 + 6, -4, 4, zb1 - 1, zb1 + 3))      # sortie du cable (centree : doigts A et B identiques)
+    f = f.union(fr)
+    return f
+
+
+def pad(th, sx):
+    """Patin TPU 95A visse (2 x M2), avec une fente interne ouverte en haut : on y glisse le film,
+    queue en premier ; la queue ressort au dos du patin par une fente, en face de celle du doigt.
+    La vis du haut traverse l'entree de la fente et empeche le film de ressortir."""
+    cpt, x_pad, x_in = finger_frame(th, sx)
+    lo, hi = min(x_pad, x_in), max(x_pad, x_in)
+    z_pad0 = cpt[1] + H_PAR + 6.0
+    z1 = z_pad0 + g.pad_h
+    pz = z_pad0 + g.pad_h / 2
+    p_ = box(lo, hi, -g.pad_w / 2, g.pad_w / 2, z_pad0, z1)
+    p_ = p_.edges("|X").fillet(2.0)
+    # fente du film : de 0,3 mm sous le bas du film jusqu'en haut du patin
+    a, b = x_pad + sx * g.pad_skin, x_pad + sx * (g.pad_skin + g.pad_gap)
+    fw = g.film_w / 2 + 0.3
+    zb = pz - g.film_h / 2 - 0.3
+    p_ = p_.cut(box(min(a, b), max(a, b), -fw, fw, zb, z1 + 1))
+    # fente de la queue au dos, au bas du film, en face de la fente du doigt
+    zs = pz - g.film_h / 2 - 1.5
+    p_ = p_.cut(box(min(a, x_in), max(a, x_in) + 0.01 if sx > 0 else max(a, x_in), -6.5, 6.5, zs - 0.8, zb + 0.6))
+    for dz in (-(g.pad_h / 2 - 2.5), g.pad_h / 2 - 2.5):
+        p_ = p_.cut(cq.Workplane("YZ").workplane(offset=lo - 1).center(0, pz + dz).circle(1.2).extrude(hi - lo + 2))
+    return p_
+
+
+def film(th, sx):
+    cpt, x_pad, x_in = finger_frame(th, sx)
+    pz = cpt[1] + H_PAR + 6.0 + g.pad_h / 2
+    a = x_pad + sx * (g.pad_skin + 0.15)
+    b = a + sx * g.film_t
+    return box(min(a, b), max(a, b), -g.film_w / 2, g.film_w / 2, pz - g.film_h / 2, pz + g.film_h / 2)
+
+
+def adapter_board(th, sx):
+    cpt, x_pad, x_in = finger_frame(th, sx)
+    x_out = cpt[0] + sx * 5.0
+    pz = cpt[1] + H_PAR + 6.0 + g.pad_h / 2
+    xb0 = x_out + 0.3 if sx > 0 else x_out - 1.9
+    return box(xb0, xb0 + 1.6, -10, 10, pz - 6, pz + 6)
+
+
+def pins(th):
+    """Goupilles 3 x 8 (illustration)."""
+    out = []
+    for sx in (1, -1):
+        a, cpt, f, e = _pts(th, sx)
+        out += [ycyl(3.0, a[0], a[1], Y_LOW[0] - 0.6, Y_CHEEK[1]), ycyl(3.0, a[0], B_Z, -Y_CHEEK[1], Y_UP[1] + 0.6),
+                ycyl(3.0, cpt[0], cpt[1], Y_LOW[1] - 8.0, Y_LOW[1]), ycyl(3.0, cpt[0], cpt[1] + H_PAR, Y_UP[0], Y_UP[0] + 8.0),
+                ycyl(3.0, e[0], e[1], Y_BOSS[0], Y_ROD[1]), ycyl(3.0, f[0], f[1], Y_LOW[1] - 8.0, Y_LOW[1])]
+    return out
+
+
+# ------------------------------------------------------------------ assemblage
+def theta_default():
+    return theta_of_gap(10.0)
+
+
+def tool_point_z(th=None):
+    th = theta_default() if th is None else th
+    return A_Z + L * math.cos(th) + H_PAR + 6.0 + g.pad_h / 2
+
+
+def parts(gap=None):
+    th = theta_default() if gap is None else theta_of_gap(gap)
+    P_ = [("plaque_pince", plate(), "dimgray"),
+          ("socle_pince", socle(), "seagreen"),
+          ("fourche_pince", fork(), "seagreen"),
+          (f"moteur_{mo.name}", motor_dummy(), "black"),
+          ("support_encodeur", encoder_support_placed(), "steelblue"),
+          ("adaptateur_tige", rod_adapter(), "firebrick"),
+          ("tige_M4", rod(), "lightgray"),
+          ("chariot", carriage(th), "orange")]
+    for sx, n in ((-1, "A"), (1, "B")):
+        P_ += [(f"biellette_basse_{n}", lower_link(th, sx), "steelblue"),
+               (f"biellette_haute_{n}", upper_link(th, sx), "steelblue"),
+               (f"bielle_{n}", conn_rod(th, sx), "gold"),
+               (f"doigt_{n}", finger(th, sx), "seagreen"),
+               (f"patin_{n}", pad(th, sx), "dimgray"),
+               (f"film_{n}", film(th, sx), "gold"),
+               (f"carte_capteur_{n}", adapter_board(th, sx), "black")]
+    return P_
