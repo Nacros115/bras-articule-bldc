@@ -114,6 +114,7 @@ def socle():
     b = cyl(PLATE_OD, PLATE_T, 4.0).union(cyl(HOUSING_OD, PLATE_T, Z_ADAPT1 + 1.0 - PLATE_T))
     for x, y in polar(R_PLATE, 4, 0):
         b = b.cut(cyl(3.4, PLATE_T - 1, 6, x, y))          # 4 x M3x8 dans les inserts de la plaque
+        b = b.cut(cyl(6.4, PLATE_T + 4.0 - 2.0, 3, x, y))  # 18/12 : tete BOUTON (ISO 7380) noyee
     b = b.cut(cyl(36.5, Z_ENC0 - 1, Z_FLOOR0 - Z_ENC0 + 1))
     b = b.cut(box(-PLATE_OD / 2 - 1, -14, -5, 5, Z_ENC0 - 1, Z_FLOOR0 - 1.0))   # cable encodeur
     b = b.cut(cyl(max(8.0, mo.boss_d + 0.6), Z_FLOOR0 - 1, pw.floor_t + 2))      # bossage d'arbre + aimant
@@ -133,7 +134,8 @@ def fork():
     zt = B_Z + 6.0
     f = cyl(HOUSING_OD, z0, 3.0).cut(cyl(mo.od + 2.5, z0 - 1, 5))
     for x, y in polar(R_FORK, 4, 0):           # vis accessibles par le haut (hors des flasques)
-        f = f.cut(cyl(3.4, z0 - 1, 5, x, y))
+        f = f.union(cyl(8.5, z0, 4.0, x, y))   # 18/12 : bossage pour noyer une tete bouton
+        f = f.cut(cyl(3.4, z0 - 1, 7, x, y)).cut(cyl(6.4, z0 + 4.0 - 2.0, 3, x, y))
     for sy in (1, -1):
         y0, y1 = (Y_CHEEK[0], Y_CHEEK[1]) if sy > 0 else (-Y_CHEEK[1], -Y_CHEEK[0])
         ch = box(-20, 20, y0, y1, z0, zt)

@@ -63,6 +63,8 @@ SET_Z = -2.5       # hauteur de la vis sans tete du solaire (sur le meplat)
 SET_ANG = 30.0     # direction de la vis sans tete / du trou d'acces
 AB_ANG = (90.0, 270.0)   # vis flasque -> carter
 # ventilateur 30 x 30 x 10 (entraxe 24) sur un plat cote +X du carter ; l'air ressort par la fenetre -X
+CONN_W_MAX = 20.0      # largeur max du connecteur / bloc de cable cote moteur
+CONN_OUT_MAX = 8.5     # depassement max hors du carre de 42,3
 FAN = 30.0; FAN_T = 10.0; FAN_PITCH = 24.0; FAN_X = 27.0
 AB_R = 27.0
 
@@ -172,6 +174,10 @@ def body(p, mo=None):
         b = b.cut(cyl(4.0, zb - 1, 7, x, y))
     # fenetre des fils (sortie laterale des fils moteur pres de l'arriere + cable encodeur) cote -X
     b = b.cut(_box(-p.ring_od / 2 - 2, -10, -9.5, 9.5, zb + FLOOR_T, zr + 16))   # + connecteur 6 broches
+    # 18/12 : RAINURE de montage cote -X sur toute la hauteur : le connecteur 6 broches (pancake, 42x39) ou le bloc
+    # plastique du cable deja soude (17HS19 & co, ~12 x 8 mm) descend avec le moteur quand on l'enfile par le haut.
+    b = b.cut(_box(-M["side"] / 2 - CONN_OUT_MAX, -M["side"] / 2 + 1.0, -CONN_W_MAX / 2, CONN_W_MAX / 2,
+                   zr - 1.0, ztop + 1.0))
     # ventilateur 30 x 30 cote +X : plat d'appui, ouie O27, 4 avant-trous O2,6 pour les vis du ventilo
     zf_ = fan_z(p, mo=M)
     b = b.cut(_box(FAN_X, p.ring_od, -p.ring_od, p.ring_od, zf_ - FAN / 2 - 2, zf_ + FAN / 2 + 2))
@@ -276,7 +282,9 @@ def motor_dummy(mo=None):
     m = _box(-s / 2, s / 2, -s / 2, s / 2, z_rear(mo=M), z_face(mo=M)).edges("|Z").chamfer(3.0)
     m = m.union(cyl(M["pilot_d"], z_face(mo=M), M["pilot_h"]))
     m = m.union(cyl(M["shaft_d"], z_face(mo=M), M["front_shaft"]))
-    return m.union(cyl(M["shaft_d"], z_rear(mo=M) - M["rear_shaft"], M["rear_shaft"]))
+    m = m.union(cyl(M["shaft_d"], z_rear(mo=M) - M["rear_shaft"], M["rear_shaft"]))
+    return m.union(_box(-s / 2 - M["conn_out"], -s / 2 + 0.5, -M["conn_w"] / 2, M["conn_w"] / 2,
+                        z_rear(mo=M), z_rear(mo=M) + M["conn_len"]))
 
 
 # ----------------------------------------------------------------------------- assemblage

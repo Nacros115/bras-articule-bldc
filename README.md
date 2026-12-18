@@ -21,6 +21,19 @@ DFRobot SEN0705.
 >
 > Planches de montage : [actionneur](docs/img/montage_actionneur_pas_a_pas.png), [option encodeur](docs/img/montage_option_encodeur_clip.png), [ventilateur](docs/img/ventilo_carter.png).
 >
+> ### Mise à jour du 18/12 : têtes de vis noyées, M3 partout, passages de câbles
+> - **Toutes les vis de structure sont en M3.** Les trous de passage font Ø3,4. Là où on visse dans le plastique, on utilise des **inserts M3 à chaud** (trous de Ø4,0) : sous les carters, en haut des flasques et des carters, sur les brides de sortie et dans la plaque de la pince. La base passe aussi en M3, au lieu de M4.
+>   Seules exceptions, imposées par le matériel : la tige filetée M4 de la pince (c'est le mécanisme), les 2 vis M2 du patin TPU et les vis d'origine des moteurs 2804.
+> - **Toutes les têtes de vis sont noyées.** Elles se logent dans des lamages de Ø6,4 × 3,3 mm : les tirants dans le couvercle (le haut, avec le roulement), le plancher de l'équerre, la platine de J2, le bras, l'avant-bras, la console du poignet et la base. Pour la pince, prévoir des têtes **bouton ISO 7380**.
+> - Pour avoir la place de ces lamages, le **diamètre extérieur des réducteurs** passe de 64 à **67 mm** (de 54 à 57,5 mm au poignet). L'entraxe des tirants ne change pas.
+> - **Longueur des tirants** du réducteur, tête noyée, avec environ 5 mm dans l'insert : **M3×30 pour 1 étage** (J1) et **M3×45 pour 2 étages** (J2, J3, poignet).
+> - **Câbles : tout passe côté −X**, du même côté que les fenêtres des carters.
+>   - Pontets pour colliers : 2 sur le bras, 2 sur l'avant-bras (loin du poignet, pour son débattement), 2 sur l'équerre et 2 sur la base.
+>   - Une encoche au bord de la base pour descendre vers l'électronique.
+>   - Laisser une boucle de câble au niveau de J1, qui tourne.
+> - **Connecteurs des NEMA.** Chaque carter a une **rainure verticale côté −X**, de 20 mm de large et 8,5 mm de profondeur. Le connecteur 6 broches, ou le bloc plastique du câble déjà soudé, descend avec le moteur jusqu'à la fenêtre.
+> - **Où va la flasque NEMA** (`flasque_nema17_*`) : c'est le **couvercle du carter**, entre le moteur et le réducteur. Le moteur se visse **dessous**, avec 4× M3×8 ; le carter s'emboîte dessous avec 2× M3×12 ; la couronne et le reste du réducteur se posent **dessus**, avec les 6 tirants dans ses inserts. Il ne faut pas la confondre avec les `flasque_porte_sat`, qui sont les petits disques des satellites, à l'intérieur du réducteur.
+>
 > Ce changement a décalé tout le reste du projet : toutes les nouvelles pièces sont à racheter. **Avec la deadline du 24/12, il est très compliqué de faire mieux.** Le firmware STEP/DIR des axes J1–J3 est encore à écrire. Le tutoriel ci-dessous décrit toujours la version BLDC pour ces axes, sauf pour le montage des actionneurs, qui suit les planches ci-dessus.
 
 ## Sommaire
