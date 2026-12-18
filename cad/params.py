@@ -130,7 +130,18 @@ M5010 = Motor("5010", od=50.0, h=12.25, rotor_bc=12.0, rotor_n=2, rotor_d=3.4,
 
 # (moteur, nombre d'etages) pour : base, epaule, coude
 # 10/12 : 2805 casse -> J1 et J2 en 5010 750 KV (driver PWM plus costaud), J3 reste en 2206
-JOINTS = [(M5010, 1), (M5010, 2), (M2206, 2)]
+# 17/12 : le driver du 5010 a grille -> pas a pas NEMA 17 + TMC2209 (pieces dans nema17.py) :
+#   J1 base et J3 coude : pancake iMetrx 42x23 (13 Ncm) ; J2 epaule : NEMA 17 de 40 mm (40-45 Ncm).
+#   Moteurs simple arbre : pas d'encodeur pour l'instant (homing StallGuard), mais la place du clip encodeur
+#   est prevue dans les carters pour une future version double arbre.
+M17_23 = Motor("NEMA17_42x23", od=42.3, h=23.5, rotor_bc=0.0, rotor_n=0, rotor_d=0.0, stator_holes=[], shaft_d=5.0,
+               mass_g=150.0)
+M17_40 = Motor("NEMA17_42x40", od=42.3, h=39.0, rotor_bc=0.0, rotor_n=0, rotor_d=0.0, stator_holes=[], shaft_d=5.0,
+               mass_g=280.0)
+M17_48 = Motor("NEMA17_42x48", od=42.3, h=48.0, rotor_bc=0.0, rotor_n=0, rotor_d=0.0, stator_holes=[], shaft_d=5.0,
+               mass_g=400.0)
+JOINTS = [(M17_23, 1), (M17_40, 2), (M17_23, 2)]   # J2 : STEPPERONLINE 42 Ncm 42x42x39 (lot de 3)
+JOINTS_BLDC = [(M5010, 1), (M5010, 2), (M2206, 2)]   # ancienne configuration
 
 
 # ============================================================================ poignet + pince

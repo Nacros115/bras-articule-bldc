@@ -8,6 +8,21 @@ DFRobot SEN0705.
 
 *Simulation non interactive : prise et dépose d'un objet de 25 mm, avec la simulation des deux capteurs tactiles.*
 
+> ## ⚠️ Mise à jour du 17/12/2026 : J1, J2 et J3 passent en moteurs pas à pas
+> L'ESC du FlyCat 5010 a grillé : le condensateur de bus a éclaté, et la carte et le moteur ont fumé. La cause est un firmware SimpleFOC écrit par Claude, avec un temps mort trop court, un alignement jusqu'à 2 V et un boost jusqu'à 25 A. Le récit complet, le code responsable et l'analyse sont dans **[docs/incident_2026-12-17_esc_5010.md](docs/incident_2026-12-17_esc_5010.md)**.
+>
+> **Nouvelle configuration :**
+> - **J1 et J3** : pancake NEMA 17 42×23 ;
+> - **J2** : NEMA 17 42 Ncm, 42×42×39 ;
+> - un driver **TMC2209** par axe ;
+> - un **ventilateur 30×30×10** par carter.
+>
+> Il n'y a pas d'encodeur pour l'instant (homing par StallGuard), mais la place est gardée. La CAO est dans [`cad/nema17.py`](cad/nema17.py).
+>
+> Planches de montage : [actionneur](docs/img/montage_actionneur_pas_a_pas.png), [option encodeur](docs/img/montage_option_encodeur_clip.png), [ventilateur](docs/img/ventilo_carter.png).
+>
+> Ce changement a décalé tout le reste du projet : toutes les nouvelles pièces sont à racheter. **Avec la deadline du 24/12, il est très compliqué de faire mieux.** Le firmware STEP/DIR des axes J1–J3 est encore à écrire. Le tutoriel ci-dessous décrit toujours la version BLDC pour ces axes, sauf pour le montage des actionneurs, qui suit les planches ci-dessus.
+
 ## Sommaire
 
 - [Le robot](#le-robot)
