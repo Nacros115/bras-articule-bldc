@@ -150,7 +150,7 @@ python3 check_interferences.py          # contrôle des collisions
 # Tutoriel de montage
 
 
-On monte d'abord les trois actionneurs (motorisation + réducteur planétaire), puis on assemble le bras. **La version actuelle est en moteurs pas à pas NEMA 17 (section 1A).** Les versions gimbal (1B) et FlyCat 5010 (1C) restent décrites. Sur chaque image, la pièce à poser est en **orange** et le trait pointillé indique dans quel sens elle s'emboîte ; ce qui est déjà monté est en gris. 
+On monte d'abord les trois actionneurs (motorisation + réducteur planétaire), puis on assemble le bras. Deux sections de motorisation : **1A moteurs NEMA 17 (pas à pas)**, version actuelle du bras, et **1B moteurs BLDC** (gimbal 2206 / 2805 / 2804 et FlyCat 5010). Le poignet et la pince restent en BLDC 2804. Sur chaque image, la pièce à poser est en **orange** et le trait pointillé indique dans quel sens elle s'emboîte ; ce qui est déjà monté est en gris. 
 
 ### 0 · Préparation
 
@@ -221,11 +221,10 @@ Un actionneur, c'est **une motorisation** (moteur, carter, éventuellement encod
 
 | Section | Motorisation | Statut |
 | --- | --- | --- |
-| **[1A · Moteurs pas à pas NEMA 17](#1a--moteurs-pas-à-pas-nema-17-version-actuelle)** | J1 et J3 : pancake 42×23 ; J2 : NEMA 17 42 Ncm 42×39 ; drivers TMC2209 | ✅ **version actuelle** |
-| **[1B · Moteurs de gimbal](#1b--moteurs-de-gimbal-2206--2805-version-dorigine)** | MiToot 2206 (J1, J3), 2805 (J2) en FOC, encodeur AS5048A | version d'origine. Le poignet (2804) se monte toujours ainsi |
-| **[1C · FlyCat 5010](#1c--flycat-5010-archivé)** | FlyCat 5010 750 KV (J1, J2) | ⚠️ abandonnée après l'[incident du 17/12](docs/incident_2026-12-17_esc_5010.md) |
+| **[1A · Moteurs NEMA 17](#1a--moteurs-nema-17-pas-à-pas--version-actuelle)** | Moteurs pas à pas. J1 et J3 : pancake 42×23 ; J2 : 42 Ncm 42×39 ; drivers TMC2209 | ✅ **version actuelle** du bras |
+| **[1B · Moteurs BLDC](#1b--moteurs-bldc-gimbal-et-flycat-5010)** | Moteurs brushless en FOC avec encodeur AS5048A : gimbal MiToot 2206 / 2805 (version d'origine du bras), 2804 (**poignet**), FlyCat 5010 (archivé) | poignet, ou bras d'origine |
 
-Faites la section de **votre** motorisation, puis continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**, commune à toutes.
+Faites la section de **votre** motorisation, puis continuez avec **[1C · Réducteur](#1c--réducteur-commun-aux-deux)**, qui est commune aux deux.
 
 | Actionneur | Couronne | Étages | Rapport | Tirants M3, tête noyée dans le couvercle |
 | --- | --- | --- | --- | --- |
@@ -233,13 +232,13 @@ Faites la section de **votre** motorisation, puis continuez avec **[1D · Réduc
 | **Épaule** (J2) | `couronne_2etages` | 2 | 25:1 | 6 × **M3×45** |
 | **Coude** (J3) | `couronne_2etages` | 2 | 25:1 | 6 × **M3×45** |
 
-Ces longueurs de tirants valent pour les carters NEMA et gimbal, dont les inserts sont en haut. Le 5010 utilise des tirants traversants : voir 1C. Collez une étiquette J1 / J2 / J3 sur chaque carter dès le début : une fois fermés, les trois se ressemblent beaucoup.
+Ces longueurs de tirants valent pour les carters NEMA et gimbal, dont les inserts sont en haut. Le 5010 utilise des tirants traversants : voir sa variante en 1B. Collez une étiquette J1 / J2 / J3 sur chaque carter dès le début : une fois fermés, les trois se ressemblent beaucoup.
 
 **Toutes les vis sont en M3.** Les têtes se logent dans des lamages de Ø6,4 × 3,3 mm et ne dépassent nulle part. On visse dans le plastique avec des inserts M3 à chaud (trous de Ø4,0).
 
 ---
 
-### 1A · Moteurs pas à pas NEMA 17 (version actuelle)
+### 1A · Moteurs NEMA 17 (pas à pas) — version actuelle
 
 | Axe | Moteur | Carter / flasque / solaire | Driver TMC2209 : Vref |
 | --- | --- | --- | --- |
@@ -305,7 +304,7 @@ Les moteurs actuels sont à simple arbre : **sautez cette étape**. Le homing se
 2. Posez la carte sur les 2 picots du `futur_support_encodeur_clip_*`, **puce vers le moteur**. Écrasez les picots au fer.
 3. Clipsez le support à l'arrière du moteur, **côté ouvert vers le connecteur**. Il pose à plat : chaque tête de vis du moteur a sa poche.
 
-→ Continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**, en posant la couronne **sur la flasque NEMA**.
+→ Continuez avec **[1C · Réducteur](#1c--réducteur-commun-aux-deux)**, en posant la couronne **sur la flasque NEMA**.
 
 **Câblage des drivers (CNC Shield V3) :**
 - broche **EN** du TMC2209 dans le coin « EN » du support ;
@@ -318,7 +317,18 @@ Les programmes de test sont dans [`firmware_tests_pas_a_pas/`](firmware_tests_pa
 
 ---
 
-### 1B · Moteurs de gimbal 2206 / 2805 (version d'origine)
+### 1B · Moteurs BLDC (gimbal et FlyCat 5010)
+
+Moteurs brushless pilotés en FOC, avec un encodeur magnétique AS5048A sous le carter. Le montage est **le même pour tous les BLDC** : étapes G1 à G6 ci-dessous, puis le réducteur (1C). Seuls le carter, l'adaptateur de rotor et le porte-aimant changent :
+
+| Moteur | Où | Carter / adaptateur | Porte-aimant | Statut |
+| --- | --- | --- | --- | --- |
+| MiToot 2206 | J1, J3 (bras d'origine) | `carter_moteur_2206`, `adaptateur_rotor_2206` | `porte_aimant_alesage_3.4` | version d'origine |
+| MiToot 2805 | J2 (bras d'origine) | `carter_moteur_2805`, `adaptateur_rotor_2805` | `porte_aimant_alesage_5.4` | version d'origine |
+| 2804 (kit) | **J4, J5 (poignet) et pince** | `carter_moteur_2804_poignet`, `adaptateur_rotor_2804_poignet` | aimant déjà sur l'arbre | ✅ **actuel** |
+| FlyCat 5010 750 KV | J1, J2 | `carter_moteur_5010`, `adaptateur_rotor_5010` | `porte_aimant_arbre_4mm_5010` | ⚠️ archivé (voir plus bas) |
+
+#### Moteurs de gimbal 2206 / 2805 / 2804
 
 Version FOC d'origine : J1 et J3 en MiToot 2206, J2 en 2805, avec un encodeur AS5048A sous le carter. **Le poignet (2804) se monte toujours de cette façon** (voir la partie 3). L'exemple illustré est le **coude** (2206, 2 étages).
 
@@ -404,17 +414,13 @@ Le porte-aimant fait descendre l'aimant de 0,8 mm : utilisez le `support_encodeu
 1. Enfilez le solaire (12 dents) sur le doigt hexagonal. Il doit glisser librement : **il flotte volontairement** pour se centrer entre les satellites.
 2. S'il force, ébavurez l'hexagone au cutter. Pas de colle.
 
-→ Continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**.
-
----
-
-### 1C · FlyCat 5010 (archivé)
+#### Variante FlyCat 5010 (archivé)
 
 > ⚠️ **Version abandonnée.** Le 17/12, l'ESC du 5010 a grillé (voir [le rapport d'incident](docs/incident_2026-12-17_esc_5010.md)). Les pièces et les instructions sont gardées pour mémoire. Si vous reprenez cette version, utilisez le firmware `ESC_5010_AS5048A_PWM_v5_safe.ino` (temps mort de 0,94 µs, pas de boost), une alimentation limitée en courant et un condensateur de bus de 50 V low-ESR.
 
-Le montage suit la version gimbal (1B), avec ces différences :
+Le montage suit les étapes G1 à G6 ci-dessus, avec ces différences :
 
-> **J1 et J2 en FlyCat 5010 750 KV** : différences avec la section 1B.
+> **J1 et J2 en FlyCat 5010 750 KV** : différences avec les étapes G1 à G6.
 >
 > | | J1 base | J2 épaule |
 > |---|---|---|
@@ -441,11 +447,11 @@ Le montage suit la version gimbal (1B), avec ces différences :
 > - **Étape 12** : serrez les tirants en croix dans les écrous du plancher.
 > - **Firmware** : J1/J2 démarrent à `U_LIMIT` = 1 V (voir « Électronique » plus haut).
 
-→ Continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**.
+→ Continuez avec **[1C · Réducteur](#1c--réducteur-commun-aux-deux)**.
 
 ---
 
-### 1D · Réducteur (commun à toutes les versions)
+### 1C · Réducteur (commun aux deux)
 
 Diamètre extérieur : 67 mm, 57,5 mm au poignet. Les images montrent un carter gimbal, mais tout se pose de la même façon sur une flasque NEMA : vue d'ensemble dans [cette image](docs/img/n05_reducteur.webp).
 
