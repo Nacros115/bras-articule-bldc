@@ -1,29 +1,29 @@
 {
  "rapport_1etage": 5.0,
  "rapport_2etages": 25.0,
- "H": 117.7,
+ "H": 145.3,
  "L1": 100.0,
  "L2": 100.0,
- "D": -16.299999999999997,
- "outil_depuis_centre_poignet": 246.44200507313127,
+ "D": -3.0,
+ "outil_depuis_centre_poignet": 246.44200507313116,
  "actionneurs": [
   {
-   "moteur": "5010",
+   "moteur": "NEMA17_42x23",
    "etages": 1,
    "rapport": 5.0,
-   "longueur": 70.7
+   "longueur": 98.30000000000001
   },
   {
-   "moteur": "5010",
+   "moteur": "NEMA17_42x40",
    "etages": 2,
    "rapport": 25.0,
-   "longueur": 87.2
+   "longueur": 132.8
   },
   {
-   "moteur": "2206",
+   "moteur": "NEMA17_42x23",
    "etages": 2,
    "rapport": 25.0,
-   "longueur": 82.5
+   "longueur": 114.80000000000001
   },
   {
    "moteur": "2804",

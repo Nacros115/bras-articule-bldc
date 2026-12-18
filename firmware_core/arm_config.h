@@ -77,9 +77,9 @@
 #define ENC_ERR_MAX         50         /* trames encodeur invalides consecutives avant defaut */
 
 /* --- geometrie (mm), pose zero = bras tendu a la verticale --- */
-#define ARM_H               117.7f     /* hauteur de l'axe d'epaule au-dessus de la base */
+#define ARM_H               145.3f     /* hauteur de l'axe d'epaule (17/12 : carters NEMA 17) */
 #define ARM_L1              100.0f     /* epaule -> coude */
 #define ARM_L2              100.0f     /* coude -> point outil (centre du poignet) */
-#define ARM_D               (-16.3f)   /* deport lateral du plan de l'avant-bras */
+#define ARM_D               (-3.0f)    /* deport lateral du plan de l'avant-bras */
 
 #endif

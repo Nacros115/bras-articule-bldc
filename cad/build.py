@@ -6,6 +6,7 @@ from params import P, ratio, JOINTS, M2206, M2805, M2804, M5010, wrist_params, W
 import gripper as grp
 import gearbox as gb
 import arm
+import nema17 as n17
 from colors import COL
 
 p = P()
@@ -44,6 +45,13 @@ pieces = {
     "porte_aimant_alesage_3.4_MiToot_2204_2206": gb.magnet_holder(p, 3.4),
     "porte_aimant_alesage_3.4_MiToot_2204_2206_teton+0.2": gb.magnet_holder(p, 3.4, 0.2),
     "porte_aimant_alesage_5.4_MiToot_2805_2804": gb.magnet_holder(p, 5.4),
+    # ---- pas a pas NEMA 17 (17/12) : pancake 42x23 (J1, J3) et 42x40 (J2) ; variantes de poches de tete de vis
+    **{f"carter_nema17_{m['name']}": n17.body(p, mo=m) for m in (n17.PANCAKE, n17.N40)},
+    **{f"solaire_nema17_{m['name']}": n17.sun(p, mo=m) for m in (n17.PANCAKE, n17.N40)},
+    **{f"flasque_nema17_{m['name']}_vis_{t}": n17.flange(p, t, mo=m) for m in (n17.PANCAKE, n17.N40) for t in n17.TETES},
+    # pour plus tard (moteur double arbre) : clip encodeur + porte-aimant
+    **{f"futur_support_encodeur_clip_vis_{t}": n17.encoder_clip(p, t) for t in n17.TETES},
+    "futur_porte_aimant_arbre_arriere_O5": n17.magnet_cap(p),
     "base": arm.base(p),
     "equerre_epaule": arm.shoulder_bracket(p),
     "bras": arm.upper_arm(p),

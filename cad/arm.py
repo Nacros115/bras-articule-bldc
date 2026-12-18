@@ -35,7 +35,11 @@ def actuator_dims(p, j):
     if j not in _dims:
         if j < 3:
             mo, stages = JOINTS[j]
-            _dims[j] = actuator(p, stages, mo)
+            if mo.name.startswith("NEMA17"):
+                import nema17
+                _dims[j] = nema17.actuator(p, stages, mo=nema17.MOTEURS[mo.name.split("_")[1]])
+            else:
+                _dims[j] = actuator(p, stages, mo)
         else:
             mo, stages = WRIST_JOINTS[j - 3]
             _dims[j] = actuator(PW, stages, mo)
