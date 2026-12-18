@@ -14,7 +14,7 @@ class P:
     face: float = 8.0         # largeur de denture = 2 roulements 623
     backlash: float = 0.15    # jeu d'impression par flanc de roue (a ajuster a l'imprimante)
     # --- carter ---
-    ring_od: float = 64.0
+    ring_od: float = 67.0     # 18/12 : 64 -> 67 pour noyer les tetes des tirants M3 dans le couvercle
     bolt_circle: float = 57.0
     n_bolts: int = 6
     # --- porte-satellites ---
@@ -52,6 +52,8 @@ class P:
     L1: float = 100.0         # epaule -> coude
     L2: float = 100.0         # coude -> outil
     link_t: float = 6.0
+    cbore_d: float = 6.4      # lamage tete de vis M3 (CHC O5,5 / bouton O5,7)
+    cbore_h: float = 3.3      # profondeur de lamage (tete CHC 3 mm) : toutes les tetes de vis sont noyees
 
 
 def mag_drop(p: P, mo=None) -> float:
@@ -153,7 +155,7 @@ M2204 = Motor("2204", od=27.7, h=12.0, rotor_bc=12.0, rotor_n=4, rotor_d=2.4,
 def wrist_params() -> P:
     """Actionneur compact du poignet : memes nombres de dents (5:1 par etage) en module 0,8,
     carter O54, roulement de sortie 6805-2RS (25x37x7)."""
-    return P(m=0.8, ring_od=54.0, bolt_circle=47.5, carrier_d=34.0,
+    return P(m=0.8, ring_od=57.5, bolt_circle=47.5, carrier_d=34.0,
              ob_d=25.0, ob_D=37.0, ob_B=7.0, ob_seat=37.15, hub_d=24.95, flange_d=40.0, flange_t=5.0,
              link_bc=32.0, mount_bc=42.0, hex_af=4.5)
 

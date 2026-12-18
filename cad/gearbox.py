@@ -140,6 +140,7 @@ def cover(p):
     b = b.cut(cyl(p.ob_d + 6.0, -1, t + 2))
     for x, y in polar(p.bolt_circle / 2, p.n_bolts):
         b = b.cut(cyl(3.4, -1, t + 2, x, y))
+        b = b.cut(cyl(p.cbore_d, t - p.cbore_h, p.cbore_h + 1, x, y))   # tete des tirants noyee
     return b
 
 
