@@ -223,7 +223,7 @@ Un actionneur, c'est **une motorisation** (moteur, carter, éventuellement encod
 | --- | --- | --- |
 | **[1A · Moteurs pas à pas NEMA 17](#1a--moteurs-pas-à-pas-nema-17-version-actuelle)** | J1 et J3 : pancake 42×23 ; J2 : NEMA 17 42 Ncm 42×39 ; drivers TMC2209 | ✅ **version actuelle** |
 | **[1B · Moteurs de gimbal](#1b--moteurs-de-gimbal-2206--2805-version-dorigine)** | MiToot 2206 (J1, J3), 2805 (J2) en FOC, encodeur AS5048A | version d'origine. Le poignet (2804) se monte toujours ainsi |
-| **[1C · FlyCat 5010](#1c--flycat-5010-archive)** | FlyCat 5010 750 KV (J1, J2) | ⚠️ abandonnée après l'[incident du 17/12](docs/incident_2026-12-17_esc_5010.md) |
+| **[1C · FlyCat 5010](#1c--flycat-5010-archivé)** | FlyCat 5010 750 KV (J1, J2) | ⚠️ abandonnée après l'[incident du 17/12](docs/incident_2026-12-17_esc_5010.md) |
 
 Faites la section de **votre** motorisation, puis continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**, commune à toutes.
 
@@ -581,6 +581,28 @@ Voir [l'image du bras](docs/img/bras_cables_vis_noyees.png).
 2. Le bout rond du haut (Ø57,5, trou Ø18) recevra le carter du poignet J4 à l'étape 20. Si vous aviez imprimé l'ancien avant-bras (petite platine carrée), réimprimez-le.
 3. Regroupez les câbles des 3 actionneurs le long du bras avec des colliers, en laissant une boucle à chaque articulation pour qu'ils ne tirent pas en bout de course.
 
+#### Étape 17b — Câbles (cable management)
+
+*Il faut :* colliers de serrage de 2,5 mm (une vingtaine) · gaine tressée de 6 à 8 mm, en option
+
+![Vue d'ensemble du passage des câbles : tout descend côté -X](docs/img/e01_cables_global.webp) ![Bras : J3 et le poignet sur les pontets du bras](docs/img/e02_cables_bras.webp)
+
+![Base : boucle de J1, pontets et encoche](docs/img/e03_cables_base.webp)
+
+Tous les câbles passent **côté −X**, du même côté que les fenêtres des carters. Sur les images :
+- **orange** : J3 ;
+- **bleu** : J2 ;
+- **violet** : J1 ;
+- **gris foncé** : le poignet et la pince.
+
+1. **Poignet et pince** : les câbles descendent l'avant-bras par ses **2 pontets**, placés loin du poignet pour qu'ils ne le gênent pas jusqu'à ±100°. Ils rejoignent la fenêtre de J3.
+2. **J3** : de sa fenêtre, le faisceau descend le bras par ses **2 pontets**, jusqu'à J2. Laissez une **boucle de 3 à 4 cm** au niveau du coude : J3 tourne.
+3. **J2** : son câble rejoint le faisceau sur les **2 pontets du chant −X de l'équerre**. Laissez une boucle au niveau de l'épaule.
+4. **J1** : le faisceau descend le long de J1 en formant une **boucle libre d'environ 6 cm**, car toute l'équerre tourne avec J1. Il passe sur les **2 pontets de la base**, où le câble de J1 le rejoint, puis par l'**encoche au bord de la base** vers l'électronique.
+5. **Contrôle** : faites tourner chaque axe à la main sur toute sa course. Aucun câble ne doit se tendre, frotter sur un engrenage ou se coincer entre deux pièces. Serrez les colliers à la fin, pas avant.
+
+Le ventilateur de chaque carter est côté +X : faites passer son câble par-dessus le carter, jusqu'à la fenêtre −X, et ajoutez-le au faisceau.
+
 ### 3 · Poignet 2 axes
 
 Deux actionneurs compacts (Ø57,5, engrenages module 0,8) à moteur gimbal **2804** : J4 fait basculer la pince (tangage, 2 étages, 25:1), J5 la fait tourner (1 étage, 5:1). Une console en C ramène l'axe de J5 dans l'axe de l'avant-bras, comme un poignet humain. Le tangage est libre sur ±105° (butées logicielles à ±100°).
@@ -777,18 +799,29 @@ Bras tendu à l'horizontale, l'épaule doit fournir environ 1,1 à 1,2 N·m. Ave
 
 ### 5 · Câblage et première mise en route
 
-#### Étape 27 — Câblage : la RA6T3 pilote le bras ; le poignet et la pince attendent une carte plus grande
+#### Étape 27 — Câblage et premiers essais (version pas à pas)
 
-Les 6 moteurs sont des BLDC avec driver 3PWM, et tout le code est dans `firmware_core`. Mais la FPB-RA6T3 n'a que 9 sorties PWM utilisables (6 timers GPT), déjà prises par J1 à J3 : avec elle, on compile avec `WITH_WRIST=0`. Pour le poignet et la pince, il faudra une carte à 18 sorties PWM, puis compiler avec `WITH_WRIST=1` (ressources nécessaires : `FSP_CONFIG.md`, section 7).
+**Bras (J1 à J3), moteurs pas à pas.** Pour l'instant, ils se pilotent avec un **Arduino UNO, un CNC Shield V3 et 3 drivers TMC2209** (axes X, Y, Z) :
 
-1. **RA6T3** : câblage de `firmware_ra6t3/FSP_CONFIG.md` (3 drivers, 3 encodeurs SPI, console SCI0 vers un adaptateur USB-série 3,3 V).
-2. Alimentez les drivers en 12 V **avec une alimentation limitée à ~1 A** pour les premiers essais, puis ouvrez la console à 115200 bauds.
-3. **Bras** : `cal`, bras tendu à la verticale `home`, puis `en`. Testez `j 10 0 0`, `j 0 10 0`, `j 0 0 10`.
-4. **Plus tard, avec la grande carte (WITH\_WRIST=1)** : mêmes commandes, avec `j a b c d e` pour les 5 axes (d = tangage, e = rotation du poignet).
-5. **Pince** : `gh` (elle se ferme doucement jusqu'au contact des patins : c'est le zéro), `go` pour ouvrir à 60 mm, puis `tz` sans rien entre les doigts pour la tare. `g 25` règle l'ouverture en mm.
-6. **Saisie** : posez un objet entre les doigts, `gf 400`. Les doigts se ferment jusqu'à ce que les deux capteurs sentent 400, puis s'arrêtent. Ajustez le seuil après avoir regardé les valeurs avec `t`.
+1. **Drivers** : la broche **EN** du TMC2209 va dans le coin « EN » du support. Posez les cavaliers **M0 et M1**, **pas M2** : ça donne le 1/16. Réglez le Vref à environ **1,1 V** pour les pancakes (J1, J3) et environ **1,4 V** pour J2, mesuré entre la vis du potentiomètre et GND. Collez les dissipateurs.
+2. **Moteurs** : une bobine sur A1-A2, l'autre sur B1-B2. Mesurez au multimètre les paires de fils : environ 4 Ω pour le pancake.
+3. **Ordre d'allumage** : branchez **d'abord l'USB** et téléversez, **puis** l'alimentation moteur (12 à 24 V). Si la broche EN reste à 5 V, posez le cavalier **EN/GND** du shield.
+4. **Ventilateurs** des carters : en 5 V ou en 12 V, selon le modèle.
+5. **Tests** : [`firmware_tests_pas_a_pas/`](firmware_tests_pas_a_pas/). `test_auto_pas_a_pas.ino` fait des allers-retours de 5 tours sur X, Y et Z. `test_vitesse_max_v3.ino` monte la vitesse par paliers, pour trouver la vitesse maximale de chaque axe.
 
-**Le bras n'a pas de frein.** Avant chaque `dis`, ou si un défaut coupe la puissance, tenez-le ou posez-le : il retombe sous son propre poids. Avec le poignet et la pince en 2804, l'épaule demande ~1,2 N·m bras tendu à l'horizontale. Avec le 5010 en 25:1 et un driver de ~10 A, on estime ~2,5 N·m disponibles (à confirmer sur le vrai bras).
+**Poignet et pince (moteurs 2804, FOC).** Ils restent sur le firmware `firmware_core`, avec une carte qui a assez de sorties PWM (`WITH_WRIST=1`, voir `firmware_ra6t3/FSP_CONFIG.md`). Les commandes de la pince :
+- `gh` pour le zéro ;
+- `go` pour ouvrir ;
+- `tz` pour la tare ;
+- `g 25` pour régler l'ouverture ;
+- `gf 400` pour saisir avec un seuil de 400.
+
+**À faire :** le firmware STEP/DIR des axes J1 à J3 sur la carte principale (rampes, homing par StallGuard, sans UART).
+
+**Sécurité :**
+- ne branchez et ne débranchez **jamais** un driver ou un moteur sous tension ;
+- sous tension, les moteurs pas à pas tiennent leur position (couple de maintien) ;
+- **hors tension, le bras retombe** : tenez-le avant de couper.
 
 ### 6 · Le bras en fonctionnement (simulation)
 
