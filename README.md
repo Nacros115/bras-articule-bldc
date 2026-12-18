@@ -150,7 +150,7 @@ python3 check_interferences.py          # contrôle des collisions
 # Tutoriel de montage
 
 
-D'abord on monte les trois actionneurs (moteur + encodeur + réducteur planétaire), puis on assemble le bras. Sur chaque image, la pièce à poser est en **orange** et le trait pointillé indique dans quel sens elle s'emboîte ; ce qui est déjà monté est en gris. 
+On monte d'abord les trois actionneurs (motorisation + réducteur planétaire), puis on assemble le bras. **La version actuelle est en moteurs pas à pas NEMA 17 (section 1A).** Les versions gimbal (1B) et FlyCat 5010 (1C) restent décrites. Sur chaque image, la pièce à poser est en **orange** et le trait pointillé indique dans quel sens elle s'emboîte ; ce qui est déjà monté est en gris. 
 
 ### 0 · Préparation
 
@@ -173,12 +173,15 @@ Ayez tout sous la main avant de commencer. Le chiffre entre parenthèses est le 
 | Roulement 6806-2RS (30×42×7) | 3 |
 | Inserts M3 à chaud, Ø ext. 4 mm | 42 |
 | M3×16 tête fraisée (axes satellites) | 15 |
-| M3×35 CHC (tirants, base) | 6 |
-| M3×50 CHC (tirants, épaule + coude) | 12 |
+| M3×30 CHC ou bouton (tirants, base J1) | 6 |
+| M3×45 CHC ou bouton (tirants, épaule + coude) | 12 |
+| **NEMA :** M3×8 (moteur → flasque) / M3×12 (flasque → carter) / vis sans tête M3×6 (solaire) | 12 / 6 / 3 |
+| **NEMA :** ventilateur 30×30×10 + 4 vis autotaraudeuses | 3 |
+| **NEMA :** driver TMC2209 (BTT) + CNC Shield V3 / carte de commande | 3 |
 | M3×10 CHC (brides, bras) | ~36 |
-| Vis du stator, tête fraisée (diamètre selon moteur) | 6–12 |
-| M2×5 (rotor → adaptateur) | 12 |
-| M2×10 auto-taraudeuse (support encodeur) | 6 |
+| *Gimbal uniquement :* vis du stator, tête fraisée (diamètre selon moteur) | 6–12 |
+| *Gimbal uniquement :* M2×5 (rotor → adaptateur) | 12 |
+| *Gimbal uniquement :* M2×10 auto-taraudeuse (support encodeur) | 6 |
 | Aimant diamétral 6×4 mm (sur porte-aimant imprimé) + carte AS5048A ronde 15×17 | 6 + 6 |
 | **Poignet + pince :** kit moteur 2804 (aimant déjà monté ; la carte AS5600 du kit ne sert pas) + carte AS5048A | 3 + 3 |
 | Vis M2,5×8 tête fraisée (stator 2804) / M2,5×6 (rotor 2804) / rondelles M2 0,5 mm | 12 / 12 / 6 |
@@ -214,18 +217,204 @@ Les moteurs ont leurs propres roulements : on n'y touche pas. Prévoyez 4 ou 5 �
 
 ### 1 · Monter un actionneur — à faire 3 fois
 
-L'exemple illustré est le **coude** (moteur 2206, réducteur 2 étages, 25:1). Les trois actionneurs se montent de la même façon, avec ces différences :
+Un actionneur, c'est **une motorisation** (moteur, carter, éventuellement encodeur) surmontée du **réducteur planétaire**, qui est le même pour toutes les versions. Le projet a connu trois motorisations :
 
-| Actionneur | Moteur | Carter / adaptateur | Couronne | Étages | Tirants |
-| --- | --- | --- | --- | --- | --- |
-| **Base** (J1) | 2206 | `_2206` | `couronne_1etage` | 1 — sauter l'étape 9 | 6 × M3×35 |
-| **Épaule** (J2) | 2805 | `_2805` | `couronne_2etages` | 2 | 6 × M3×50 |
-| **Coude** (J3) | 2206 | `_2206` | `couronne_2etages` | 2 | 6 × M3×50 |
+| Section | Motorisation | Statut |
+| --- | --- | --- |
+| **[1A · Moteurs pas à pas NEMA 17](#1a--moteurs-pas-à-pas-nema-17-version-actuelle)** | J1 et J3 : pancake 42×23 ; J2 : NEMA 17 42 Ncm 42×39 ; drivers TMC2209 | ✅ **version actuelle** |
+| **[1B · Moteurs de gimbal](#1b--moteurs-de-gimbal-2206--2805-version-dorigine)** | MiToot 2206 (J1, J3), 2805 (J2) en FOC, encodeur AS5048A | version d'origine. Le poignet (2804) se monte toujours ainsi |
+| **[1C · FlyCat 5010](#1c--flycat-5010-archive)** | FlyCat 5010 750 KV (J1, J2) | ⚠️ abandonnée après l'[incident du 17/12](docs/incident_2026-12-17_esc_5010.md) |
 
-Collez une étiquette J1 / J2 / J3 sur chaque carter dès l'étape 1 : les trois se ressemblent beaucoup une fois fermés.
+Faites la section de **votre** motorisation, puis continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**, commune à toutes.
 
-> **Mise à jour décembre 2026 : J1 et J2 en FlyCat 5010 750 KV.** Le tableau ci-dessus et les images montrent la
-> version d'origine (2206 / 2805). Pour la base et l'épaule, les étapes changent ainsi :
+| Actionneur | Couronne | Étages | Rapport | Tirants M3, tête noyée dans le couvercle |
+| --- | --- | --- | --- | --- |
+| **Base** (J1) | `couronne_1etage` | 1 (sauter l'étape 9) | 5:1 | 6 × **M3×30** |
+| **Épaule** (J2) | `couronne_2etages` | 2 | 25:1 | 6 × **M3×45** |
+| **Coude** (J3) | `couronne_2etages` | 2 | 25:1 | 6 × **M3×45** |
+
+Ces longueurs de tirants valent pour les carters NEMA et gimbal, dont les inserts sont en haut. Le 5010 utilise des tirants traversants : voir 1C. Collez une étiquette J1 / J2 / J3 sur chaque carter dès le début : une fois fermés, les trois se ressemblent beaucoup.
+
+**Toutes les vis sont en M3.** Les têtes se logent dans des lamages de Ø6,4 × 3,3 mm et ne dépassent nulle part. On visse dans le plastique avec des inserts M3 à chaud (trous de Ø4,0).
+
+---
+
+### 1A · Moteurs pas à pas NEMA 17 (version actuelle)
+
+| Axe | Moteur | Carter / flasque / solaire | Driver TMC2209 : Vref |
+| --- | --- | --- | --- |
+| J1 base | iMetrx pancake 42×23 (13 Ncm, 1 A) | `*_nema17_42x23` | ~1,1 V |
+| J2 épaule | STEPPERONLINE 42 Ncm, 1,5 A, 42×42×39 | `*_nema17_42x40` | ~1,4 V |
+| J3 coude | iMetrx pancake 42×23 | `*_nema17_42x23` | ~1,1 V |
+
+*Quincaillerie par actionneur :*
+- 4 × M3×8 (moteur → flasque) ;
+- 2 × M3×12 (flasque → carter) ;
+- 1 vis sans tête M3×6 (solaire) ;
+- 12 inserts M3 : 6 en haut de la flasque, 2 en haut du carter et 4 sous le carter ;
+- 1 ventilateur 30×30×10 et ses 4 vis autotaraudeuses.
+
+**Où va la flasque ?** La `flasque_nema17` est le **couvercle du carter**, entre le moteur et le réducteur : le moteur se visse **dessous**, le carter s'emboîte dessous, et le réducteur se pose **dessus**. Il ne faut pas la confondre avec les `flasque_porte_sat`, qui sont les petits disques des satellites, dans le réducteur. Choisissez **une seule** variante de flasque, selon vos vis : `_vis_chc`, `_vis_bombee`, `_vis_hex` ou `_vis_fraisee`.
+
+Vue d'ensemble : [planche de montage complète](docs/img/montage_actionneur_pas_a_pas.png).
+
+![Moteur vissé sous la flasque](docs/img/n01_moteur_flasque.webp)
+
+#### Étape N1 — Inserts, puis moteur sous la flasque
+
+1. Posez les inserts : **6 en haut de la flasque** (pour les tirants), **2 en haut du carter** et **4 sous le carter** (pour la fixation à la structure).
+2. Posez le moteur sous la flasque : son **centrage Ø22** entre dans le lamage de la flasque.
+3. Vissez **4 × M3×8** par le dessus. Les têtes se logent dans leurs poches. Le filetage du moteur ne fait que 3 à 4 mm : n'utilisez pas de vis plus longues.
+
+![Moteur et flasque descendus dans le carter, connecteur dans la rainure](docs/img/n02_dans_carter.webp)
+
+#### Étape N2 — Moteur et flasque dans le carter
+
+1. Repérez la **rainure verticale côté −X** du carter : elle aboutit à la fenêtre des fils.
+2. Tournez le moteur pour que son **connecteur 6 broches**, ou le **bloc plastique du câble déjà soudé**, soit en face de cette rainure.
+3. Descendez l'ensemble dans le carter. Le connecteur glisse dans la rainure jusqu'à la fenêtre, et le carré du moteur s'emboîte dans le carter.
+4. Branchez le câble. Il sort par la fenêtre −X.
+
+![Flasque vissée sur le carter](docs/img/n03_flasque_carter.webp)
+
+#### Étape N3 — Flasque → carter
+
+Vissez **2 × M3×12** à travers la flasque, à 90° et à 270°, dans les inserts du carter. Les têtes sont noyées : le dessus de la flasque reste plat, pour poser la couronne.
+
+![Solaire sur l'arbre en D et vis sans tête](docs/img/n04_solaire.webp)
+
+#### Étape N4 — Solaire sur l'arbre en D
+
+1. Enfoncez le `solaire_nema17_*` à fond sur l'arbre Ø5 en D.
+2. Tournez l'arbre jusqu'à voir, par le **trou latéral de la flasque** (à 30°), la vis sans tête M3×6 du moyeu. Serrez-la sur le **méplat** avec une clé de 1,5.
+
+![Ventilateur 30x30 côté +X](docs/img/n07_ventilo.webp) ![L'air ressort par la fenêtre -X](docs/img/n07b_sortie_air.webp)
+
+#### Étape N5 — Ventilateur
+
+1. Vissez le ventilateur 30×30×10 sur le **plat côté +X**, avec 4 vis autotaraudeuses dans les avant-trous.
+2. Montez-le en **soufflant vers le moteur**, étiquette côté carter. L'air ressort par la fenêtre −X.
+
+#### Étape N6 (option, moteur double arbre uniquement) — Encodeur AS5048A
+
+Les moteurs actuels sont à simple arbre : **sautez cette étape**. Le homing se fait par StallGuard. La place est prévue dans le carter : avec un moteur double arbre, faites cette étape **avant N2**.
+
+![Clip encodeur éclaté](docs/img/n08_clip_eclate.webp) ![Clip encodeur monté](docs/img/n08b_clip_monte.webp)
+
+1. Collez l'aimant Ø6×4 dans le `futur_porte_aimant_arbre_arriere_O5`, puis enfoncez celui-ci à fond sur l'arbre **arrière**.
+2. Posez la carte sur les 2 picots du `futur_support_encodeur_clip_*`, **puce vers le moteur**. Écrasez les picots au fer.
+3. Clipsez le support à l'arrière du moteur, **côté ouvert vers le connecteur**. Il pose à plat : chaque tête de vis du moteur a sa poche.
+
+→ Continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**, en posant la couronne **sur la flasque NEMA**.
+
+**Câblage des drivers (CNC Shield V3) :**
+- broche **EN** du TMC2209 dans le coin « EN » du support ;
+- cavaliers **M0 et M1** posés, **pas de cavalier sur M2**, ce qui donne le 1/16 ;
+- cavalier **EN/GND** si EN n'est pas piloté ;
+- branchez d'abord l'USB, puis l'alimentation moteur ;
+- ne branchez et ne débranchez **jamais** un driver ou un moteur sous tension.
+
+Les programmes de test sont dans [`firmware_tests_pas_a_pas/`](firmware_tests_pas_a_pas/).
+
+---
+
+### 1B · Moteurs de gimbal 2206 / 2805 (version d'origine)
+
+Version FOC d'origine : J1 et J3 en MiToot 2206, J2 en 2805, avec un encodeur AS5048A sous le carter. **Le poignet (2804) se monte toujours de cette façon** (voir la partie 3). L'exemple illustré est le **coude** (2206, 2 étages).
+
+| Actionneur | Moteur | Carter / adaptateur |
+| --- | --- | --- |
+| Base (J1) | 2206 | `_2206` |
+| Épaule (J2) | 2805 | `_2805` |
+| Coude (J3) | 2206 | `_2206` |
+
+![Vue éclatée de l'actionneur 2 étages, roulements et vis compris](docs/img/a00_eclate.webp) ![Coupe de l'actionneur monté : roulements, vis, aimant](docs/img/a14_coupe_actionneur.webp)
+
+#### Vue d'ensemble de l'actionneur
+
+De bas en haut : support et carte encodeur, carter moteur, moteur, adaptateur de rotor, solaire d'entrée, couronne, puis pour chaque étage un flasque, trois satellites sur roulements et un porte-satellites, et enfin le roulement 6806, le couvercle et la bride de sortie (en rouge).
+
+Le mouvement passe du rotor à l'adaptateur, puis au solaire par un doigt hexagonal. Les satellites roulent dans la couronne fixe et entraînent le porte-satellites : ×5 par étage.
+
+![Carter vu de dessus](docs/img/a01_carter.webp) ![Carter vu de dessous](docs/img/a01b_carter_dessous.webp)
+
+#### Étape G1 — Poser les inserts du carter moteur
+
+*Il faut :* `carter_moteur_2206` · 10 inserts M3
+
+1. **Dessus (image de gauche)** : 6 inserts dans les trous du bord, ce sont les écrous des tirants. Enfoncez-les bien droit, affleurants.
+2. **Dessous (image de droite)** : 4 inserts dans les trous en diagonale, qui servent à fixer l'actionneur au bras.
+3. Laissez refroidir, puis vérifiez avec une vis M3 que chaque insert visse sans forcer.
+
+Ne posez **aucun** insert dans les 4 trous fraisés du plancher central : ils servent aux vis du stator.
+
+![Moteur descendu dans le carter](docs/img/a02_moteur.webp) ![4 vis fraisées du stator, par le dessous du plancher](docs/img/a02b_vis_stator.webp)
+
+#### Étape G2 — Fixer le moteur dans le carter
+
+*Il faut :* `moteur 2206` · vis fraisées de stator
+
+1. Descendez le moteur **stator en bas, cloche du rotor vers le haut**.
+2. Faites sortir les 3 fils par l'encoche latérale haute du carter.
+3. Par le dessous, vissez le stator à travers le plancher avec des vis à tête fraisée. Le plancher a 4 trous fraisés (2 sur Ø16, 2 sur Ø19) : utilisez ceux qui tombent sur les taraudages de votre moteur, en tournant le moteur si besoin. Choisissez une longueur qui laisse au moins 1 mm de marge avant le bobinage.
+4. Faites tourner la cloche à la main : elle ne doit frotter nulle part.
+
+![Aimant collé en bout d'arbre, vu de dessous](docs/img/a03_aimant.webp) ![Porte-aimants 3,4 et 5,4 mm et leurs aimants](docs/img/x_porte_aimant.webp)
+
+#### Étape G3 — Coller l'aimant sur son porte-aimant, en bout d'arbre
+
+*Il faut :* `aimant diamétral 6×4` · `porte_aimant_alesage_3.4 (2206) / 5.4 (2805)` · `gabarit_aimant`
+
+1. Les moteurs MiToot ont un **arbre creux** (alésage 3,4 mm pour le 2206, 5,4 mm pour le 2805) qui arrive au ras du roulement. Emmanchez le téton du porte-aimant dans l'arbre, avec une petite goutte de colle sur le téton seulement, jusqu'à ce que le disque touche le bout de l'arbre.
+2. Retournez le carter : le disque apparaît dans le trou Ø8 du plancher. Enfoncez le `gabarit_aimant` dans ce trou.
+3. Une goutte de colle sur le disque, puis glissez l'aimant dans le gabarit jusqu'au disque. Laissez prendre, retirez le gabarit (voile de vaseline à l'intérieur pour qu'il ne colle pas).
+4. Vérifiez à la main que le moteur tourne librement : rien ne doit frotter sur le plancher ni sur la bague extérieure du roulement.
+
+Le porte-aimant fait descendre l'aimant de 0,8 mm : utilisez le `support_encodeur_bras_v2`, dont les colonnettes sont allongées d'autant. Vérifiez l'alésage de votre arbre avec un foret de 3,4 ou 5,4 mm avant d'imprimer.
+
+![Carte posée sur les deux picots du support](docs/img/a04b_support_carte.webp) ![Support vissé sous le carter](docs/img/a04_encodeur.webp)
+
+#### Étape G4 — Monter la carte encodeur AS5048A
+
+*Il faut :* `support_encodeur_bras_v2` · 2 × M2×10 auto-taraudeuses · 7 fils souples
+
+1. **Câblage SPI** : le câble 3 fils fourni ne sort que la sortie PWM et ne sert pas. Soudez 7 fils souples de 20 à 30 cm sur la rangée de 7 pastilles : 3V3, 5V, GND, CSn, CLK, MISO, MOSI. Lisez les noms sur la sérigraphie de votre carte. Pour une alimentation en 3,3 V, reliez 3V3 et 5V ensemble.
+2. **Pose sur le support** : enfilez la carte **puce vers le haut** sur les deux picots (image du haut). Les picots passent dans ses deux trous de 12 mm d'entraxe, ce qui centre la puce exactement sur l'axe du moteur. La rangée de pastilles se place côté encoche, pour la sortie des fils.
+3. **Blocage** : écrasez le bout de chaque picot avec la panne du fer, comme un rivet. Une goutte de colle chaude sur chaque picot convient aussi, mais il ne faut pas en mettre sur la puce.
+4. **Fixation sous le carter** : présentez le support sous le carter, encoche alignée sur la petite fente basse, et vissez les 2 vis M2 à travers les colonnettes dans le plancher (image du bas).
+
+**Contrôle :** par la lumière centrale du support, vérifiez que la puce est bien en face de l'aimant. L'entrefer prévu est de 1 mm, pour un aimant 6 × 4 collé au ras du dessous du plancher. Si votre aimant dépasse sous le plancher, mesurez de combien, reportez cette valeur dans `mag_drop` (`params.py`) et réimprimez le support.
+
+![Adaptateur de rotor posé sur la cloche](docs/img/a05_adaptateur.webp) ![4 vis du rotor dans les lamages de l'adaptateur](docs/img/a05b_vis_rotor.webp)
+
+#### Étape G5 — Visser l'adaptateur sur le rotor
+
+*Il faut :* `adaptateur_rotor_2206` · 4 × M2×5
+
+1. Remettez le carter à l'endroit. Posez l'adaptateur sur la cloche, doigt hexagonal vers le haut, trous alignés avec les taraudages du rotor.
+2. Vissez les 4 vis M2. Vérifiez que leur longueur ne touche pas le bobinage : une vis trop longue bloque ou court-circuite le moteur.
+3. Faites tourner : l'hexagone doit tourner rond, sans faux-rond visible.
+
+![Solaire d'entrée enfilé sur l'hexagone](docs/img/a06_solaire.webp)
+
+#### Étape G6 — Enfiler le solaire d'entrée
+
+*Il faut :* `solaire_entree`
+
+1. Enfilez le solaire (12 dents) sur le doigt hexagonal. Il doit glisser librement : **il flotte volontairement** pour se centrer entre les satellites.
+2. S'il force, ébavurez l'hexagone au cutter. Pas de colle.
+
+→ Continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**.
+
+---
+
+### 1C · FlyCat 5010 (archivé)
+
+> ⚠️ **Version abandonnée.** Le 17/12, l'ESC du 5010 a grillé (voir [le rapport d'incident](docs/incident_2026-12-17_esc_5010.md)). Les pièces et les instructions sont gardées pour mémoire. Si vous reprenez cette version, utilisez le firmware `ESC_5010_AS5048A_PWM_v5_safe.ino` (temps mort de 0,94 µs, pas de boost), une alimentation limitée en courant et un condensateur de bus de 50 V low-ESR.
+
+Le montage suit la version gimbal (1B), avec ces différences :
+
+> **J1 et J2 en FlyCat 5010 750 KV** : différences avec la section 1B.
 >
 > | | J1 base | J2 épaule |
 > |---|---|---|
@@ -242,100 +431,31 @@ Collez une étiquette J1 / J2 / J3 sur chaque carter dès l'étape 1 : les trois
 >   d'épaule `ARM_H` du firmware augmente aussi d'autant (J1) : corrigez `arm_config.h`.
 > - **Vis du stator** : vis **CHC M3×6** (tête cylindrique), la tête se loge dans un lamage de 1 mm sous le plancher.
 > - **Adaptateur long + solaire v2** : à remplacer ensemble. L'adaptateur long ne va pas dans l'ancien solaire.
-> - **Étape 1** : pas d'inserts en haut du carter 5010. Glissez un **écrou M3** dans chacune des 5 fentes latérales
+> - **Étape G1** : pas d'inserts en haut du carter 5010. Glissez un **écrou M3** dans chacune des 5 fentes latérales
 >   du plancher (pas de tirant à 180°, c'est la sortie des fils) et tenez-les avec un bout de scotch.
-> - **Étape 2** : le moteur entre par le haut (alésage Ø52). Stator : 4 × M3×6 CHC (croix 16 × 19).
-> - **Étape 3** : l'arbre du 5010 est plein. Mettez une goutte de colle dans le capuchon, enfoncez-le sur le bout
+> - **Étape G2** : le moteur entre par le haut (alésage Ø52). Stator : 4 × M3×6 CHC (croix 16 × 19).
+> - **Étape G3** : l'arbre du 5010 est plein. Mettez une goutte de colle dans le capuchon, enfoncez-le sur le bout
 >   d'arbre qui dépasse sous la base **jusqu'en butée**, puis collez l'aimant 6×4 dans sa poche.
-> - **Étape 5** : le support hélice fileté 6 mm fourni n'est **pas** utilisé. L'adaptateur se visse à sa place sur
+> - **Étape G5** : le support hélice fileté 6 mm fourni n'est **pas** utilisé. L'adaptateur se visse à sa place sur
 >   les 2 trous T-Mount (12 mm d'entraxe), avec les vis du support hélice ou des M3×6 (≤ 3 mm sous l'adaptateur).
 > - **Étape 12** : serrez les tirants en croix dans les écrous du plancher.
 > - **Firmware** : J1/J2 démarrent à `U_LIMIT` = 1 V (voir « Électronique » plus haut).
 
+→ Continuez avec **[1D · Réducteur](#1d--réducteur-commun-à-toutes-les-versions)**.
 
-![Vue éclatée de l'actionneur 2 étages, roulements et vis compris](docs/img/a00_eclate.webp) ![Coupe de l'actionneur monté : roulements, vis, aimant](docs/img/a14_coupe_actionneur.webp)
+---
 
-#### Vue d'ensemble de l'actionneur
+### 1D · Réducteur (commun à toutes les versions)
 
-De bas en haut : support et carte encodeur, carter moteur, moteur, adaptateur de rotor, solaire d'entrée, couronne, puis pour chaque étage un flasque, trois satellites sur roulements et un porte-satellites, et enfin le roulement 6806, le couvercle et la bride de sortie (en rouge).
-
-Le mouvement passe du rotor à l'adaptateur, puis au solaire par un doigt hexagonal. Les satellites roulent dans la couronne fixe et entraînent le porte-satellites : ×5 par étage.
-
-![Carter vu de dessus](docs/img/a01_carter.webp) ![Carter vu de dessous](docs/img/a01b_carter_dessous.webp)
-
-#### Étape 1 — Poser les inserts du carter moteur
-
-*Il faut :* `carter_moteur_2206` · 10 inserts M3
-
-1. **Dessus (image de gauche)** : 6 inserts dans les trous du bord, ce sont les écrous des tirants. Enfoncez-les bien droit, affleurants.
-2. **Dessous (image de droite)** : 4 inserts dans les trous en diagonale, qui servent à fixer l'actionneur au bras.
-3. Laissez refroidir, puis vérifiez avec une vis M3 que chaque insert visse sans forcer.
-
-Ne posez **aucun** insert dans les 4 trous fraisés du plancher central : ils servent aux vis du stator.
-
-![Moteur descendu dans le carter](docs/img/a02_moteur.webp) ![4 vis fraisées du stator, par le dessous du plancher](docs/img/a02b_vis_stator.webp)
-
-#### Étape 2 — Fixer le moteur dans le carter
-
-*Il faut :* `moteur 2206` · vis fraisées de stator
-
-1. Descendez le moteur **stator en bas, cloche du rotor vers le haut**.
-2. Faites sortir les 3 fils par l'encoche latérale haute du carter.
-3. Par le dessous, vissez le stator à travers le plancher avec des vis à tête fraisée. Le plancher a 4 trous fraisés (2 sur Ø16, 2 sur Ø19) : utilisez ceux qui tombent sur les taraudages de votre moteur, en tournant le moteur si besoin. Choisissez une longueur qui laisse au moins 1 mm de marge avant le bobinage.
-4. Faites tourner la cloche à la main : elle ne doit frotter nulle part.
-
-![Aimant collé en bout d'arbre, vu de dessous](docs/img/a03_aimant.webp) ![Porte-aimants 3,4 et 5,4 mm et leurs aimants](docs/img/x_porte_aimant.webp)
-
-#### Étape 3 — Coller l'aimant sur son porte-aimant, en bout d'arbre
-
-*Il faut :* `aimant diamétral 6×4` · `porte_aimant_alesage_3.4 (2206) / 5.4 (2805)` · `gabarit_aimant`
-
-1. Les moteurs MiToot ont un **arbre creux** (alésage 3,4 mm pour le 2206, 5,4 mm pour le 2805) qui arrive au ras du roulement. Emmanchez le téton du porte-aimant dans l'arbre, avec une petite goutte de colle sur le téton seulement, jusqu'à ce que le disque touche le bout de l'arbre.
-2. Retournez le carter : le disque apparaît dans le trou Ø8 du plancher. Enfoncez le `gabarit_aimant` dans ce trou.
-3. Une goutte de colle sur le disque, puis glissez l'aimant dans le gabarit jusqu'au disque. Laissez prendre, retirez le gabarit (voile de vaseline à l'intérieur pour qu'il ne colle pas).
-4. Vérifiez à la main que le moteur tourne librement : rien ne doit frotter sur le plancher ni sur la bague extérieure du roulement.
-
-Le porte-aimant fait descendre l'aimant de 0,8 mm : utilisez le `support_encodeur_bras_v2`, dont les colonnettes sont allongées d'autant. Vérifiez l'alésage de votre arbre avec un foret de 3,4 ou 5,4 mm avant d'imprimer.
-
-![Carte posée sur les deux picots du support](docs/img/a04b_support_carte.webp) ![Support vissé sous le carter](docs/img/a04_encodeur.webp)
-
-#### Étape 4 — Monter la carte encodeur AS5048A
-
-*Il faut :* `support_encodeur_bras_v2` · 2 × M2×10 auto-taraudeuses · 7 fils souples
-
-1. **Câblage SPI** : le câble 3 fils fourni ne sort que la sortie PWM et ne sert pas. Soudez 7 fils souples de 20 à 30 cm sur la rangée de 7 pastilles : 3V3, 5V, GND, CSn, CLK, MISO, MOSI. Lisez les noms sur la sérigraphie de votre carte. Pour une alimentation en 3,3 V, reliez 3V3 et 5V ensemble.
-2. **Pose sur le support** : enfilez la carte **puce vers le haut** sur les deux picots (image du haut). Les picots passent dans ses deux trous de 12 mm d'entraxe, ce qui centre la puce exactement sur l'axe du moteur. La rangée de pastilles se place côté encoche, pour la sortie des fils.
-3. **Blocage** : écrasez le bout de chaque picot avec la panne du fer, comme un rivet. Une goutte de colle chaude sur chaque picot convient aussi, mais il ne faut pas en mettre sur la puce.
-4. **Fixation sous le carter** : présentez le support sous le carter, encoche alignée sur la petite fente basse, et vissez les 2 vis M2 à travers les colonnettes dans le plancher (image du bas).
-
-**Contrôle :** par la lumière centrale du support, vérifiez que la puce est bien en face de l'aimant. L'entrefer prévu est de 1 mm, pour un aimant 6 × 4 collé au ras du dessous du plancher. Si votre aimant dépasse sous le plancher, mesurez de combien, reportez cette valeur dans `mag_drop` (`params.py`) et réimprimez le support.
-
-![Adaptateur de rotor posé sur la cloche](docs/img/a05_adaptateur.webp) ![4 vis du rotor dans les lamages de l'adaptateur](docs/img/a05b_vis_rotor.webp)
-
-#### Étape 5 — Visser l'adaptateur sur le rotor
-
-*Il faut :* `adaptateur_rotor_2206` · 4 × M2×5
-
-1. Remettez le carter à l'endroit. Posez l'adaptateur sur la cloche, doigt hexagonal vers le haut, trous alignés avec les taraudages du rotor.
-2. Vissez les 4 vis M2. Vérifiez que leur longueur ne touche pas le bobinage : une vis trop longue bloque ou court-circuite le moteur.
-3. Faites tourner : l'hexagone doit tourner rond, sans faux-rond visible.
-
-![Solaire d'entrée enfilé sur l'hexagone](docs/img/a06_solaire.webp)
-
-#### Étape 6 — Enfiler le solaire d'entrée
-
-*Il faut :* `solaire_entree`
-
-1. Enfilez le solaire (12 dents) sur le doigt hexagonal. Il doit glisser librement : **il flotte volontairement** pour se centrer entre les satellites.
-2. S'il force, ébavurez l'hexagone au cutter. Pas de colle.
+Diamètre extérieur : 67 mm, 57,5 mm au poignet. Les images montrent un carter gimbal, mais tout se pose de la même façon sur une flasque NEMA : vue d'ensemble dans [cette image](docs/img/n05_reducteur.webp).
 
 ![Couronne posée sur le carter](docs/img/a07_couronne.webp)
 
 #### Étape 7 — Poser la couronne
 
-*Il faut :* `couronne_2etages`
+*Il faut :* `couronne_2etages` (J1 : `couronne_1etage`)
 
-1. Posez la couronne sur le carter en alignant ses 6 trous avec les inserts. Elle n'est pas encore vissée : le couvercle la serrera.
+1. Posez la couronne sur le carter (gimbal, 5010) ou sur la **flasque NEMA**, en alignant ses 6 trous avec les inserts. Elle n'est pas encore vissée : le couvercle la serrera.
 2. Graissez légèrement la denture intérieure.
 
 ![Sous-ensemble porte-satellites éclaté](docs/img/a08_etage1_eclate.webp)
@@ -371,11 +491,11 @@ Base (J1, 1 étage) : utilisez directement le `porte_sat_sortie` à la place du 
 
 #### Étape 10 — Couvercle, roulement de sortie et tirants
 
-*Il faut :* `couvercle` · 6806-2RS · 6 × M3×50 (base : M3×35)
+*Il faut :* `couvercle` · 6806-2RS · 6 × **M3×45** (base J1 : **M3×30**), tête CHC ou bouton
 
 1. Pressez le roulement 6806 dans le couvercle **par le dessous** (image de gauche), jusqu'à la butée, en appuyant sur sa bague extérieure. Il est ensuite tenu par le couvercle à l'extérieur, et à l'intérieur par le moyeu du porte-satellites et la bride (coupe dans « Les roulements »).
 2. Enfilez le couvercle sur le moyeu de sortie (image de droite). Le moyeu entre dans la bague intérieure, et la bague repose sur l'épaulement du porte-satellites.
-3. Passez les 6 tirants par le couvercle et la couronne, jusque dans les inserts du carter. Serrez en étoile, progressivement.
+3. Passez les 6 tirants par le couvercle et la couronne, jusque dans les inserts du carter ou de la flasque NEMA. **Les têtes descendent dans les lamages du couvercle** et ne dépassent pas. Serrez en étoile, progressivement.
 
 Si le réducteur durcit au serrage, c'est qu'un élément est trop haut : desserrez, vérifiez que les étages sont bien descendus et qu'aucun roulement ne dépasse.
 
@@ -390,11 +510,19 @@ Si le réducteur durcit au serrage, c'est qu'un élément est trop haut : desser
 3. Vissez les 4 vis M3×10 dans les lamages centraux : elles se taraudent dans le moyeu.
 4. Tournez la bride à la main : rotation douce, aucun jeu axial perceptible.
 
-Répétez les étapes 1 à 11 pour les deux autres actionneurs, avec les pièces du tableau en haut de cette partie.
+Répétez la section de votre motorisation, puis les étapes 7 à 11, pour les deux autres actionneurs.
 
 ### 2 · Assembler le bras
 
-Toutes les fixations sont des M3×10 dans des inserts. Les actionneurs se vissent **par le fond du carter** (4 inserts du dessous) et les pièces de structure **sur les brides** (4 inserts de la bride). Faites passer les câbles au fur et à mesure.
+Toutes les fixations sont des M3×10 dans des inserts, **têtes noyées dans les lamages** des pièces de structure. Les actionneurs se vissent **par le fond du carter** (4 inserts du dessous), et les pièces de structure **sur les brides** (4 inserts de la bride).
+
+**Câbles, à faire au fur et à mesure :**
+- tout passe **côté −X**, du même côté que les fenêtres des carters ;
+- attachez-les avec des colliers de 2,5 mm sur les **pontets** : 2 sur la base, 2 sur l'équerre, 2 sur le bras et 2 sur l'avant-bras ;
+- descendez-les par l'**encoche de la base** ;
+- laissez une boucle souple au niveau de J1, qui tourne.
+
+Voir [l'image du bras](docs/img/bras_cables_vis_noyees.png).
 
 ![Actionneur J1 sur la base](docs/img/b01_base_J1.webp)
 
@@ -450,12 +578,12 @@ Toutes les fixations sont des M3×10 dans des inserts. Les actionneurs se vissen
 *Il faut :* `avant_bras` · 4 × M3×10
 
 1. Vissez le petit bout de l'avant-bras sur la bride de J3, orienté vers le haut dans le prolongement du bras.
-2. Le bout rond du haut (Ø54, trou Ø18) recevra le carter du poignet J4 à l'étape 20. Si vous aviez imprimé l'ancien avant-bras (petite platine carrée), réimprimez-le.
+2. Le bout rond du haut (Ø57,5, trou Ø18) recevra le carter du poignet J4 à l'étape 20. Si vous aviez imprimé l'ancien avant-bras (petite platine carrée), réimprimez-le.
 3. Regroupez les câbles des 3 actionneurs le long du bras avec des colliers, en laissant une boucle à chaque articulation pour qu'ils ne tirent pas en bout de course.
 
 ### 3 · Poignet 2 axes
 
-Deux actionneurs compacts (Ø54, engrenages module 0,8) à moteur gimbal **2804** : J4 fait basculer la pince (tangage, 2 étages, 25:1), J5 la fait tourner (1 étage, 5:1). Une console en C ramène l'axe de J5 dans l'axe de l'avant-bras, comme un poignet humain. Le tangage est libre sur ±105° (butées logicielles à ±100°).
+Deux actionneurs compacts (Ø57,5, engrenages module 0,8) à moteur gimbal **2804** : J4 fait basculer la pince (tangage, 2 étages, 25:1), J5 la fait tourner (1 étage, 5:1). Une console en C ramène l'axe de J5 dans l'axe de l'avant-bras, comme un poignet humain. Le tangage est libre sur ±105° (butées logicielles à ±100°).
 
 ![Actionneur compact du poignet](docs/img/c01_actionneur_poignet.webp) ![Coupe de l'actionneur du poignet : 6805, 623ZZ, tirants](docs/img/c01b_coupe_poignet.webp)
 
@@ -463,8 +591,8 @@ Deux actionneurs compacts (Ø54, engrenages module 0,8) à moteur gimbal **2804*
 
 *Il faut :* `pièces *_poignet` · 6805-2RS ×2 · 623ZZ ×18 · 20 inserts M3
 
-1. Même procédure qu'aux étapes 1 à 11, avec les pièces suffixées `_poignet`, le carter `carter_moteur_2804_poignet`, l'adaptateur `adaptateur_rotor_2804_poignet`, le support `support_encodeur_2804` et le roulement de sortie **6805-2RS** (25×37×7) à la place du 6806 : il se presse lui aussi **dans le couvercle** du poignet, par le dessous. Les 9 satellites du poignet reçoivent chacun 2 × 623ZZ, comme ceux du bras.
-2. **J4 (tangage)** : couronne 2 étages, tirants M3×50. **J5 (rotation)** : couronne 1 étage, tirants M3×35.
+1. Même procédure que la **version gimbal** : étapes G1 à G6, puis 7 à 11. Prenez les pièces suffixées `_poignet`, le carter `carter_moteur_2804_poignet`, l'adaptateur `adaptateur_rotor_2804_poignet`, le support `support_encodeur_2804` et le roulement de sortie **6805-2RS** (25×37×7) à la place du 6806 : il se presse lui aussi **dans le couvercle** du poignet, par le dessous. Les 9 satellites du poignet reçoivent chacun 2 × 623ZZ, comme ceux du bras.
+2. **J4 (tangage)** : couronne 2 étages, tirants **M3×45**. **J5 (rotation)** : couronne 1 étage, tirants **M3×30**. Dans les deux cas, les têtes sont noyées dans le couvercle.
 3. **Moteur 2804** : le bossage d'arbre (Ø12) passe dans le trou du plancher. Stator : 4 vis **M2,5×8 fraisées** par le dessous (4 mm de vissage maxi dans le moteur). Rotor : 4 vis **M2,5×6** (3 mm maxi, sinon elles touchent le bobinage).
 4. **Encodeur** : pas d'aimant à coller, celui du 2804 est déjà au bout de l'arbre. Retirez la carte AS5600 du kit et montez notre carte AS5048A sur `support_encodeur_2804`, avec **2 rondelles M2 de 0,5 mm** sous chaque colonnette. Visez 0,5 à 2 mm entre l'aimant et la puce : ajoutez ou retirez des rondelles selon la mesure.
 
