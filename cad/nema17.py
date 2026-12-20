@@ -56,7 +56,8 @@ FLOOR_T = 7.0      # fond du carter (inserts de fixation)
 SKIRT = 9.0        # longueur des doigts du clip sur le corps moteur
 SUP_W = 2.2        # paroi du clip
 SUP_LEDGE = 14.5   # demi-largeur interieure de la paroi qui pose a plat sur la face arriere
-SUP_R = 28.0       # le clip est rogne par un cercle O56 (rentre dans le carter)
+SUP_R = 28.0       # alesage du carter = 2*SUP_R + 0,6 = O56,6
+CLIP_JEU = 0.7     # 20/12 : clip rogne a O54,6 -> 1 mm de jeu au rayon dans le carter (O56 = trop serre en PETG)
 CAP_WEB = 0.6
 CAP_ENG = 8.0      # longueur d'arbre arriere engagee dans le porte-aimant
 SET_Z = -2.5       # hauteur de la vis sans tete du solaire (sur le meplat)
@@ -66,7 +67,7 @@ AB_ANG = (90.0, 270.0)   # vis flasque -> carter
 CONN_W_MAX = 20.0      # largeur max du connecteur / bloc de cable cote moteur
 CONN_OUT_MAX = 8.5     # depassement max hors du carre de 42,3
 FAN = 30.0; FAN_T = 10.0; FAN_PITCH = 24.0; FAN_X = 27.0
-AB_R = 27.0
+AB_R = 29.0          # 20/12 : 27 -> 29 (passage elargi pour le clip encodeur ; paroi >= 2 mm autour des inserts)
 
 
 def _box(x0, x1, y0, y1, z0, z1):
@@ -164,8 +165,13 @@ def body(p, mo=None):
     ztop = -T
     zr = z_rear(mo=M)
     b = cyl(p.ring_od, zb, ztop - zb)
-    sq = M["side"] + 0.3
-    b = b.cut(_box(-sq / 2, sq / 2, -sq / 2, sq / 2, zr + SKIRT - 0.5, ztop + 1))   # corps moteur (anti-rotation)
+    # 20/12 : le passage du haut laisse descendre le moteur AVEC le clip encodeur monte (46,9 de cote) :
+    # carre 47,6 rogne par l'alesage O56,6. Le moteur ne s'appuie plus sur ce carre : c'est la flasque
+    # (2 vis M3 x 12 dans le carter) qui le tient et l'empeche de tourner.
+    sq = 2 * (M["side"] / 2 + 0.1 + SUP_W) + 0.7
+    pas = _box(-sq / 2, sq / 2, -sq / 2, sq / 2, zr + SKIRT - 0.5, ztop + 1).intersect(
+        cyl(2 * SUP_R + 0.6, zr + SKIRT - 1.0, ztop - zr - SKIRT + 3.0))
+    b = b.cut(pas)
     b = b.cut(cyl(2 * SUP_R + 0.6, zb + FLOOR_T, zr + SKIRT + 0.5 - (zb + FLOOR_T)))  # clip encodeur
     for a in AB_ANG:                                                                  # inserts M3 flasque
         x, y = AB_R * math.cos(math.radians(a)), AB_R * math.sin(math.radians(a))
@@ -240,7 +246,7 @@ def encoder_clip(p, tete="chc", mo=None):
     d = sup_dims(p, mo=M)
     hi = M["side"] / 2 + 0.1                 # interieur de la jupe (contre le corps)
     ho = hi + SUP_W
-    outer = _box(-ho, ho, -ho, ho, -SKIRT, d["plate_out"]).intersect(cyl(2 * SUP_R, -SKIRT - 1, d["plate_out"] + SKIRT + 2))
+    outer = _box(-ho, ho, -ho, ho, -SKIRT, d["plate_out"]).intersect(cyl(2 * (SUP_R - CLIP_JEU), -SKIRT - 1, d["plate_out"] + SKIRT + 2))
     b = outer.cut(_box(-hi, hi, -hi, hi, -SKIRT - 1, SKIRT + 1))              # jupe
     b = b.cut(_box(-SUP_LEDGE, SUP_LEDGE, -SUP_LEDGE, SUP_LEDGE, -1, d["plate_in"] + 0.001))   # interieur
     # doigts : 2 fentes par cote, bossette 0,35 mm vers l'interieur au bout
