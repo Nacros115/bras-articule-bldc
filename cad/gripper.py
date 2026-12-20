@@ -167,6 +167,9 @@ def rod_adapter():
         d = d.cut(cyl(mo.rotor_d, z0 - 1, 5, x, y)).cut(cyl(4.2, z0 + 3.0, 10, x, y))
     d = d.cut(cyl(mo.shaft_d + 0.3, z0 - 1, 2.0)).cut(cyl(4.3, z0 + 1, 12))   # degagement de 1 mm sur l'arbre
     hexp = cq.Workplane("XY").workplane(offset=Z_ADAPT1 - 3.4).polygon(6, 7.2 / math.cos(math.pi / 6)).extrude(3.5)
+    # 20/12 : sans tige filetee -> vis M4 x 30/35 tete EN BAS (CHC O7 ou H 7 mm), tete logee dans l'adaptateur,
+    # bloquee par l'ecrou M4 du haut. Poche O8,4 de z0-1 a z0+5,2 (tete 4 mm au-dessus du degagement d'arbre).
+    d = d.cut(cyl(8.4, z0 - 1, 6.2))
     return d.cut(hexp)
 
 
