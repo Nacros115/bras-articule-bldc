@@ -159,7 +159,7 @@ def flange(p, tete="chc", mo=None):
     return b
 
 
-def body(p, mo=None):
+def body(p, mo=None, passage_clip=True):
     """Carter : z de -cup_depth a -T. Ferme en bas (inserts de fixation), ouvert en haut."""
     M = mo or NEMA; T = tf(M)
     zb = -cup_depth(p, mo=M)
@@ -169,9 +169,13 @@ def body(p, mo=None):
     # 20/12 : le passage du haut laisse descendre le moteur AVEC le clip encodeur monte (46,9 de cote) :
     # carre 47,6 rogne par l'alesage O56,6. Le moteur ne s'appuie plus sur ce carre : c'est la flasque
     # (2 vis M3 x 12 dans le carter) qui le tient et l'empeche de tourner.
-    sq = 2 * (M["side"] / 2 + 0.1 + SUP_W) + 0.7
-    pas = _box(-sq / 2, sq / 2, -sq / 2, sq / 2, zr + SKIRT - 0.5, ztop + 1).intersect(
-        cyl(2 * SUP_R + 0.6, zr + SKIRT - 1.0, ztop - zr - SKIRT + 3.0))
+    if passage_clip:
+        sq = 2 * (M["side"] / 2 + 0.1 + SUP_W) + 0.7
+        pas = _box(-sq / 2, sq / 2, -sq / 2, sq / 2, zr + SKIRT - 0.5, ztop + 1).intersect(
+            cyl(2 * SUP_R + 0.6, zr + SKIRT - 1.0, ztop - zr - SKIRT + 3.0))
+    else:   # carter O64 sans encodeur : carre ajuste au moteur (anti-rotation), paroi epaisse autour des inserts a r=27
+        sq = M["side"] + 0.3
+        pas = _box(-sq / 2, sq / 2, -sq / 2, sq / 2, zr + SKIRT - 0.5, ztop + 1)
     b = b.cut(pas)
     b = b.cut(cyl(2 * SUP_R + 0.6, zb + FLOOR_T, zr + SKIRT + 0.5 - (zb + FLOOR_T)))  # clip encodeur
     for a in AB_ANG:                                                                  # inserts M3 flasque
