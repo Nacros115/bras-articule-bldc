@@ -63,6 +63,11 @@ pieces.update({
     "carter_moteur_2804_poignet": gb.motor_cup(pw, M2804),
     "adaptateur_rotor_2804_poignet": gb.rotor_adapter(pw, M2804),
     "support_encodeur_2804": gb.encoder_support(pw, M2804),
+    # 21/12 : poignet J4/J5 en 2805 (le 2804 va a la pince)
+    "carter_moteur_2805_poignet": gb.motor_cup(pw, M2805),
+    "adaptateur_rotor_2805_poignet": gb.rotor_adapter(pw, M2805),
+    "support_encodeur_2805_poignet": gb.encoder_support(pw, M2805),
+    "porte_aimant_alesage_5.4_2805_poignet": gb.magnet_holder(pw, 5.4),
     "solaire_entree_poignet": gb.sun_input(pw),
     "satellite_poignet": gb.planet(pw),
     "flasque_porte_sat_poignet": gb.lower_plate(pw),

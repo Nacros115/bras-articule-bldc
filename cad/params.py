@@ -116,8 +116,11 @@ CAP_GAP = 0.3     # jeu entre le haut du capuchon et le dessous du plancher
 # od et h MESURES (21/11) : 2206 = 27,7 x 14,0 mm ; 2805 = 34,5 x 13,2 mm. Entraxes encore a verifier.
 M2206 = Motor("2206", od=27.7, h=14.0, rotor_bc=12.0, rotor_n=4, rotor_d=2.4,
               stator_holes=[(16.0, 2, 0.0), (19.0, 2, 90.0)])
-M2805 = Motor("2805", od=34.5, h=13.2, rotor_bc=12.0, rotor_n=4, rotor_d=2.4,
-              stator_holes=[(16.0, 2, 0.0), (19.0, 2, 90.0)])
+# 21/12 : plan vendeur du 2805-140KV (Nayel en a 2) : O34,2 x 14,2 ; stator 4 x M2,5 sur O19 ; rotor 4 x M2 sur O12 ;
+#   arbre creux (trou O4,8 cote rotor, ~O5,4). Pas de bossage ni d'aimant fournis -> aimant diametral colle au bout
+#   de l'arbre creux (porte-aimant). Disposition des trous du stator supposee comme le 2804 (en X a 45 deg).
+M2805 = Motor("2805", od=34.5, h=14.2, rotor_bc=12.0, rotor_n=4, rotor_d=2.4,
+              stator_holes=[(19.0, 4, 45.0)], stator_d=2.9, shaft_d=7.0, mass_g=41.0)
 
 # FlyCat i-Rotor 5010 750 KV (12N14P, stator 4007, ~90 g) - fiche rotorama.com :
 #   base 4 x M3 en croix 19 x 16 ; rotor « T-Mount » 2 vis a 12 mm d'entraxe (trous O3,4 : M3 ou M2).
@@ -171,7 +174,7 @@ M2804 = Motor("2804", od=34.5, h=15.0, rotor_bc=16.0, rotor_n=4, rotor_d=2.9,
               boss_d=12.0, boss_h=4.5, mag_drop=0.5, enc_shim=1.0, mass_g=45.0)
 
 # (moteur, etages) : J4 = tangage du poignet, J5 = rotation de la pince
-WRIST_JOINTS = [(M2804, 2), (M2804, 1)]
+WRIST_JOINTS = [(M2805, 2), (M2805, 1)]   # 21/12 : 2 x 2805 au poignet, le 2804 va a la pince
 GRIPPER_MOTOR = M2804
 
 
