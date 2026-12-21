@@ -21,6 +21,17 @@ DFRobot SEN0705.
 >
 > Planches de montage : [actionneur](docs/img/montage_actionneur_pas_a_pas.png), [option encodeur](docs/img/montage_option_encodeur_clip.png), [ventilateur](docs/img/ventilo_carter.png).
 >
+> ### Mise à jour du 19 au 21/12 : entretoise du réducteur, pièces Ø64, poignet en 2805
+> - **Entretoise de 1 mm entre la flasque NEMA et la couronne** : les têtes des vis fraisées du premier porte-satellites frottaient sur la flasque au serrage et bloquaient le réducteur. Couronnes disponibles avec l'entretoise **intégrée** (`couronne_*_entretoise_integree`) ou anneau séparé (`entretoise_1mm_reducteur_*`). Les **solaires NEMA font +1 mm** (dents en face des satellites) et leur méplat en D est à ras (il dépassait de 1 mm). Tirants inchangés : M3×30 / M3×45. `ARM_H` passe à 147,8 mm.
+> - **Deux familles de pièces NEMA, à ne pas mélanger** :
+>   - **Ø64** (`*_O64*`) : diamètre d'origine, vis flasque → carter à 27 mm du centre, carré du carter ajusté au moteur (sans encodeur). Flasques et couvercles Ø64 avec toutes les têtes CHC noyées. `carter_nema17_42x23_O64_J3`.
+>   - **Ø67** : passage du carter élargi à 47,6 mm pour descendre le moteur **avec** le clip encodeur monté (clip rogné à Ø54,6), vis flasque → carter à 29 mm.
+> - **Poignet J4/J5 en 2805-140KV** (plan vendeur : Ø34,2 × 14,2, stator 4× M2,5 sur Ø19, rotor 4× M2 sur Ø12, arbre creux) ; le **2804** va à la **pince**. Pièces : `carter_moteur_2805_poignet`, `adaptateur_rotor_2805_poignet`, `support_encodeur_2805_poignet`, `porte_aimant_alesage_5.4_2805_poignet` ; le reste du réducteur du poignet est inchangé.
+> - **Pince sans tige filetée** : l'adaptateur rotor → tige accepte une **vis M4×35 tête en bas** (tête logée dans l'adaptateur, bloquée par l'écrou M4 du haut). Fixation sur le rotor du 2804 : 4× M2,5×5.
+> - **Plans cotés de la pince** : `docs/plans/plans_pince_cotes.pdf` (11 planches, générées par `cad/plans_pince.py`).
+> - **Images** (`docs/img/`) : `assemblage_actionneur_nema17_42x23.png`, `assemblage_actionneur_42x23_couronne_integree.png`, `entretoise_1mm_montage.png`, `inserts_actionneur_nema.png` (12 inserts M3×4×Ø5 par actionneur), `montage_main_complete.png`, `solaire_languette_a_couper.png`.
+> - **Pas à pas (UNO + CNC Shield V3 + TMC2209, sans UART)** : cavaliers M0+M1 (1/16), Vref ≈ 1,1 V (pancake) / 1,4 V (J2). Si le moteur vibre sans tourner : alimentation limitée en courant (prévoir ≥ 3 A) ou paires de bobines inversées. S'il décroche une fois le réducteur serré : vérifier l'entretoise et l'absence de point dur à la main.
+>
 > ### Mise à jour du 18/12 : têtes de vis noyées, M3 partout, passages de câbles
 > - **Toutes les vis de structure sont en M3.** Les trous de passage font Ø3,4. Là où on visse dans le plastique, on utilise des **inserts M3 à chaud** (trous de Ø4,0) : sous les carters, en haut des flasques et des carters, sur les brides de sortie et dans la plaque de la pince. La base passe aussi en M3, au lieu de M4.
 >   Seules exceptions, imposées par le matériel : la tige filetée M4 de la pince (c'est le mécanisme), les 2 vis M2 du patin TPU et les vis d'origine des moteurs 2804.
