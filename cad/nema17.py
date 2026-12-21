@@ -221,7 +221,7 @@ def sun(p, mo=None):
     s = s.cut(cyl(M["shaft_d"] + 0.12, zh - 1, z_top - zh + 2))   # partie ronde
     # ... puis la partie en D : on remet de la matiere cote meplat
     flat_off = M["d_flat"] - M["shaft_d"] / 2 + 0.05           # centre -> plat
-    plug = _box(flat_off, 4.0, -3.0, 3.0, zd, z_top + 1).intersect(cyl(M["shaft_d"] + 0.2, zd, z_top - zd + 1))
+    plug = _box(flat_off, 4.0, -3.0, 3.0, zd, z_top).intersect(cyl(M["shaft_d"] + 0.2, zd, z_top - zd))   # 21/12 : affleurant (depassait de 1 mm)
     s = s.union(plug.rotate((0, 0, 0), (0, 0, 1), SET_ANG))
     # vis sans tete M3 (avant-trou O2,6) dirigee vers le plat
     hole = cq.Workplane("YZ").circle(1.3).extrude(10).translate((0, 0, SET_Z))
