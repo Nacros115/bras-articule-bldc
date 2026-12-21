@@ -67,6 +67,7 @@ AB_ANG = (90.0, 270.0)   # vis flasque -> carter
 CONN_W_MAX = 20.0      # largeur max du connecteur / bloc de cable cote moteur
 CONN_OUT_MAX = 8.5     # depassement max hors du carre de 42,3
 FAN = 30.0; FAN_T = 10.0; FAN_PITCH = 24.0; FAN_X = 27.0
+GB_LIFT = 1.0        # 21/12 : entretoise de 1 mm flasque -> couronne (tetes des vis du porte-satellites)
 AB_R = 29.0          # 20/12 : 27 -> 29 (passage elargi pour le clip encodeur ; paroi >= 2 mm autour des inserts)
 
 
@@ -213,7 +214,7 @@ def fan_dummy(p, mo=None):
 def sun(p, mo=None):
     """Solaire d'entree a moyeu pour arbre O5 en D, vis sans tete M3 (taraudee dans le PETG) sur le meplat."""
     M = mo or NEMA; T = tf(M)
-    z_top = gb.stage_base(p, 0) + p.plate_t + p.boss_h + p.face - 0.3
+    z_top = gb.stage_base(p, 0) + p.plate_t + p.boss_h + p.face - 0.3 + GB_LIFT   # 21/12 : +1 mm (entretoise)
     zh = -T + M["pilot_h"] + 0.9                       # bas du moyeu : au-dessus du centrage
     s = gb.sun_teeth(p, -0.7, z_top).union(cyl(15.0, zh, -0.7 - zh))
     zd = -T + M["d_from"] - 0.5                         # debut du meplat (un peu avant, par securite)
@@ -294,11 +295,23 @@ def motor_dummy(mo=None):
 
 
 # ----------------------------------------------------------------------------- assemblage
+def spacer(p, t=None):
+    """Entretoise entre le dessus de la flasque (z = 0) et la couronne : anneau aux 6 tirants, centre degage
+    pour le porte-satellites (O carrier_d + 2) -> les tetes des vis du flasque inferieur ne touchent plus."""
+    t = GB_LIFT if t is None else t
+    b = cyl(p.ring_od, 0, t).cut(cyl(p.carrier_d + 2.0, -1, t + 2))
+    for x, y in polar(p.bolt_circle / 2, p.n_bolts):
+        b = b.cut(cyl(3.4, -1, t + 2, x, y))
+    return b
+
+
 def actuator(p, stages, tete="chc", mo=None):
     M = mo or NEMA; T = tf(M)
     parts, _, zo = gb.actuator(p, stages, _GimbalStub())
-    keep = [x for x in parts if not x[0].startswith(("carter_moteur", "moteur", "support_encodeur",
-                                                      "adaptateur_rotor", "solaire_entree"))]
+    keep = [(nm, sh.translate((0, 0, GB_LIFT)), c) for nm, sh, c in parts
+            if not nm.startswith(("carter_moteur", "moteur", "support_encodeur", "adaptateur_rotor", "solaire_entree"))]
+    zo = zo + GB_LIFT
+    keep.append(("entretoise_1mm", spacer(p), "dimgray"))
     zr = z_rear(mo=M)
     flip = lambda s: s.mirror("XY").translate((0, 0, zr))     # repere clip / porte-aimant -> repere module
     mine = [(f"flasque_nema17_{M['name']}", flange(p, tete, mo=M), "gray"),
