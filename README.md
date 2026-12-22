@@ -8,6 +8,8 @@ DFRobot SEN0705.
 
 *Simulation non interactive : prise et dépose d'un objet de 25 mm, avec la simulation des deux capteurs tactiles.*
 
+> 🌐 **Page OSHWLab :** https://oshwlab.com/nkhouatra4/project_hnwfqyts — carte de commande : `hardware/pulpy_arm_shield/`
+
 > ## ⚠️ Mise à jour du 17/12/2026 : J1, J2 et J3 passent en moteurs pas à pas
 > L'ESC du FlyCat 5010 a grillé : le condensateur de bus a éclaté, et la carte et le moteur ont fumé. La cause est un firmware SimpleFOC écrit par Claude, avec un temps mort trop court, un alignement jusqu'à 2 V et un boost jusqu'à 25 A. Le récit complet, le code responsable et l'analyse sont dans **[docs/incident_2026-12-17_esc_5010.md](docs/incident_2026-12-17_esc_5010.md)**.
 >
