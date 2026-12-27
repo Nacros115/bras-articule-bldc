@@ -5,7 +5,7 @@
 ![Appli de pilotage du bras](docs/img/appli_animation.gif)
 
 
-**PULPY_GEMINI_ELRS** · bras imprimé en 3D, moteurs brushless avec encodeurs AS5048A, réducteurs planétaires
+**PULPY** · bras imprimé en 3D, moteurs brushless avec encodeurs AS5048A, réducteurs planétaires
 imprimables, carte **Renesas FPB-RA6T3** (FSP / e² studio), pince à biellettes avec deux capteurs tactiles
 DFRobot SEN0705.
 
