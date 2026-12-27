@@ -23,6 +23,14 @@ DFRobot SEN0705.
 >
 > Planches de montage : [actionneur](docs/img/montage_actionneur_pas_a_pas.png), [option encodeur](docs/img/montage_option_encodeur_clip.png), [ventilateur](docs/img/ventilo_carter.png).
 >
+> ### Mise à jour du 22 au 27/12 : pilotage complet, appli Processing, socle large, supports électronique
+>
+> - **Firmware complet** (`firmware_bras_complet/`) pour la FPB-RA6T3 : J1–J3 en pas à pas (TMC2209 STEP/DIR, AccelStepper, non bloquant), pince 2804 et J5 (2805) sur **2 SimpleFOC Mini v2** commandés **sans SimpleFOC** (sinus centré + PWM GPT `PwmOut`), **boucle ouverte ou boucle fermée** (FOC en tension avec l'AS5600 de la pince), capteur tactile DFRobot SEN0705 sur `Serial1`. Protocole série ligne par ligne (voir l'en-tête du fichier). Alimentation 12 V pour tout.
+> - **Appli de pilotage** (`appli_processing/bras_pulpy_controle/`, Processing 4) : attend la connexion du bras (détection automatique du port), curseurs J1–J5 + pince en direct, choix boucle ouverte **ou** fermée, modèle 3D du bras (consigne en fantôme + position mesurée), carte de chaleur du capteur tactile, thème foncé.
+> - **Pince** : test `firmware_tests_pince/pince_2804_openloop_maison/` (fonctionne sur la carte : phase 3 sur **D6**, PWM par `PwmOut`, mise à jour à 20 kHz). Variante **vis M3** (`pince_adaptateur_vis_M3_2804`, `pince_chariot_M3`, `pince_fourche_M3`).
+> - **Réducteurs** : fraisage des flasques porte-satellites approfondi (Ø7,2 × 2 mm, les têtes fraisées M3 finissent sous la surface) ; J1 en option avec **couronne +3 mm** (`couronne_1etage_O67_entretoise_4mm_J1_plus3`) + **solaire +3 mm** (tirants M3×35) ; adaptateur rotor 2805 v2 (doigt 4,2 sur plats).
+> - **Structure** : avant-bras v2 à **trous oblongs** (rattrape Ø37 à Ø45 aux deux bouts), adaptateurs universels pour un ancien J4, **socle large 240 × 240** (nervures arrondies + congés, 4 poches de lest, 7 logements de patins Ø21), **supports électronique** FPB (clips) + 2 Mini v2 (vis M2 auto-taraudeuses) dont une **plaque unique** pour le quart +X du socle (`cad/support_cartes.py`).
+
 > ### Mise à jour du 19 au 21/12 : entretoise du réducteur, pièces Ø64, poignet en 2805
 > - **Entretoise de 1 mm entre la flasque NEMA et la couronne** : les têtes des vis fraisées du premier porte-satellites frottaient sur la flasque au serrage et bloquaient le réducteur. Couronnes disponibles avec l'entretoise **intégrée** (`couronne_*_entretoise_integree`) ou anneau séparé (`entretoise_1mm_reducteur_*`). Les **solaires NEMA font +1 mm** (dents en face des satellites) et leur méplat en D est à ras (il dépassait de 1 mm). Tirants inchangés : M3×30 / M3×45. `ARM_H` passe à 147,8 mm.
 > - **Deux familles de pièces NEMA, à ne pas mélanger** :

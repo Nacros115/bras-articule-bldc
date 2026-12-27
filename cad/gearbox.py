@@ -84,7 +84,8 @@ def lower_plate(p):
     for x, y in polar(a, p.n_planets):
         b = b.union(cyl(5.0, p.plate_t, p.boss_h, x, y))
         b = b.cut(cyl(3.2, -1, p.plate_t + p.boss_h + 2, x, y))
-        cone = cq.Workplane("XY").add(cq.Solid.makeCone(3.2, 1.6, 1.6, cq.Vector(x, y, 0), cq.Vector(0, 0, 1)))
+        # fraisage 90 deg O7,2 x 2,0 : une tete fraisee M3 ISO (O6, h 1,7) finit ~0,3 mm SOUS la face (retrait FDM compris)
+        cone = cq.Workplane("XY").add(cq.Solid.makeCone(3.6, 1.6, 2.0, cq.Vector(x, y, -0.001), cq.Vector(0, 0, 1)))
         b = b.cut(cone)
     return b
 

@@ -128,7 +128,7 @@ def socle():
     return b
 
 
-def fork():
+def fork(vis=4):
     """Fourche : anneau + 2 flasques (pivots A sur +y, B sur -y) + pont qui porte la tige M4."""
     z0 = Z_ADAPT1 + 1.0
     zt = B_Z + 6.0
@@ -149,7 +149,7 @@ def fork():
         f = f.union(ch)
     zb = A_Z - 4.0
     f = f.union(box(-CAR_X - 0.5, CAR_X + 0.5, -Y_CHEEK[0] - 0.5, Y_CHEEK[0] + 0.5, zb, zb + 4.0))
-    f = f.cut(cyl(4.3, zb - 1, 6))
+    f = f.cut(cyl(VIS[vis]["trou"], zb - 1, 6))
     # degager l'anneau la ou passent les vis de la fourche (acces tournevis) : rien a faire, vis par le haut
     # passe-cables : 2 pontets sur la flasque -y (cables des capteurs et du moteur)
     for x in (-16, 10):
@@ -159,17 +159,23 @@ def fork():
     return f
 
 
-def rod_adapter():
-    """Adaptateur rotor du moteur -> tige M4 (ecrou M4 colle au frein-filet fort)."""
+# 23/12 : variante M3 (pas de visserie M4 sous la main) -> vis M3 x 30..45 tete en bas + 2 ecrous M3
+VIS = {4: dict(trou=4.3, tete=8.4, ecrou_plats=7.2, ecrou_h=3.5, passage=4.6, ecrou_ch=3.4),
+       3: dict(trou=3.4, tete=6.4, ecrou_plats=5.7, ecrou_h=2.7, passage=3.6, ecrou_ch=2.7)}
+
+
+def rod_adapter(vis=4):
+    """Adaptateur rotor du moteur -> vis M4 (ou M3) tete en bas, bloquee par l'ecrou du haut."""
+    V = VIS[vis]
     z0 = Z_ROTOR + 0.5
     d = cyl(mo.rotor_bc + 8.0, z0, 3.0).union(cyl(12.0, z0 + 3.0, 9.0))
     for x, y in polar(mo.rotor_bc / 2, mo.rotor_n, 45):
         d = d.cut(cyl(mo.rotor_d, z0 - 1, 5, x, y)).cut(cyl(4.2, z0 + 3.0, 10, x, y))
-    d = d.cut(cyl(mo.shaft_d + 0.3, z0 - 1, 2.0)).cut(cyl(4.3, z0 + 1, 12))   # degagement de 1 mm sur l'arbre
-    hexp = cq.Workplane("XY").workplane(offset=Z_ADAPT1 - 3.4).polygon(6, 7.2 / math.cos(math.pi / 6)).extrude(3.5)
+    d = d.cut(cyl(mo.shaft_d + 0.3, z0 - 1, 2.0)).cut(cyl(V["trou"], z0 + 1, 12))   # degagement de 1 mm sur l'arbre
+    hexp = cq.Workplane("XY").workplane(offset=Z_ADAPT1 - V["ecrou_h"] + 0.1).polygon(6, V["ecrou_plats"] / math.cos(math.pi / 6)).extrude(V["ecrou_h"])
     # 20/12 : sans tige filetee -> vis M4 x 30/35 tete EN BAS (CHC O7 ou H 7 mm), tete logee dans l'adaptateur,
     # bloquee par l'ecrou M4 du haut. Poche O8,4 de z0-1 a z0+5,2 (tete 4 mm au-dessus du degagement d'arbre).
-    d = d.cut(cyl(8.4, z0 - 1, 6.2))
+    d = d.cut(cyl(V["tete"], z0 - 1, 6.2))
     return d.cut(hexp)
 
 
@@ -187,7 +193,8 @@ def encoder_support_placed():
 
 
 # ------------------------------------------------------------------ pieces mobiles (a un angle th)
-def carriage(th):
+def carriage(th, vis=4):
+    V = VIS[vis]
     ez = A_Z - carriage_s(th)
     c = box(-CAR_X, CAR_X, -CAR_Y, CAR_Y, ez - CAR_H / 2, ez + CAR_H / 2)
     for sx in (1, -1):
@@ -195,9 +202,10 @@ def carriage(th):
         bo = bo.union(ycyl(6.0, sx * EX, ez, *Y_BOSS))
         bo = bo.cut(ycyl(PIN_PRESS, sx * EX, ez, Y_BOSS[0] - 1, Y_BOSS[1] + 1))
         c = c.union(bo)
-    c = c.cut(cyl(4.6, ez - 10, 20))
-    nut = cq.Workplane("XY").workplane(offset=ez - 1.7).polygon(6, 7.2 / math.cos(math.pi / 6)).extrude(3.4)
-    c = c.cut(nut).cut(box(-3.6, 3.6, -CAR_Y - 1, 0, ez - 1.7, ez + 1.7))     # ecrou introduit par le cote
+    c = c.cut(cyl(V["passage"], ez - 10, 20))
+    hh, wf = V["ecrou_ch"] / 2, V["ecrou_plats"] / 2
+    nut = cq.Workplane("XY").workplane(offset=ez - hh).polygon(6, V["ecrou_plats"] / math.cos(math.pi / 6)).extrude(2 * hh)
+    c = c.cut(nut).cut(box(-wf, wf, -CAR_Y - 1, 0, ez - hh, ez + hh))     # ecrou introduit par le cote
     return c
 
 

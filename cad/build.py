@@ -89,6 +89,9 @@ pieces.update({
     "pince_doigt_x2": grp.finger(grp.theta_default(), 1),
     "pince_patin_TPU_x2": grp.pad(grp.theta_default(), 1),
     "pince_adaptateur_tige_2804": grp.rod_adapter(),
+    "pince_adaptateur_vis_M3_2804": grp.rod_adapter(3),
+    "pince_chariot_M3": grp.carriage(grp.theta_default(), 3),
+    "pince_fourche_M3": grp.fork(3),
 })
 for name, s in pieces.items():
     assert s.val().isValid(), name

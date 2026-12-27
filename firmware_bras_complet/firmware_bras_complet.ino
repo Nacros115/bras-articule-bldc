@@ -1,0 +1,325 @@
+/*
+  PULPY - bras articule 5 axes + pince - FIRMWARE COMPLET pour Renesas FPB-RA6T3
+  github.com/Nacros115/bras-articule-bldc
+
+  Materiel (alimentation 12 V pour tout) :
+    - J1, J2, J3 : NEMA 17 + TMC2209 (STEP/DIR, 1/16) - reducteurs 5:1 / 25:1 / 25:1
+    - Pince      : 2804 sur SimpleFOC Mini v2 n°1 (DRV8316) + AS5600 (I2C logiciel) pour la boucle fermee
+    - J5 (defaut): 2805 sur SimpleFOC Mini v2 n°2 (DRV8316) - reducteur 5:1 ; capteur optionnel
+    - Capteur tactile DFRobot SEN0705 (4x8, UART Modbus) sur Serial1
+  Pilote par l'application Processing "bras_pulpy_controle" (ou a la main au moniteur serie 115200).
+
+  BIBLIOTHEQUES : AccelStepper (Mike McCauley) ; DFRobot_TactileSensor + DFRobot_RTU (si AVEC_TACTILE = 1).
+  PAS de SimpleFOC : la commande des BLDC est faite ici (sinus centre + PWM GPT PwmOut), c'est la version
+  qui tourne bien sur ta carte. Boucle fermee = FOC en tension maison avec l'AS5600.
+
+  ------------------------------------------------------------------ CABLAGE (a verifier avant tension)
+    Mini n°1 (pince) : IN1 D9 (GPT3A)  IN2 D10 (GPT4B)  IN3 D6 (GPT2A)   EN -> 3V3 (toujours actif)
+    Mini n°2 (J5)    : IN1 D3          IN2 D5           IN3 D11          EN -> 3V3
+                       (au demarrage la carte affiche "PWM OK" ou la broche refusee : si une broche n'est
+                        pas une sortie GPT de ton core, change-la dans MINI2_PINS)
+    TMC2209 J1/J2/J3 : STEP D2 / D4 / D7   DIR D12 / D13 / A0   EN commun D8 (BAS = actifs)
+    AS5600 pince     : SDA P101 (20)  SCL P100 (21)  3V3  GND        (comme ton code qui marche)
+    Tactile SEN0705  : RX capteur <- TX Serial1 (D1), TX capteur -> RX Serial1 (D0), 5 V, GND
+    !! Plus de CNC Shield sur cette carte : D6/D8 sont pris par les BLDC, les TMC2209 se cablent en fils.
+
+  ------------------------------------------------------------------ PROTOCOLE SERIE (lignes ASCII, 115200)
+    Hote -> bras :  ?            -> "PULPY_ARM v1"            MODE O | MODE C  (boucle ouverte / fermee)
+                    J1 deg ... J5 deg  (consigne absolue, sortie reducteur)    G pct (pince 0 = fermee, 100 = ouverte)
+                    V pct (vitesse 10..100)   STOP   ZERO (position actuelle = 0)   U volts (tension BLDC)
+    Bras -> hote :  S,<mode>,<j1>,<j2>,<j3>,<j4>,<j5>,<pince%>,<bouge>,<cl_pince>,<cl_j5>   (20 Hz)
+                    T,<32 valeurs>  (tactile, 10 Hz, quand la pince ne bouge pas)
+                    M,<message>
+*/
+#include "pwm.h"
+#include <AccelStepper.h>
+
+#define AVEC_TACTILE 1
+#if AVEC_TACTILE
+#include "DFRobot_TactileSensor.h"
+DFRobot_TactileSensor tactile(1, &Serial1);
+bool tactile_ok = false;
+#endif
+
+// ============================================================== reglages
+#define V_ALIM           12.0f
+#define PWM_FREQ_HZ      25000.0f
+#define MICROSTEP        16.0f
+const float RAPPORT_STEP[3] = { 5.0f, 25.0f, 25.0f };     // J1 J2 J3
+const float SENS_STEP[3]    = { 1.0f, 1.0f, -1.0f };
+const float VMAX_STEP_DEG[3] = { 90.0f, 45.0f, 45.0f };   // deg/s en sortie a 100 %
+const float AMAX_STEP_DEG[3] = { 180.0f, 90.0f, 90.0f };  // deg/s2
+const int   STEP_PIN[3] = { 2, 4, 7 };
+const int   DIR_PIN[3]  = { 12, 13, A0 };
+#define EN_STEP_PIN      8
+
+const int MINI1_PINS[3] = { 9, 10, 6 };     // pince (2804)
+const int MINI2_PINS[3] = { 3, 5, 11 };     // J5 (2805)
+#define AXE_MINI2        5                  // 4 = J4 ou 5 = J5
+#define PP_PINCE         11                 // ton 2804 du kit (valeur qui marche chez toi)
+#define PP_MINI2         7                  // 2805 12N14P
+#define RAPPORT_MINI2    5.0f               // J5 1 etage ; J4 = 25
+#define COURSE_PINCE_RAD (16.5f * TWO_PI)   // vis M3 pas 0,5 : course utile 16,5 tours
+#define SENS_FERME       1.0f               // -1 si G 0 ouvre au lieu de fermer
+
+#define AS_SDA 20
+#define AS_SCL 21
+
+// ============================================================== BLDC maison
+#define N_SIN 1024
+static float tsin[N_SIN];
+
+struct Bldc {
+  PwmOut *pa, *pb, *pc;
+  int pp; float u, vmax, acc;
+  float ang, cible, v;            // boucle ouverte : angle moteur commande (rad)
+  bool actif, pwm_ok;
+  // boucle fermee
+  bool cl_ok; int dir_s; float zero_e, mes, mes_prec, vit, cible_cl, offset_cl;
+};
+Bldc pince, mini2;
+
+static void ecrire(Bldc &m, float da, float db, float dc) {
+  m.pa->pulse_perc(da * 100.0f); m.pb->pulse_perc(db * 100.0f); m.pc->pulse_perc(dc * 100.0f);
+}
+static void zero_phases(Bldc &m) { ecrire(m, 0, 0, 0); }
+// tension d'amplitude u (signe = sens du couple) a l'angle electrique ae (rad)
+static void tension_elec(Bldc &m, float ae, float u) {
+  long i = (long)(ae * (N_SIN / TWO_PI)); i %= N_SIN; if (i < 0) i += N_SIN;
+  float a = u * tsin[i], b = u * tsin[(i + N_SIN - N_SIN / 3) % N_SIN], c = u * tsin[(i + N_SIN / 3) % N_SIN];
+  float mx = max(a, max(b, c)), mn = min(a, min(b, c));
+  float ce = V_ALIM / 2.0f - (mx + mn) / 2.0f, k = 1.0f / V_ALIM;
+  ecrire(m, constrain((a + ce) * k, 0.0f, 1.0f), constrain((b + ce) * k, 0.0f, 1.0f), constrain((c + ce) * k, 0.0f, 1.0f));
+}
+static bool init_bldc(Bldc &m, const int *pins, int pp) {
+  m.pa = new PwmOut(pins[0]); m.pb = new PwmOut(pins[1]); m.pc = new PwmOut(pins[2]);
+  bool ok = true;
+  if (!m.pa->begin(PWM_FREQ_HZ, 0.0f)) { Serial.print("M,PWM refuse D"); Serial.println(pins[0]); ok = false; }
+  if (!m.pb->begin(PWM_FREQ_HZ, 0.0f)) { Serial.print("M,PWM refuse D"); Serial.println(pins[1]); ok = false; }
+  if (!m.pc->begin(PWM_FREQ_HZ, 0.0f)) { Serial.print("M,PWM refuse D"); Serial.println(pins[2]); ok = false; }
+  m.pp = pp; m.u = 4.0f; m.vmax = 40.0f; m.acc = 150.0f; m.ang = m.cible = m.v = 0;
+  m.actif = false; m.pwm_ok = ok; m.cl_ok = false; m.dir_s = 1;
+  if (ok) zero_phases(m);
+  return ok;
+}
+// ---- boucle ouverte : rampe trapezoidale (meme logique que pince_2804_openloop_maison) ----
+static void bldc_ouvert(Bldc &m, float dt) {
+  if (!m.actif || !m.pwm_ok) return;
+  float reste = m.cible - m.ang, sens = reste >= 0 ? 1.0f : -1.0f;
+  float vf = sqrtf(2.0f * m.acc * fabsf(reste));
+  float vv = sens * min(m.vmax, max(vf, 3.0f));
+  if (m.v * sens < 0) m.v = 0;
+  if (fabsf(m.v) < 3.0f) m.v = sens * 3.0f;
+  if (m.v < vv) m.v = min(m.v + m.acc * dt, vv); else m.v = max(m.v - m.acc * dt, vv);
+  float pas = m.v * dt;
+  if (fabsf(pas) >= fabsf(reste)) { m.ang = m.cible; m.actif = false; m.v = 0; zero_phases(m); return; }
+  m.ang += pas;
+  tension_elec(m, m.ang * m.pp, m.u);
+}
+
+// ============================================================== AS5600 (I2C logiciel, repris de ton code)
+static inline void dly() { delayMicroseconds(3); }
+static inline void sdaL() { pinMode(AS_SDA, OUTPUT); digitalWrite(AS_SDA, LOW); }
+static inline void sdaH() { pinMode(AS_SDA, INPUT_PULLUP); }
+static inline void sclL() { pinMode(AS_SCL, OUTPUT); digitalWrite(AS_SCL, LOW); }
+static inline void sclH() { pinMode(AS_SCL, INPUT_PULLUP); }
+static void i2s() { sdaH(); sclH(); dly(); sdaL(); dly(); sclL(); dly(); }
+static void i2p() { sdaL(); dly(); sclH(); dly(); sdaH(); dly(); }
+static bool i2w(uint8_t b) {
+  for (int i = 0; i < 8; i++) { (b & 0x80) ? sdaH() : sdaL(); dly(); sclH(); dly(); sclL(); b <<= 1; }
+  sdaH(); dly(); sclH(); dly(); bool ack = digitalRead(AS_SDA) == LOW; sclL(); dly(); return ack;
+}
+static uint8_t i2r(bool ack) {
+  uint8_t b = 0; sdaH();
+  for (int i = 0; i < 8; i++) { dly(); sclH(); dly(); b = (b << 1) | (digitalRead(AS_SDA) ? 1 : 0); sclL(); }
+  ack ? sdaL() : sdaH(); dly(); sclH(); dly(); sclL(); sdaH(); dly(); return b;
+}
+static bool as5600(float &rad) {   // angle brut 0..2pi
+  i2s(); if (!i2w(0x36 << 1)) { i2p(); return false; }
+  i2w(0x0C); i2s(); if (!i2w((0x36 << 1) | 1)) { i2p(); return false; }
+  uint8_t h = i2r(true), l = i2r(false); i2p();
+  rad = (((h & 0x0F) << 8) | l) * (TWO_PI / 4096.0f); return true;
+}
+// angle multi-tours (deroule)
+static float as_tour = 0, as_prec = 0;
+static bool lire_pince(float &ang_moteur) {
+  float a; if (!as5600(a)) return false;
+  float d = a - as_prec; if (d > PI) as_tour -= TWO_PI; else if (d < -PI) as_tour += TWO_PI;
+  as_prec = a; ang_moteur = as_tour + a; return true;
+}
+
+// ---- boucle fermee pince : calibration (alignement + sens) puis FOC en tension + PD de position ----
+static bool calibrer_pince() {
+  Bldc &m = pince; float a0, a1;
+  if (!m.pwm_ok || !lire_pince(a0)) { Serial.println("M,AS5600 introuvable : la pince reste en boucle ouverte"); return false; }
+  for (int k = 0; k <= 200; k++) { tension_elec(m, 0, 3.0f); delay(2); lire_pince(a0); }        // aligne sur 0 electrique
+  for (int k = 0; k <= 200; k++) { tension_elec(m, k * (TWO_PI / 200.0f), 3.0f); delay(3); lire_pince(a1); }  // 1 tour electrique
+  float d = a1 - a0;
+  if (fabsf(d) < 0.3f * TWO_PI / m.pp) { zero_phases(m); Serial.println("M,Pince : moteur immobile pendant la calibration"); return false; }
+  m.dir_s = d > 0 ? 1 : -1;
+  for (int k = 0; k <= 150; k++) { tension_elec(m, 0, 3.0f); delay(2); lire_pince(a0); }
+  m.zero_e = a0; zero_phases(m);
+  m.mes = m.mes_prec = a0; m.vit = 0;
+  m.offset_cl = a0 - m.ang;          // la position boucle ouverte connue devient la reference
+  m.cible_cl = a0; m.cl_ok = true;
+  Serial.println("M,Pince calibree : boucle fermee active");
+  return true;
+}
+static void bldc_ferme(Bldc &m, float dt) {
+  float a; if (!lire_pince(a)) return;
+  m.mes = a;
+  float vi = (a - m.mes_prec) / dt; m.mes_prec = a; m.vit += (vi - m.vit) * 0.1f;
+  float err = m.cible_cl - m.mes;
+  if (fabsf(err) < 0.08f && fabsf(m.vit) < 1.0f) { zero_phases(m); return; }      // arrive : 0 A
+  float uq = constrain(1.5f * err - 0.03f * m.vit, -m.u, m.u);
+  float ae = m.dir_s * (m.mes - m.zero_e) * m.pp;
+  tension_elec(m, ae + (uq >= 0 ? HALF_PI : -HALF_PI), fabsf(uq));
+  m.ang = m.mes - m.offset_cl;      // garde la position estimee a jour (pour revenir en boucle ouverte)
+}
+
+// ============================================================== pas a pas (J1 J2 J3)
+AccelStepper st[3] = { AccelStepper(AccelStepper::DRIVER, STEP_PIN[0], DIR_PIN[0]),
+                       AccelStepper(AccelStepper::DRIVER, STEP_PIN[1], DIR_PIN[1]),
+                       AccelStepper(AccelStepper::DRIVER, STEP_PIN[2], DIR_PIN[2]) };
+static float pas_par_deg(int i) { return 200.0f * MICROSTEP * RAPPORT_STEP[i] / 360.0f; }
+
+// ============================================================== etat / consignes
+char  mode = 'O';                 // 'O' boucle ouverte, 'C' boucle fermee
+float vitesse_pct = 50;
+float pince_pct = 100;            // au demarrage : pince OUVERTE A FOND (a faire a la main avant la mise sous tension)
+float j5_deg = 0;
+
+static void appliquer_vitesse() {
+  for (int i = 0; i < 3; i++) {
+    st[i].setMaxSpeed(VMAX_STEP_DEG[i] * vitesse_pct / 100.0f * pas_par_deg(i));
+    st[i].setAcceleration(AMAX_STEP_DEG[i] * pas_par_deg(i));
+  }
+  pince.vmax = max(5.0f, 60.0f * vitesse_pct / 100.0f);
+  mini2.vmax = max(5.0f, 60.0f * vitesse_pct / 100.0f);
+}
+// angle moteur de la pince pour une ouverture pct (100 % = ouverte = 0 rad ; 0 % = fermee)
+static float ang_pince(float pct) { return SENS_FERME * (100.0f - pct) / 100.0f * COURSE_PINCE_RAD; }
+static float pct_pince(float ang) { return 100.0f - (ang * SENS_FERME) / COURSE_PINCE_RAD * 100.0f; }
+
+static void consigne_pince(float pct) {
+  pince_pct = constrain(pct, 0.0f, 100.0f);
+  if (mode == 'C' && pince.cl_ok) pince.cible_cl = pince.offset_cl + ang_pince(pince_pct);
+  else { pince.cible = ang_pince(pince_pct); pince.actif = true; }
+}
+static void consigne_j5(float deg) {
+  j5_deg = constrain(deg, -170.0f, 170.0f);
+  mini2.cible = j5_deg * RAPPORT_MINI2 * DEG_TO_RAD; mini2.actif = true;
+}
+static void consigne_joint(int j, float deg) {                // j = 1..5
+  if (j >= 1 && j <= 3) {
+    const float lim[3] = { 170, 110, 135 };
+    deg = constrain(deg, -lim[j - 1], lim[j - 1]);
+    st[j - 1].moveTo(lround(SENS_STEP[j - 1] * deg * pas_par_deg(j - 1)));
+  } else if (j == AXE_MINI2) consigne_j5(deg);
+}
+static void stop_tout() {
+  for (int i = 0; i < 3; i++) { st[i].setCurrentPosition(st[i].currentPosition()); }
+  pince.actif = mini2.actif = false; pince.v = mini2.v = 0;
+  if (pince.cl_ok) pince.cible_cl = pince.mes;
+  if (pince.pwm_ok) zero_phases(pince);
+  if (mini2.pwm_ok) zero_phases(mini2);
+  Serial.println("M,STOP");
+}
+static void changer_mode(char m) {
+  stop_tout();
+  if (m == 'C') { mode = 'C'; if (!calibrer_pince()) Serial.println("M,Boucle fermee indisponible pour la pince"); }
+  else { mode = 'O'; pince.cl_ok = false; pince.cible = pince.ang; }
+  Serial.print("M,Mode "); Serial.println(mode == 'C' ? "BOUCLE FERMEE" : "BOUCLE OUVERTE");
+  Serial.println("M,J1-J3 (pas a pas) et J5 restent sans capteur");
+}
+
+// ============================================================== serie
+static char ligne[48]; static uint8_t nl = 0;
+static void traiter(char *l) {
+  while (*l == ' ') l++;
+  if (l[0] == '?') { Serial.println("PULPY_ARM v1"); return; }
+  if (!strncmp(l, "MODE", 4)) { char *p = l + 4; while (*p == ' ') p++; changer_mode(*p == 'C' || *p == 'c' ? 'C' : 'O'); return; }
+  if (!strncmp(l, "STOP", 4)) { stop_tout(); return; }
+  if (!strncmp(l, "ZERO", 4)) {
+    for (int i = 0; i < 3; i++) st[i].setCurrentPosition(0);
+    mini2.ang = mini2.cible = 0; j5_deg = 0; Serial.println("M,J1 J2 J3 J5 remis a zero"); return;
+  }
+  if ((l[0] == 'J' || l[0] == 'j') && l[1] >= '1' && l[1] <= '5') { consigne_joint(l[1] - '0', atof(l + 2)); return; }
+  if (l[0] == 'G' || l[0] == 'g') { consigne_pince(atof(l + 1)); return; }
+  if (l[0] == 'V' || l[0] == 'v') { vitesse_pct = constrain(atof(l + 1), 10.0f, 100.0f); appliquer_vitesse(); return; }
+  if (l[0] == 'U' || l[0] == 'u') { float u = constrain(atof(l + 1), 0.5f, 9.0f); pince.u = mini2.u = u; Serial.print("M,Tension BLDC "); Serial.println(u); return; }
+}
+static void lire_serie() {
+  while (Serial.available() > 0) {
+    char c = Serial.read();
+    if (c == '\n' || c == '\r') { if (nl) { ligne[nl] = 0; traiter(ligne); nl = 0; } }
+    else if (nl < sizeof(ligne) - 1) ligne[nl++] = c;
+  }
+}
+
+static void envoyer_etat() {
+  bool bouge = pince.actif || mini2.actif;
+  for (int i = 0; i < 3; i++) bouge |= st[i].distanceToGo() != 0;
+  Serial.print("S,"); Serial.print(mode);
+  for (int i = 0; i < 3; i++) { Serial.print(','); Serial.print(SENS_STEP[i] * st[i].currentPosition() / pas_par_deg(i), 1); }
+  Serial.print(','); Serial.print(AXE_MINI2 == 4 ? mini2.ang / (RAPPORT_MINI2 * DEG_TO_RAD) : 0.0f, 1);
+  Serial.print(','); Serial.print(AXE_MINI2 == 5 ? mini2.ang / (RAPPORT_MINI2 * DEG_TO_RAD) : 0.0f, 1);
+  Serial.print(','); Serial.print(constrain(pct_pince(pince.ang), 0.0f, 100.0f), 0);
+  Serial.print(','); Serial.print(bouge ? 1 : 0);
+  Serial.print(','); Serial.print(pince.cl_ok ? 1 : 0);
+  Serial.print(",0");
+  Serial.println();
+}
+
+#if AVEC_TACTILE
+static void envoyer_tactile() {
+  sAdcDatas_t d = tactile.getDatas();          // ~5-10 ms (Modbus) : seulement quand rien ne tourne en boucle ouverte
+  if (d.result != 0) return;
+  Serial.print("T");
+  for (int y = 0; y < 4; y++) for (int x = 0; x < 8; x++) { Serial.print(','); Serial.print(d.adcval[y][x]); }
+  Serial.println();
+}
+#endif
+
+// ============================================================== setup / loop
+void setup() {
+  Serial.begin(115200);
+  for (int i = 0; i < N_SIN; i++) tsin[i] = sinf(TWO_PI * i / N_SIN);
+  pinMode(EN_STEP_PIN, OUTPUT); digitalWrite(EN_STEP_PIN, LOW);         // TMC2209 actifs
+  bool ok1 = init_bldc(pince, MINI1_PINS, PP_PINCE);
+  bool ok2 = init_bldc(mini2, MINI2_PINS, PP_MINI2);
+  pince.ang = ang_pince(pince_pct);                                      // pince supposee ouverte a fond
+  appliquer_vitesse();
+  sclH(); sdaH();
+#if AVEC_TACTILE
+  Serial1.begin(115200);
+  tactile_ok = tactile.begin(32) != -1;
+  if (tactile_ok) tactile.setSampleRate(eSampleRate20Hz);
+#endif
+  Serial.println("PULPY_ARM v1");
+  Serial.println(ok1 ? "M,Pince : PWM OK (D9 D10 D6)" : "M,Pince : ERREUR PWM");
+  Serial.println(ok2 ? "M,Mini 2 : PWM OK" : "M,Mini 2 : ERREUR PWM -> change MINI2_PINS");
+#if AVEC_TACTILE
+  Serial.println(tactile_ok ? "M,Capteur tactile OK" : "M,Capteur tactile absent");
+#endif
+}
+
+void loop() {
+  static unsigned long t_bldc = micros(), t_etat = 0, t_tac = 0;
+  lire_serie();
+  for (int i = 0; i < 3; i++) st[i].run();                               // non bloquant
+
+  unsigned long now = micros();
+  if (now - t_bldc >= 50) {
+    float dt = (now - t_bldc) * 1e-6f; t_bldc = now;
+    if (mode == 'C' && pince.cl_ok) bldc_ferme(pince, dt); else bldc_ouvert(pince, dt);
+    bldc_ouvert(mini2, dt);
+  }
+  unsigned long ms = millis();
+  if (ms - t_etat >= 50) { t_etat = ms; envoyer_etat(); }
+#if AVEC_TACTILE
+  bool calme = !pince.actif && !mini2.actif && st[0].distanceToGo() == 0 && st[1].distanceToGo() == 0 && st[2].distanceToGo() == 0
+               && !(mode == 'C' && pince.cl_ok && fabsf(pince.cible_cl - pince.mes) > 0.08f);   // pince arrivee
+  if (tactile_ok && calme && ms - t_tac >= 100) { t_tac = ms; envoyer_tactile(); }
+#endif
+}
