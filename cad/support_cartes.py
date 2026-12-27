@@ -36,12 +36,13 @@ def fpb_cradle(cx, cy):
             b = b.union(lame).union(hook).union(gus)
     return b
 
-def mini_bosses(cx, cy):
+def mini_bosses(cx, cy, h=None):
+    h = H_MINI if h is None else h
     b = cq.Workplane("XY"); holes = []
     for sx in (-1, 1):
         for sy in (-1, 1):
             x, y = cx + sx * MINI_DX / 2, cy + sy * MINI_DY / 2
-            b = b.union(cq.Workplane("XY").circle(2.6).extrude(H_MINI).translate((x, y, 0)))
+            b = b.union(cq.Workplane("XY").circle(2.6).extrude(h).translate((x, y, 0)))
             b = b.union(cq.Workplane("XY").add(cq.Solid.makeCone(4.4, 2.6, 1.8, cq.Vector(x, y, 0), cq.Vector(0, 0, 1))))   # conge a la base
             holes.append((x, y))
     return b, holes
@@ -104,6 +105,35 @@ def support_vertical():
     p = tab_holes(p.translate((0, 0, T)), [(14, D - 9), (W - 14, D - 9), (W / 2, D - 9)]).translate((0, 0, -T))
     return p
 
+# ---------------------------------------------------------------- PLAQUE UNIQUE v2 : FPB + 3 Mini v2
+MINI3 = (47.0, 0.0)          # 3e Mini (J4) entre le carter de J1 et la FPB
+H_MINI3 = 8.0               # carte a 8 mm : au-dessus du rebord du berceau FPB (7 mm), sous le ventilateur de J1
+
+
+def plaque_unique_3mini():
+    """Comme plaque_unique, + un 3e Mini au centre, cote J1 (x 35..59). La patte centrale (51, 0) est remplacee
+    par deux pattes (46, +-21) ; toujours entre les nervures a 45 deg (x > |y| + 6)."""
+    CX = 88.0
+    hy = BL / 2 + J
+    def rb(b, r=3): return b.edges("|Z").fillet(r)
+    p = rb(box(56, 118, -hy - 4, hy + 4, -T, 0))
+    for w in (box(92, 118, hy + 2, 82, -T, 0), box(92, 118, -82, -hy - 2, -T, 0),
+              box(34.5, 60, -14, 14, -T, 0),                                   # avancee pour le Mini 3
+              box(40, 58, 16, 26, -T, 0), box(40, 58, -26, -16, -T, 0),         # pattes centrales
+              box(101, 115, 80, 90, -T, 0), box(101, 115, -90, -80, -T, 0)):
+        p = p.union(rb(w, 2.5))
+    p = p.union(fpb_cradle(CX, 0))
+    p = p.cut(box(CX - 14, CX + 14, -28, 28, -T - 1, 1))
+    pts = []
+    for cx, cy in ((105, hy + 4 + 15.5), (105, -(hy + 4 + 15.5))):
+        bo, h = mini_bosses(cx, cy); p = p.union(bo); pts += h
+    bo, h3 = mini_bosses(*MINI3, h=H_MINI3); p = p.union(bo)              # Mini 3 un peu plus haut : passe au-dessus du rebord du berceau
+    p = drill(p, pts, PILOT_M2, -T + 1.0, T + H_MINI)
+    p = drill(p, h3, PILOT_M2, -T + 1.0, T + H_MINI3)
+    p = tab_holes(p, [(47, 21), (47, -21), (108, 86), (108, -86)])
+    return p
+
+
 if __name__ == "__main__":
     from cadquery import exporters
     out = "out/stl/"
@@ -143,4 +173,7 @@ if __name__ == "__main__":
     s = plaque_unique(); v = s.val(); bb = v.BoundingBox()
     print("plaque_unique", v.isValid(), [round(x, 1) for x in (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zlen)])
     exporters.export(s, "out/stl/support_electronique_plaque_unique_FPB_2xMini.stl", tolerance=0.02, angularTolerance=0.1)
+    s3 = plaque_unique_3mini(); print("plaque_unique_3mini", s3.val().isValid())
+    exporters.export(s3, "out/stl/support_electronique_plaque_FPB_3xMini.stl", tolerance=0.02, angularTolerance=0.1)
+    exporters.export(s3, "out/step/plaque_FPB_3xMini.step")
     exporters.export(s, "out/step/plaque_unique.step")
