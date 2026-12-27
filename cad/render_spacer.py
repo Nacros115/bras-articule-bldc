@@ -1,4 +1,4 @@
-src = open("/home/claude/render_main.py").read().split("GHOST =")[0]
+src = open("render_main.py").read().split("GHOST =")[0]
 exec(src)
 from params import P
 import nema17 as n, cadquery as cq
@@ -43,5 +43,5 @@ fig.text(0.55, 0.30,
  "• Le solaire orange monte 1 mm plus haut pour rester en face des satellites → à réimprimer.\n"
  "• Tirants inchangés : M3×30 (J1) / M3×45 (J2, J3).",
  fontsize=13.5, va="top")
-fig.savefig("/home/claude/maj5010/entretoise_1mm_montage.png", dpi=85)
+fig.savefig("../docs/img/entretoise_1mm_montage.png", dpi=85)
 print("ok")

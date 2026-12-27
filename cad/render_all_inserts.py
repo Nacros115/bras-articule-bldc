@@ -1,8 +1,8 @@
-src = open("/home/claude/render_main.py").read().split("GHOST =")[0]
+src = open("render_main.py").read().split("GHOST =")[0]
 exec(src)
 import json, cadquery as cq
 from PIL import Image, ImageOps
-D = "/home/claude/bras-articule-bldc/cad/out/step/"
+D = "out/step/"
 H = json.load(open("/tmp/inserts.json"))
 parts = [("carter_nema17_42x23", "Carter NEMA 42x23", "J1, J3", 2, "4 dessous (fixation) + 2 en haut (flasque)"),
          ("carter_nema17_42x40", "Carter NEMA 42x40", "J2", 1, "4 dessous + 2 en haut"),
@@ -55,4 +55,4 @@ tx.text(0, 1, "TOTAL\n\n" + "\n".join(lines) + f"\n\n= {tot} inserts\n(prévoir 
         "PAS d'inserts dans :\nbase, équerre, bras, avant-bras,\nconsole, couronnes, couvercles,\nfourche (vis traversantes\n+ écrous ou têtes noyées).\n\n"
         "Pose : fer ~220 °C (PETG),\nenfoncer droit, finir à plat.\nLongueur max : 5,7 mm\nsous les carters (trous de 6).",
         fontsize=12.5, va="top", family="DejaVu Sans")
-fig.savefig("/home/claude/maj5010/inserts_tout_le_projet.png", dpi=80); print("total", tot)
+fig.savefig("../docs/img/inserts_tout_le_projet.png", dpi=80); print("total", tot)

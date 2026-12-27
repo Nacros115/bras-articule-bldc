@@ -1,6 +1,6 @@
 """Plans cotes de la pince (PDF A4 paysage) : ensemble + une planche par piece imprimee."""
 import sys, math
-sys.path.insert(0, "/home/claude/bras-articule-bldc/cad")
+sys.path.insert(0, ".")
 import numpy as np, cadquery as cq
 import matplotlib
 matplotlib.use("Agg")
@@ -201,7 +201,7 @@ def assembly_sheet(pdf):
     pdf.savefig(fig); plt.close(fig)
 
 
-with PdfPages("/home/claude/maj5010/plans_pince_cotes.pdf") as pdf:
+with PdfPages("../docs/img/plans_pince_cotes.pdf") as pdf:
     assembly_sheet(pdf)
     link_sheet(pdf, "biellette_basse_B", "Biellette basse + manivelle (×2)", G.Y_LOW,
                "Trous : F (manivelle, goupille serrée), A (pivot fixe sur la fourche), C (doigt).")

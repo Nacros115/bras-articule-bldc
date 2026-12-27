@@ -1,4 +1,4 @@
-src = open("/home/claude/render_main.py").read().split("GHOST =")[0]
+src = open("render_main.py").read().split("GHOST =")[0]
 exec(src)
 from params import P
 import nema17 as n
@@ -55,5 +55,5 @@ txt = ("Empilement (de bas en haut)\n\n"
  "• 4 vis ventilo (autotaraudeuses M2,5–M3)\n\n"
  "Version du 20/12 : passage du carter 47,6 mm,\nvis flasque→carter à r = 29 mm\n(ne pas mélanger avec carter/flasque d'avant).")
 tx.text(0, 1, txt, fontsize=12, va="top")
-fig.savefig("/home/claude/maj5010/assemblage_actionneur_nema17_42x23.png", dpi=85)
+fig.savefig("../docs/img/assemblage_actionneur_nema17_42x23.png", dpi=85)
 print(names)

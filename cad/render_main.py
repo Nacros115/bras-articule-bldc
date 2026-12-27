@@ -1,4 +1,4 @@
-src = open("/home/claude/render_montage.py").read().split("p = P()")[0]
+src = open("render_montage.py").read().split("p = P()")[0]
 exec(src)
 import math, vtk, numpy as np
 from vtk.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray
@@ -97,6 +97,6 @@ txt = ("Ordre de montage (de bas en haut)\n\n"
  "9. patins TPU + films capteurs + cartes.\n\n"
  "Test : tourner le rotor à la main → les deux\ndoigts doivent s'ouvrir/fermer ensemble,\nfaces des patins parallèles, sans point dur.")
 tx.text(0, y - 0.02, txt, fontsize=11, va="top", family="DejaVu Sans")
-fig.savefig("/home/claude/maj5010/montage_main_complete.png", dpi=85)
+fig.savefig("../docs/img/montage_main_complete.png", dpi=85)
 for i, f in enumerate(files): pass
 print("ok", z0, z1)

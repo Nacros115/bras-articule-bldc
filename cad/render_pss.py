@@ -1,4 +1,4 @@
-src = open("/home/claude/render_main.py").read().split("GHOST =")[0]
+src = open("render_main.py").read().split("GHOST =")[0]
 exec(src)
 from params import P
 import nema17 as n, cadquery as cq
@@ -33,4 +33,4 @@ tx = fig.add_axes([0.83, 0.05, 0.16, 0.85]); tx.axis("off")
 for i, (c, t) in enumerate([("#555555", "bride de sortie\n(ce que le bras visse)"), ("#bbbbbb", "couvercle (le roulement\n6806 se loge dedans)"),
                             ("red", "porte-satellites\nde sortie"), ("#dcdcdc", "satellites, couronne,\nreste du réducteur")]):
     tx.add_patch(plt.Rectangle((0, 0.9 - i * 0.13), 0.15, 0.06, color=rgb(c), transform=tx.transAxes)); tx.text(0.2, 0.93 - i * 0.13, t, fontsize=13, va="center")
-fig.savefig("/home/claude/maj5010/porte_sat_sortie_position.png", dpi=85); print("ok")
+fig.savefig("../docs/img/porte_sat_sortie_position.png", dpi=85); print("ok")

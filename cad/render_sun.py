@@ -1,4 +1,4 @@
-src = open("/home/claude/render_main.py").read().split("GHOST =")[0]
+src = open("render_main.py").read().split("GHOST =")[0]
 exec(src)
 from params import P
 import nema17 as n, gearbox as gb, cadquery as cq
@@ -20,4 +20,4 @@ for i, (f, t) in enumerate(((f1, "Ancien solaire : languette en rouge"), (f2, "V
 fig.text(0.5, 0.03, "La languette fait environ 3 × 2 mm et 1 mm de haut. Elle touchait le dessous du porte-satellites intermédiaire (0,2 mm). "
          "Coupe-la à plat avec le cutter, sans toucher aux dents ni au méplat en dessous (c'est lui qui entraîne l'arbre).",
          ha="center", fontsize=13)
-fig.savefig("/home/claude/maj5010/solaire_languette_a_couper.png", dpi=85); print("ok")
+fig.savefig("../docs/img/solaire_languette_a_couper.png", dpi=85); print("ok")

@@ -1,4 +1,4 @@
-src = open("/home/claude/render_montage.py").read().split("fig = plt.figure")[0]
+src = open("render_montage.py").read().split("fig = plt.figure")[0]
 exec(src)
 import math
 
@@ -46,5 +46,5 @@ for i, (f, t, nt) in enumerate(data):
 fig.text(0.5, 0.015, "En rouge : les inserts. Fer à ~220 °C (PETG), enfoncer bien droit sans forcer, affleurer à plat avant refroidissement.",
          ha="center", fontsize=13, color="#a01000")
 plt.subplots_adjust(top=0.9, bottom=0.2, wspace=0.03)
-fig.savefig("/home/claude/maj5010/inserts_actionneur_nema.png", dpi=90)
+fig.savefig("../docs/img/inserts_actionneur_nema.png", dpi=90)
 print("ok")

@@ -1,9 +1,9 @@
 import sys, math
-sys.path.insert(0, "/home/claude/bras-articule-bldc/cad")
+sys.path.insert(0, ".")
 import numpy as np, vtk
 from params import P, wrist_params
 import arm
-exec(open('/home/claude/render_montage.py').read().split('import vtk\n')[1].split('def render(')[0])
+exec(open('render_montage.py').read().split('import vtk\n')[1].split('def render(')[0])
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt, matplotlib.image as mpimg
 p = P(); locs = arm.placements(p)
 def mesh2(shape):
@@ -57,4 +57,4 @@ for i, (c, t) in enumerate([(RED, "couronne 1 étage (≈ 26,5 mm avec couvercle
     tx.add_patch(plt.Rectangle((0, 0.9 - i * 0.13), 0.12, 0.05, color=c, transform=tx.transAxes))
     tx.text(0.16, 0.925 - i * 0.13, t, fontsize=13, va="center")
 tx.text(0, 0.35, "Montage J5 :\n• 2805 vissé dans le carter\n   (4 × M2,5 fraisées)\n• adaptateur rotor 2805\n   + solaire d'entrée\n• réducteur posé dessus\n• 6 tirants M3×30\n\nJ4 (tangage) = même carter,\nmais couronne 2 étages\n(≈ 43 mm : ta pièce).\nLa pince se fixe sur\nla bride de sortie de J5.", fontsize=13, va="top")
-fig.savefig("/home/claude/maj5010/j5_rotation_poignet.png", dpi=85); print("ok")
+fig.savefig("../docs/img/j5_rotation_poignet.png", dpi=85); print("ok")

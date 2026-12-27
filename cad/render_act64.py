@@ -1,4 +1,4 @@
-src = open("/home/claude/render_main.py").read().split("GHOST =")[0]
+src = open("render_main.py").read().split("GHOST =")[0]
 exec(src)
 from params import P
 import nema17 as n, gearbox as gb, cadquery as cq
@@ -60,4 +60,4 @@ tx.text(0, 1, "Ordre de montage (de bas en haut)\n\n"
  "    M3×30 (J1, 1 étage) · M3×45 (J3, 2 étages).\n\n"
  "Test : tourner la sortie à la main AVANT de brancher → ça doit tourner\n"
  "régulièrement, sans point dur. Puis test moteur VMAX = 0.5.", fontsize=13.5, va="top")
-fig.savefig("/home/claude/maj5010/assemblage_actionneur_42x23_couronne_integree.png", dpi=85); print("ok")
+fig.savefig("../docs/img/assemblage_actionneur_42x23_couronne_integree.png", dpi=85); print("ok")

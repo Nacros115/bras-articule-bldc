@@ -1,9 +1,9 @@
 import sys, math
-sys.path.insert(0, "/home/claude/bras-articule-bldc/cad")
+sys.path.insert(0, ".")
 import numpy as np, vtk
 from params import P
 import arm, gripper as G
-exec(open('/home/claude/render_montage.py').read().split('import vtk\n')[1].split('def render(')[0])
+exec(open('render_montage.py').read().split('import vtk\n')[1].split('def render(')[0])
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt, matplotlib.image as mpimg, matplotlib.colors as mc
 p = P(); locs = arm.placements(p); st = arm.structure(p); gl = arm.gripper_location(p)
 cache = {}
@@ -97,4 +97,4 @@ tx.text(0, 0.78,
  "TEST : avant de serrer, tourner chaque sortie\n"
  "à la main : aucun point dur, aucun frottement\n"
  "entre la console et le carter de J4.", fontsize=13.5, va="top")
-fig.savefig("/home/claude/maj5010/assemblage_poignet_pince.png", dpi=80); print("ok")
+fig.savefig("../docs/img/assemblage_poignet_pince.png", dpi=80); print("ok")
