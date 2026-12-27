@@ -21,7 +21,8 @@
 
   ------------------------------------------------------------------ CABLAGE (a verifier avant tension)
     Shield CNC V3 rouge enfiche sur la FPB (connecteur Arduino), TMC2209 en STEP/DIR, 1/16 :
-      X = J1 : STEP D2  DIR D5      Y = J2 : STEP D3  DIR D6      Z = J3 : STEP D4  DIR D7      EN D8 (BAS = actifs)
+      X = J2 : STEP D2  DIR D5      Y = J3 : STEP D3  DIR D6      Z = J1 : STEP D4  DIR D7      EN D8 (BAS = actifs)
+      (ordre modifiable dans EMPL ; le 4e emplacement A n'est pas utilise)
     Sorties PWM (table GPT de ton core FPB_RA6T3). 9 phases pour 6 timers : le core sait mettre
     deux PwmOut sur les voies A et B d'un meme timer (meme frequence 25 kHz pour tous, comme D3/D5 sur UNO R4).
       Mini n°1 (pince) : IN1 D9 (P403, GPT3A)          IN2 D10 (P301, GPT4B)          IN3 Pmod2 broche 1 (P103, GPT2A)
@@ -60,8 +61,13 @@ const float RAPPORT_STEP[3] = { 5.0f, 25.0f, 25.0f };     // J1 J2 J3
 const float SENS_STEP[3]    = { 1.0f, 1.0f, -1.0f };
 const float VMAX_STEP_DEG[3] = { 90.0f, 45.0f, 45.0f };   // deg/s en sortie a 100 %
 const float AMAX_STEP_DEG[3] = { 180.0f, 90.0f, 90.0f };  // deg/s2
-const int   STEP_PIN[3] = { 2, 3, 4 };      // shield CNC : X Y Z
-const int   DIR_PIN[3]  = { 5, 6, 7 };
+// Emplacements du shield CNC : X = STEP D2 / DIR D5, Y = D3 / D6, Z = D4 / D7 (l'emplacement A n'est relie a rien sans cavaliers).
+// Ton cablage : J1 (base) sur Z, J2 (epaule) sur X, J3 (coude) sur Y. Si tu rebranches autrement, change seulement EMPL.
+enum { EMPL_X = 0, EMPL_Y = 1, EMPL_Z = 2 };
+const int   EMPL[3] = { EMPL_Z, EMPL_X, EMPL_Y };                  // J1, J2, J3
+const int   STEP_EMPL[3] = { 2, 3, 4 }, DIR_EMPL[3] = { 5, 6, 7 };
+const int   STEP_PIN[3] = { STEP_EMPL[EMPL[0]], STEP_EMPL[EMPL[1]], STEP_EMPL[EMPL[2]] };
+const int   DIR_PIN[3]  = { DIR_EMPL[EMPL[0]],  DIR_EMPL[EMPL[1]],  DIR_EMPL[EMPL[2]] };
 #define EN_STEP_PIN      8
 
 const int MINI1_PINS[3] = { 9, 10, 31 };    // pince (2804) : D9 GPT3A, D10 GPT4B, P103 (n°31) GPT2A
