@@ -89,7 +89,7 @@ const S = (px, py, z = ZT) => [CX + 26.65 - py * 53.3 / 499, SY0 + px * 68.6 / 6
 const XJ3 = CX - BW / 2 + 1.6, YJ3 = i => -BL / 2 + 2.5 + (i - 1) * 2.54;
 const PMOD = (xc, k) => [xc - 6.35 + ((k - 1) % 6) * 2.54, BL / 2 + 4.5, k <= 6 ? zft + 4.6 : zft + 2];
 const XP2 = CX + 9, XP1 = CX - 12;
-const MINIS = [[105, 62.4, ZP + 6], [105, -62.4, ZP + 6], [32, -82, 6]];
+const MINIS = [[105, 62.4, ZP + 6], [105, -62.4, ZP + 6], [47, 0, ZP + 8]];
 const MCOL = ['#4FA3FF', '#3DDC84', '#C77DFF'], C12 = '#FF5C5C', CG = '#AEB6C2', C33 = '#FFB020', CY = '#F4E04D', CA = '#FF7EB6', CT = '#6EE7F9';
 
 // ---- registre des broches : cle -> position, carte, nom
@@ -101,6 +101,7 @@ for (const [k, py] of Object.entries(ES)) { pin('S_' + k, S(593, py, ZT + 8.5), 
 [['S_RX', 545, 63, 'RX = D0'], ['S_TX', 545, 86, 'TX = D1'], ['S_5V', 545, 110, '« 5V » (= 3,3 V après la modif)'], ['S_3V3', 545, 133, '3V3'],
  ['S_SCL', 575, 63, 'SCL'], ['S_SDA', 575, 86, 'SDA'], ['S_GND', 575, 110, 'GND'], ['S_RST', 575, 133, 'RST']].forEach(([k, x, y, n]) => pin(k, S(x, y, ZT + 8.5), 'Shield · connecteur bleu', n));
 pin('S_5VP', [CX - BW / 2 - 6, S(385, 478)[1], ZS - 3.3], 'Shield', 'broche 5V pliée');
+[['A_VMOT', 290, 'VMOT (12 V)'], ['A_GND1', 312, 'GND'], ['A_VDD', 422, 'VDD (3,3 V)'], ['A_GND2', 444, 'GND']].forEach(([k, py, n]) => pin(k, S(483, py, ZT + 8.5), 'Shield · emplacement A (vide)', n));
 pin('S_P12', S(45, 365, ZT + 9), 'Shield', 'bornier + (12 V)'); pin('S_M12', S(85, 365, ZT + 9), 'Shield', 'bornier − (GND)');
 const MCONN = { X: [310, 160], Y: [505, 160], Z: [310, 390] };
 for (const [a, [x, y]] of Object.entries(MCONN)) pin('S_M' + a, S(x, y, ZT + 8.5), 'Shield', `sortie moteur ${a}`);
@@ -133,20 +134,21 @@ const ETAPES = [
     att: 'Tout éteint (12 V et USB) quand tu poses ou retires un driver.' },
   { t: 'Moteurs pas-à-pas', x: 'Ton câblage actuel (réglé dans le firmware) : <em>Z → J1</em>, <em>X → J2</em>, <em>Y → J3</em>. Connecteurs 4 broches à côté de chaque driver.', cam: 'drv',
     w: [W('S_MZ', 'E_J1', CY), W('S_MX', 'E_J2', CY), W('S_MY', 'E_J3', CY)] },
-  { t: 'Mini 1 → pince', x: 'Les 2 premières phases sur les <em>End stops</em> du shield, la 3e sur <em>Pmod2-1</em>, EN sur la broche marquée <em>« 5V »</em> du connecteur bleu : après la modif elle est à 3,3 V (pas le « 3V3 » voisin, dont la liaison n\'est pas sûre). Mesure 3,3 V entre EN et GND du Mini.', cam: 'm0',
-    w: [W('S_Xp', 'M0_IN1', MCOL[0]), W('S_Yp', 'M0_IN2', MCOL[0]), W('P2_1', 'M0_IN3', MCOL[0]), W('S_5V', 'M0_EN', C33), W('S_GND', 'M0_GND', CG)],
+  { t: 'Mini 1 → pince', x: 'Les 2 premières phases sur les <em>End stops</em> du shield, la 3e sur <em>Pmod2-1</em>, EN sur le <em>3V3</em> du connecteur bleu (3,3 V mesurés). Vérifie 3,3 V entre EN et GND du Mini.', cam: 'm0',
+    w: [W('S_Xp', 'M0_IN1', MCOL[0]), W('S_Yp', 'M0_IN2', MCOL[0]), W('P2_1', 'M0_IN3', MCOL[0]), W('S_3V3', 'M0_EN', C33), W('S_GND', 'M0_GND', CG)],
     att: 'Sur les End stops, une rangée est le signal, l\'autre le GND : vérifie au multimètre avant de brancher les IN.' },
   { t: 'Mini 2 → J5', x: 'IN1 / IN2 sur <em>SDA / SCL</em> du connecteur bleu du shield, IN3 sur <em>J3-9</em>, EN sur <em>Pmod2-12</em>.', cam: 'm1',
     w: [W('S_SDA', 'M1_IN1', MCOL[1]), W('S_SCL', 'M1_IN2', MCOL[1]), W('J3_9', 'M1_IN3', MCOL[1]), W('P2_12', 'M1_EN', C33), W('P2_11', 'M1_GND', CG)],
     att: 'Vérifie au multimètre que le SDA du shield sonne avec le SDA de la FPB (et pas avec A4). Sinon prends SDA/SCL directement sur la FPB.' },
-  { t: 'Mini 3 → J4', x: 'Tout sur la FPB : <em>Pmod2-4</em>, <em>J3-10</em>, <em>Pmod2-7</em>. EN partagé avec le Mini 2 (deux fils sur Pmod2-12 ou câble en Y).', cam: 'm2',
-    w: [W('P2_4', 'M2_IN1', MCOL[2]), W('J3_10', 'M2_IN2', MCOL[2]), W('P2_7', 'M2_IN3', MCOL[2]), W('P2_12', 'M2_EN', C33), W('P2_5', 'M2_GND', CG)] },
+  { t: 'Mini 3 → J4', x: 'Signaux sur la FPB : <em>Pmod2-4</em>, <em>J3-10</em> (trou marqué P212), <em>Pmod2-7</em>. EN et GND pris dans l\'<em>emplacement A vide</em> du shield : VDD (3,3 V) et GND.', cam: 'm2',
+    w: [W('P2_4', 'M2_IN1', MCOL[2]), W('J3_10', 'M2_IN2', MCOL[2]), W('P2_7', 'M2_IN3', MCOL[2]), W('A_VDD', 'M2_EN', C33), W('A_GND2', 'M2_GND', CG)],
+    att: 'Sans driver dans l\'emplacement A, mesure 3,3 V sur VDD avant d\'y brancher EN (5 V = modif de la broche 5V pas faite).' },
   { t: 'Moteurs des Mini', x: 'Les 3 fils de chaque moteur sur <em>M1 M2 M3</em>, dans n\'importe quel ordre (si le sens est inversé, croise 2 fils).', cam: 'ens',
     w: [W('M0_M', 'E_PINCE', '#D0D4DA'), W('M1_M', 'E_J5', '#D0D4DA'), W('M2_M', 'E_J4', '#D0D4DA')] },
-  { t: 'Alimentations', x: '<em>12 V</em> sur le bornier du shield et sur le VIN de chaque Mini, GND commun. La FPB s\'alimente par sa <em>micro-USB</em> : sans elle, rien ne tourne.', cam: 'ens',
-    w: [W('E_ALIM', 'S_P12', C12), W('E_ALIMG', 'S_M12', CG), W('E_ALIM', 'M0_VIN', C12), W('E_ALIM', 'M1_VIN', C12), W('E_ALIM', 'M2_VIN', C12),
-        W('E_ALIMG', 'M0_VG', CG), W('E_ALIMG', 'M1_VG', CG), W('E_ALIMG', 'M2_VG', CG), W('E_USB', 'USB', '#5A6270')] },
-  { t: 'AS5600 de la pince', x: 'SDA → <em>Hold (A1)</em>, SCL → <em>Resume (A2)</em>. Alimentation sur la broche marquée <em>« 5V »</em> du connecteur bleu (3,3 V après la modif), la même que l\'EN du Mini 1 : deux fils ou un câble en Y.', cam: 'es',
+  { t: 'Alimentations', x: '<em>12 V</em> sur le bornier du shield et sur le VIN des Mini 1 et 2 ; le Mini 3 prend son 12 V sur <em>VMOT de l\'emplacement A</em>. GND commun. La FPB s\'alimente par sa <em>micro-USB</em> : sans elle, rien ne tourne.', cam: 'ens',
+    w: [W('E_ALIM', 'S_P12', C12), W('E_ALIMG', 'S_M12', CG), W('E_ALIM', 'M0_VIN', C12), W('E_ALIM', 'M1_VIN', C12), W('A_VMOT', 'M2_VIN', C12),
+        W('E_ALIMG', 'M0_VG', CG), W('E_ALIMG', 'M1_VG', CG), W('A_GND1', 'M2_VG', CG), W('E_USB', 'USB', '#5A6270')] },
+  { t: 'AS5600 de la pince', x: 'SDA → <em>Hold (A1)</em>, SCL → <em>Resume (A2)</em>. Alimentation sur la broche marquée <em>« 5V »</em> du connecteur bleu (3,3 V après la modif), pratique pour l\'AS5600.', cam: 'es',
     w: [W('S_Hold', 'E_AS', CA, 'SDA'), W('S_Resume', 'E_AS', CA, 'SCL'), W('S_5V', 'E_AS', C33, 'VCC 3,3 V'), W('SG_Hold', 'E_AS', CG, 'GND')] },
   { t: 'Capteur tactile', x: 'D11 = <em>Z+</em> vers le RX du capteur, D12 = <em>SpnEn</em> depuis son TX. Variante : <em>Pmod1-2</em> (= D11) et <em>Pmod1-3</em> (= D12), même firmware.', cam: 'es',
     w: [W('S_Zp', 'E_TAC', CT, 'RX'), W('E_TAC', 'S_SpnEn', CT), W('SG_Zp', 'E_TAC', CG, 'GND')],
@@ -156,7 +158,7 @@ const ETAPES = [
   { t: 'Mise sous tension', x: 'Micro-USB branchée, puis 12 V : <em>LED1 clignote</em> = programme en marche, <em>LED2 éteinte</em> = les 9 PWM sont OK, les pas-à-pas deviennent durs à la main. Dans l\'appli, envoie un ordre : le bras bouge.', cam: 'ens', w: [] }
 ];
 const CAMS = { ens: [[215, -200, 210], [80, 0, 14]], j3: [[0, -95, 95], [63, -18, 14]], p5: [[10, -75, 70], [62, -2, 18]], drv: [[170, -120, 150], [87, -6, 24]],
-  m0: [[200, 120, 140], [100, 30, 18]], m1: [[195, -150, 140], [98, -20, 18]], m2: [[-40, -170, 150], [62, -40, 14]], es: [[180, 70, 120], [86, 20, 30]], bleu: [[175, 90, 110], [105, 20, 30]] };
+  m0: [[200, 120, 140], [100, 30, 18]], m1: [[195, -150, 140], [98, -20, 18]], m2: [[-25, -165, 170], [60, 0, 14]], es: [[180, 70, 120], [86, 20, 30]], bleu: [[175, 90, 110], [105, 20, 30]] };
 
 // ================================================================== scene
 const host = document.getElementById('scene');
@@ -231,8 +233,7 @@ MINIS.forEach(([x, y, z], k) => {
   g.add(bloc(x - 12, x + 12, y - 12.5, y + 12.5, z, z + 1.6, 0x3b1f5c), bloc(x - 3, x + 3, y - 3, y + 3, z + 1.6, z + 2.6, 0x111111),
     bloc(x - 11, x + 2, y + 7.5, y + 12, z + 1.6, z + 10, 0x2f7bd8), bloc(x + 4.5, x + 11, y + 7.5, y + 12, z + 1.6, z + 10, 0x2f7bd8));
   for (let i = 0; i < 5; i++) broche(g, x - 5 + i * 2.54, y - 10.5, z + 1.6);
-  if (k === 2) g.add(bloc(x - 13, x + 13, y - 13, y + 13, 0, z, 0x7c8aa8, { t: 0.35 }));
-  carte(g, 7 + k, `Mini ${k + 1} → ${['pince', 'J5', 'J4'][k]}`, ['Moteur 2804 de la pince.', 'Moteur 2805 de J5 (rotation).', 'Moteur 2805 de J4 (poignet). Pas encore de support sur la plaque.'][k] + ' Ordre réel des broches : lire la sérigraphie du Mini.', [x + 20, y, z + 4]);
+  carte(g, 7 + k, `Mini ${k + 1} → ${['pince', 'J5', 'J4'][k]}`, ['Moteur 2804 de la pince.', 'Moteur 2805 de J5 (rotation).', 'Moteur 2805 de J4 (poignet). Emplacement central de la plaque v2, bossages 8 mm.'][k] + ' Ordre réel des broches : lire la sérigraphie du Mini.', [x + 20, y, z + 4]);
 });
 
 // ================================================================== fils et marqueurs

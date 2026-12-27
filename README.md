@@ -1,5 +1,10 @@
 # Bras articulé BLDC 5 axes + pince tactile
 
+> **Guide complet (installation, câblage, firmware, appli, tests, dépannage) : [docs/GUIDE.md](docs/GUIDE.md)**
+
+![Appli de pilotage du bras](docs/img/appli_animation.gif)
+
+
 **PULPY_GEMINI_ELRS** · bras imprimé en 3D, moteurs brushless avec encodeurs AS5048A, réducteurs planétaires
 imprimables, carte **Renesas FPB-RA6T3** (FSP / e² studio), pince à biellettes avec deux capteurs tactiles
 DFRobot SEN0705.
@@ -885,6 +890,8 @@ Guide généré à partir de la CAO paramétrique (`cad/build.py`). Les cotes de
 | `docs/mini3_branchements.png` | câblage du Mini 3 (J4), alimentation prise sur l'emplacement A |
 | `docs/plaque_3mini.png` | plaque électronique v2 : FPB + 3 Mini |
 | `docs/img/appli_processing_3D.png` | capture de l'appli |
+| `docs/img/appli_animation.gif`, `docs/img/tutoriel_3d.gif` | animations de l'appli et du tutoriel |
+| `docs/GUIDE.md` | guide : installation, câblage, firmware, appli, tests, dépannage |
 
 **Pièces** : `cad/out/stl/support_electronique_plaque_FPB_3xMini.stl` (plaque v2, remplace celle à 2 Mini),
 `entretoises_mini3_sur_mini2_x4.stl` (variante « en étage », inutile avec la plaque v2).
