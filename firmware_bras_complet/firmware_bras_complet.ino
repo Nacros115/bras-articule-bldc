@@ -14,6 +14,11 @@
   PAS de SimpleFOC : la commande des BLDC est faite ici (sinus centre + PWM GPT PwmOut), c'est la version
   qui tourne bien sur ta carte. Boucle fermee = FOC en tension maison avec l'AS5600.
 
+  VOYANTS : LED1 clignote = le programme tourne ; LED2 allumee = une sortie PWM refusee (voir le moniteur serie).
+  ALIMENTATION : la FPB s'alimente par sa micro-USB (le 12 V du shield ne va qu'aux moteurs).
+  Le moniteur serie / l'appli passent par D0/D1 (adaptateur USB-serie 3,3 V), PAS par la micro-USB (J-Link).
+  Shield CNC : plier sa broche 5V et la relier au 3V3 de la FPB (logique des TMC2209 en 3,3 V).
+
   ------------------------------------------------------------------ CABLAGE (a verifier avant tension)
     Shield CNC V3 rouge enfiche sur la FPB (connecteur Arduino), TMC2209 en STEP/DIR, 1/16 :
       X = J1 : STEP D2  DIR D5      Y = J2 : STEP D3  DIR D6      Z = J3 : STEP D4  DIR D7      EN D8 (BAS = actifs)
@@ -297,6 +302,7 @@ static void envoyer_tactile() {
 
 // ============================================================== setup / loop
 void setup() {
+  pinMode(LED1, OUTPUT); pinMode(LED2, OUTPUT); digitalWrite(LED1, HIGH); digitalWrite(LED2, LOW);
   Serial.begin(115200);
   for (int i = 0; i < N_SIN; i++) tsin[i] = sinf(TWO_PI * i / N_SIN);
   pinMode(EN_STEP_PIN, OUTPUT); digitalWrite(EN_STEP_PIN, LOW);         // TMC2209 actifs
@@ -318,12 +324,14 @@ void setup() {
 #if AVEC_TACTILE
   Serial.println(tactile_ok ? "M,Capteur tactile OK" : "M,Capteur tactile absent");
 #endif
+  digitalWrite(LED2, (ok1 && ok2 && ok3) ? LOW : HIGH);                  // LED2 allumee = une sortie PWM refusee
 }
 
 void loop() {
   static unsigned long t_bldc = micros(), t_etat = 0, t_tac = 0;
   lire_serie();
-  for (int i = 0; i < 3; i++) st[i].run();                               // non bloquant
+  for (int i = 0; i < 3; i++) st[i].run();
+  digitalWrite(LED1, (millis() / 250) & 1);                               // LED1 clignote = le programme tourne                               // non bloquant
 
   unsigned long now = micros();
   if (now - t_bldc >= 50) {

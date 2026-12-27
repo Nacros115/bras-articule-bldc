@@ -52,7 +52,7 @@ droite = [("D9  (X-limit)", 112, CM[0]), ("D10 (Y-limit)", 108.5, CM[0]), ("Pmod
           ("Pmod2 broche 4  (P102)", 46, CM[2]), ("J3 broche 10  (P212)", 42.5, CM[2]), ("Pmod2 broche 7  (P205)", 39, CM[2]),
           ("3V3", 30, C33), ("GND", 26.5, CGND)]
 for nom, y, c in droite: borne(FX + FW, y, nom, "g", c)
-ax.text(FX + FW / 2, FY + 47, "micro-USB = J-Link\n(programmation seulement)", ha="center", color=GRIS, fontsize=9.5)
+ax.text(FX + FW / 2, FY + 47, "micro-USB : ALIMENTE la FPB + programmation\n(J-Link, pas de port série ici)\nshield : broche 5V pliée → 3V3 FPB", ha="center", color=GRIS, fontsize=9.5)
 ax.text(FX + FW - 2, FY + 33, "D9 D10 D11 D12 A1 A2 : prendre le\nsignal sur les connecteurs du shield\n(X-, Y-, Z-limit, SpnEn, Hold, Resume)",
         ha="right", va="center", color=GRIS, fontsize=8.8)
 
@@ -118,7 +118,7 @@ fil([(MX + MW + 22, 124), (MX + MW + 22, 114)], C12, 2.4); fil([(52, 124), (MX +
 fil([(MX + MW + 20, 121.5), (MX + MW + 20, 110.5)], CGND, 2.4); fil([(55, 121.5), (MX + MW + 20, 121.5)], CGND, 2.4); fil([(55, 121.5), (55, 109)], CGND, 2.4)
 
 # ------------------------------------------------------------------ legende / notes
-notes = ["• GND commun à tout : alim, FPB, shield, 3 Mini, adaptateur, capteurs.",
+notes = ["• La FPB s'alimente par sa micro-USB : le 12 V ne va qu'aux moteurs. GND commun à tout.",
          "• EN des 3 Mini → 3V3 de la FPB (D8 est pris par le shield).",
          "• Une phase du moteur par borne M1 / M2 / M3 : l'ordre importe peu (si le sens est inversé, croiser 2 fils ou changer le sens dans le firmware).",
          "• J3 : rangée de trous « breakout » le long de la FPB (non équipée) : souder 2 broches sur J3-9 et J3-10.",
