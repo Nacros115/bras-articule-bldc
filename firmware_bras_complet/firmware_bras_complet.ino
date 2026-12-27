@@ -14,14 +14,17 @@
   qui tourne bien sur ta carte. Boucle fermee = FOC en tension maison avec l'AS5600.
 
   ------------------------------------------------------------------ CABLAGE (a verifier avant tension)
-    Mini n°1 (pince) : IN1 D9 (GPT3A)  IN2 D10 (GPT4B)  IN3 D6 (GPT2A)   EN -> 3V3 (toujours actif)
-    Mini n°2 (J5)    : IN1 D3          IN2 D5           IN3 D11          EN -> 3V3
-                       (au demarrage la carte affiche "PWM OK" ou la broche refusee : si une broche n'est
-                        pas une sortie GPT de ton core, change-la dans MINI2_PINS)
-    TMC2209 J1/J2/J3 : STEP D2 / D4 / D7   DIR D12 / D13 / A0   EN commun D8 (BAS = actifs)
-    AS5600 pince     : SDA P101 (20)  SCL P100 (21)  3V3  GND        (comme ton code qui marche)
-    Tactile SEN0705  : RX capteur <- TX Serial1 (D1), TX capteur -> RX Serial1 (D0), 5 V, GND
-    !! Plus de CNC Shield sur cette carte : D6/D8 sont pris par les BLDC, les TMC2209 se cablent en fils.
+    Shield CNC V3 rouge enfiche sur la FPB (connecteur Arduino), TMC2209 en STEP/DIR, 1/16 :
+      X = J1 : STEP D2  DIR D5      Y = J2 : STEP D3  DIR D6      Z = J3 : STEP D4  DIR D7      EN D8 (BAS = actifs)
+    Sorties PWM (table GPT de ton core FPB_RA6T3) : UN timer GPT different par phase (GPT0..GPT5),
+    car deux PwmOut sur le meme timer peuvent se gener :
+      Mini n°1 (pince) : IN1 D9 (P403, GPT3)   IN2 D10 (P301, GPT4)   IN3 Pmod2 broche 1 (P103, GPT2)
+      Mini n°2 (J5)    : IN1 J4 P104 (GPT1)    IN2 J3 P213 (GPT0)     IN3 SDA P101 (GPT5)
+      EN des 2 Mini -> 3V3 (D8 est pris par le shield)        GND commun
+    AS5600 pince     : SDA A1 (P001)  SCL A2 (P002)  3V3  GND   (I2C logiciel ; SDA/SCL materiels pris par le PWM)
+    Tactile SEN0705  : Serial1 = SCI9 : TX D11 (P109) -> RX capteur, RX D12 (P110) <- TX capteur, 5 V, GND
+                       (D11/D12 = broches "fin de course" du shield : ne rien y brancher d'autre)
+    Le shield occupe D2..D8 : la phase 3 de la pince quitte D6 pour P103 (Pmod2-1).
 
   ------------------------------------------------------------------ PROTOCOLE SERIE (lignes ASCII, 115200)
     Hote -> bras :  ?            -> "PULPY_ARM v1"            MODE O | MODE C  (boucle ouverte / fermee)
@@ -49,12 +52,12 @@ const float RAPPORT_STEP[3] = { 5.0f, 25.0f, 25.0f };     // J1 J2 J3
 const float SENS_STEP[3]    = { 1.0f, 1.0f, -1.0f };
 const float VMAX_STEP_DEG[3] = { 90.0f, 45.0f, 45.0f };   // deg/s en sortie a 100 %
 const float AMAX_STEP_DEG[3] = { 180.0f, 90.0f, 90.0f };  // deg/s2
-const int   STEP_PIN[3] = { 2, 4, 7 };
-const int   DIR_PIN[3]  = { 12, 13, A0 };
+const int   STEP_PIN[3] = { 2, 3, 4 };      // shield CNC : X Y Z
+const int   DIR_PIN[3]  = { 5, 6, 7 };
 #define EN_STEP_PIN      8
 
-const int MINI1_PINS[3] = { 9, 10, 6 };     // pince (2804)
-const int MINI2_PINS[3] = { 3, 5, 11 };     // J5 (2805)
+const int MINI1_PINS[3] = { 9, 10, 31 };    // pince (2804) : D9 GPT3A, D10 GPT4B, P103 (n°31) GPT2A
+const int MINI2_PINS[3] = { 41, 43, 20 };   // J5 (2805)    : P104 (n°41) GPT1B, P213 (n°43) GPT0A, P101 (n°20) GPT5A
 #define AXE_MINI2        5                  // 4 = J4 ou 5 = J5
 #define PP_PINCE         11                 // ton 2804 du kit (valeur qui marche chez toi)
 #define PP_MINI2         7                  // 2805 12N14P
@@ -62,8 +65,8 @@ const int MINI2_PINS[3] = { 3, 5, 11 };     // J5 (2805)
 #define COURSE_PINCE_RAD (16.5f * TWO_PI)   // vis M3 pas 0,5 : course utile 16,5 tours
 #define SENS_FERME       1.0f               // -1 si G 0 ouvre au lieu de fermer
 
-#define AS_SDA 20
-#define AS_SCL 21
+#define AS_SDA A1
+#define AS_SCL A2
 
 // ============================================================== BLDC maison
 #define N_SIN 1024
@@ -297,8 +300,8 @@ void setup() {
   if (tactile_ok) tactile.setSampleRate(eSampleRate20Hz);
 #endif
   Serial.println("PULPY_ARM v1");
-  Serial.println(ok1 ? "M,Pince : PWM OK (D9 D10 D6)" : "M,Pince : ERREUR PWM");
-  Serial.println(ok2 ? "M,Mini 2 : PWM OK" : "M,Mini 2 : ERREUR PWM -> change MINI2_PINS");
+  Serial.println(ok1 ? "M,Pince : PWM OK (D9 D10 P103)" : "M,Pince : ERREUR PWM");
+  Serial.println(ok2 ? "M,Mini 2 : PWM OK (P104 P213 P101)" : "M,Mini 2 : ERREUR PWM");
 #if AVEC_TACTILE
   Serial.println(tactile_ok ? "M,Capteur tactile OK" : "M,Capteur tactile absent");
 #endif
