@@ -864,6 +864,34 @@ Guide généré à partir de la CAO paramétrique (`cad/build.py`). Les cotes de
 
 
 
+## Mise à jour du 27/12 : électronique complète et appli 3D
+
+**Cartes** : FPB-RA6T3 + shield CNC V3 (3 × TMC2209 sur X, Y, Z ; A vide) + 3 × SimpleFOC Mini v2 (pince, J5, J4).
+
+- **Firmware** `firmware_bras_complet/` : J1 sur Z, J2 sur X, J3 sur Y (tableau `EMPL`), 9 phases PWM pour 6 timers GPT
+  (une seule instance de timer par canal : le core ne sait pas partager un canal entre deux `PwmOut`), voyants LED1/LED2,
+  commande `DIAG` (tensions fixes sur les IN des Mini, touche D dans l'appli), état des PWM renvoyé à chaque connexion.
+- **Test de la pince seule** : `firmware_tests_pince/test_pwm_pince/`.
+- **Shield** : broche 5V pliée et reliée au 3,3 V (la logique des TMC2209 en 3,3 V comme la FPB).
+- **Port série** : la micro-USB (J-Link) fait alimentation, programmation et port série de l'appli.
+- **Appli Processing** : modèle 3D fait des vraies pièces de la CAO (`data/`, généré par `cad/export_modele_appli.py`),
+  robot à l'endroit, orbite à la souris, ombre, trajet de la pince, fantôme de consigne.
+
+| Document | Contenu |
+|---|---|
+| `docs/cablage_2D.png` | schéma complet broche par broche |
+| `docs/cablage_3d_interactif/` | tutoriel 3D interactif, étape par étape (ouvrir `index.html` via un petit serveur web) |
+| `docs/shield_branchements.png` | où brancher sur les connecteurs libres du shield |
+| `docs/mini3_branchements.png` | câblage du Mini 3 (J4), alimentation prise sur l'emplacement A |
+| `docs/plaque_3mini.png` | plaque électronique v2 : FPB + 3 Mini |
+| `docs/img/appli_processing_3D.png` | capture de l'appli |
+
+**Pièces** : `cad/out/stl/support_electronique_plaque_FPB_3xMini.stl` (plaque v2, remplace celle à 2 Mini),
+`entretoises_mini3_sur_mini2_x4.stl` (variante « en étage », inutile avec la plaque v2).
+
+![Câblage](docs/cablage_2D.png)
+![Plaque v2](docs/plaque_3mini.png)
+
 ## Ce qui est vérifié, ce qui ne l'est pas
 
 Vérifié :
