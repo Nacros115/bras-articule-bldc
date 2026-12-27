@@ -322,12 +322,12 @@ void dessiner3D(int x0, int w, float alphaUi) {
   pushMatrix();
   perspective(PI / 4.2, (float) width / height, 5, 20000);
   camera(cx, height / 2.0, (height / 2.0) / tan(PI / 8.4), cx, height / 2.0, 0, 0, 1, 0);
-  translate(cx, height * 0.53, 0);
-  scale(0.95 * zoom);
+  translate(cx, height * 0.50, 0);
+  scale(0.72 * zoom);
   rotateX(-el);                                                           // el > 0 : vue plongeante
   applyMatrix(1, 0, 0, 0,   0, 0, -1, 0,   0, -1, 0, 0,   0, 0, 0, 1);   // repere CAO (z en haut) -> ecran
   rotateZ(az);
-  translate(0, 0, -260);                                                  // centre de l'orbite : mi-hauteur du bras
+  translate(0, 0, -200);                                                  // centre de l'orbite : mi-hauteur du bras
 
   // eclairage (directions dans le repere CAO)
   lightFalloff(1, 0, 0); ambientLight(46, 50, 58);
