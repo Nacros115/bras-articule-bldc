@@ -91,8 +91,19 @@ const float LIM_POIGNET[2]     = { 120.0f, 170.0f };
 #define N_SIN 1024
 static float tsin[N_SIN];
 
-// ---- sorties PWM : un seul FspTimer par canal GPT, 2e voie (A/B) activee a la main
+// ---- structures d'abord : l'IDE Arduino insere les prototypes avant la 1re fonction du fichier
 struct VoiePwm { FspTimer *t; TimerPWMChannel_t ab; uint32_t per; };
+struct Bldc {
+  VoiePwm pa, pb, pc;
+  int pp; float u, vmax, acc;
+  float ang, cible, v;            // boucle ouverte : angle moteur commande (rad)
+  bool actif, pwm_ok;
+  // boucle fermee
+  bool cl_ok; int dir_s; float zero_e, mes, mes_prec, vit, cible_cl, offset_cl;
+};
+Bldc pince, poignet[2];          // poignet[0] = J4 (Mini 3), poignet[1] = J5 (Mini 2)
+
+// ---- sorties PWM : un seul FspTimer par canal GPT, 2e voie (A/B) activee a la main
 static FspTimer *timer_gpt[8] = { nullptr };
 static bool init_voie(VoiePwm &v, int pin) {
   auto c = getPinCfgs(pin, PIN_CFG_REQ_PWM);
@@ -117,15 +128,6 @@ static bool init_voie(VoiePwm &v, int pin) {
 }
 static inline void voie_rc(VoiePwm &v, float d) { v.t->set_duty_cycle((uint32_t)(d * v.per), v.ab); }
 
-struct Bldc {
-  VoiePwm pa, pb, pc;
-  int pp; float u, vmax, acc;
-  float ang, cible, v;            // boucle ouverte : angle moteur commande (rad)
-  bool actif, pwm_ok;
-  // boucle fermee
-  bool cl_ok; int dir_s; float zero_e, mes, mes_prec, vit, cible_cl, offset_cl;
-};
-Bldc pince, poignet[2];          // poignet[0] = J4 (Mini 3), poignet[1] = J5 (Mini 2)
 
 static void ecrire(Bldc &m, float da, float db, float dc) {
   voie_rc(m.pa, da); voie_rc(m.pb, db); voie_rc(m.pc, dc);
