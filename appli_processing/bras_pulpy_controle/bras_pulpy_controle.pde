@@ -466,7 +466,11 @@ void mouseDragged() {
 }
 void mouseReleased() { for (Curseur c : curseurs) c.glisse = false; cVitesse.glisse = false; glisseVue = false; }
 void mouseWheel(MouseEvent e) { if (mouseX > VX0 && mouseX < VX0 + VW) zoom = constrain(zoom * (1 - e.getCount() * 0.08), 0.4, 3); }
-void keyPressed() { if (key == ' ' && connecte) { ecrire("STOP"); } }   // espace = STOP
+void keyPressed() {
+  if (!connecte) return;
+  if (key == ' ') ecrire("STOP");                                   // espace = STOP
+  if (key == 'd' || key == 'D') { ecrire("DIAG"); log("Test cablage : mesure les IN des Mini au multimetre (espace = fin)"); }
+}
 
 // ================================================================== widgets
 class Curseur {

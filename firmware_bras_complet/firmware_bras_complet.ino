@@ -299,6 +299,18 @@ static void traiter(char *l) {
   if (l[0] == '?') { Serial.println("PULPY_ARM v1"); etat_pwm(); return; }
   if (!strncmp(l, "MODE", 4)) { char *p = l + 4; while (*p == ' ') p++; changer_mode(*p == 'C' || *p == 'c' ? 'C' : 'O'); return; }
   if (!strncmp(l, "STOP", 4)) { stop_tout(); return; }
+  if (!strncmp(l, "DIAG", 4)) {               // tensions fixes sur les 9 entrees : IN1 = 0,66 V, IN2 = 1,65 V, IN3 = 2,64 V
+    stop_tout();
+    Bldc *b[3] = { &pince, &poignet[1], &poignet[0] };
+    const char *nom[3] = { "Pince (Mini 1)", "J5 (Mini 2)", "J4 (Mini 3)" };
+    for (int k = 0; k < 3; k++) {
+      Serial.print("M,"); Serial.print(nom[k]);
+      if (b[k]->pwm_ok) { ecrire(*b[k], 0.2f, 0.5f, 0.8f); Serial.println(" : IN1 0,66 V  IN2 1,65 V  IN3 2,64 V (au multimetre, par rapport au GND)"); }
+      else Serial.println(" : PWM non initialise");
+    }
+    Serial.println("M,DIAG actif : mesure sur les broches du Mini. STOP pour arreter.");
+    return;
+  }
   if (!strncmp(l, "ZERO", 4)) {
     for (int i = 0; i < 3; i++) st[i].setCurrentPosition(0);
     for (int k = 0; k < 2; k++) { poignet[k].ang = poignet[k].cible = 0; poignet_deg[k] = 0; }
