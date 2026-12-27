@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PULPY - câblage 3D interactif</title>
-<meta name="claude:search" content="Vue 3D interactive du câblage électronique d'un bras robot : carte de développement, shield CNC avec trois drivers pas à pas et trois drivers de moteurs brushless sur une plaque imprimée. On fait tourner la scène, on suit le montage étape par étape et on clique sur un fil ou une carte pour voir son rôle. Thème bleu nuit, fils colorés, liste de dépannage.">
+<title>PULPY - tutoriel de câblage 3D</title>
+<meta name="claude:search" content="Tutoriel 3D interactif d'assemblage électronique d'un bras robot : carte de développement, shield CNC avec drivers pas à pas et trois drivers de moteurs brushless. À chaque étape la caméra se place sur la zone, les broches utilisées s'allument avec leur nom et un tableau dit de quelle broche à quelle broche brancher chaque fil. Thème bleu nuit, fils colorés.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070f26;--band:#0b1f4b;--pan:#0e1a3a;--line:#213463;--ink:#e8edf8;--mute:#93a3c6;--acc:#e0115f}
-:root[data-theme=light]{color-scheme:light;--bg:#eef2fa;--band:#0b1f4b;--pan:#ffffff;--line:#cdd6ea;--ink:#0b1f4b;--mute:#4d5d82;--acc:#c40e52}
+:root[data-theme=light]{color-scheme:light;--bg:#eef2fa;--pan:#ffffff;--line:#cdd6ea;--ink:#0b1f4b;--mute:#4d5d82;--acc:#c40e52}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
@@ -19,295 +19,300 @@ button{font:inherit}
 </head>
 <body>
 <style>
-header{background:var(--band);color:#fff;padding:18px clamp(16px,3vw,32px)}
-header h1{font-size:clamp(26px,3.4vw,40px)}
-header p{margin:6px 0 0;color:#b8c6e8;max-width:80ch}
+header{background:var(--band);color:#fff;padding:16px clamp(16px,3vw,32px)}
+header h1{font-size:clamp(24px,3.2vw,38px)}
+header p{margin:6px 0 0;color:#b8c6e8;max-width:90ch;font-size:15px}
 </style>
 <header>
-  <h1>Câblage de la plaque électronique, étape par étape</h1>
-  <p>Fais tourner la scène à la souris, avance dans le montage et clique sur un fil ou une carte pour voir à quoi il sert. FPB-RA6T3 + shield CNC (3 × TMC2209) + 3 × SimpleFOC Mini v2.</p>
+  <h1>Tutoriel de câblage du bras, broche par broche</h1>
+  <p>À chaque étape, la caméra se place sur la zone de travail, les broches à utiliser s'allument avec leur nom et le tableau dit où brancher chaque fil. Souris : tourner / zoomer. Clic sur un fil ou une carte : son rôle.</p>
 </header>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 110px)}
-#scene{position:relative;min-height:62vh;background:radial-gradient(ellipse at 50% 35%,#13265a 0%,#070f26 70%)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 420px;min-height:calc(100vh - 100px)}
+#scene{position:relative;min-height:64vh;background:radial-gradient(ellipse at 50% 35%,#13265a 0%,#070f26 72%)}
 #scene canvas{display:block}
-#info{position:absolute;left:14px;bottom:14px;max-width:min(420px,calc(100% - 28px));background:#0b1f4bee;color:#fff;border:1px solid #2b4a8f;border-radius:12px;padding:12px 14px;font-size:14.5px;display:none}
-#info b{font-family:"Red Hat Display";font-size:17px;display:block;margin-bottom:2px}
-#vuebtn{position:absolute;right:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#info{position:absolute;left:14px;bottom:14px;max-width:min(420px,calc(100% - 28px));background:#0b1f4bee;color:#fff;border:1px solid #2b4a8f;border-radius:12px;padding:10px 14px;font-size:14.5px;display:none}
+#info b{font-family:"Red Hat Display";font-size:16px;display:block}
+#vuebtn{position:absolute;right:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 #vuebtn button,.ctl button{background:#13265a;color:#fff;border:1px solid #2b4a8f;border-radius:9px;min-height:44px;padding:0 14px;cursor:pointer}
 #vuebtn button:hover,.ctl button:hover{border-color:var(--acc)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.lbl{font:600 12.5px "Red Hat Text",sans-serif;color:#fff;background:#0b1f4bd9;border:1px solid #3a5aa5;border-radius:7px;padding:2px 7px;white-space:nowrap;pointer-events:none}
-#loading{position:absolute;inset:0;display:grid;place-items:center;color:#b8c6e8}
-aside{background:var(--pan);border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 110px);overflow:auto}
-@media(max-width:900px){main{grid-template-columns:1fr}aside{max-height:none;border-left:0;border-top:1px solid var(--line)}}
-.ctl{display:flex;gap:8px;align-items:center}
-.ctl button{flex:1}
-#etapeTitre{font-size:22px}
-#etapeTexte{margin:6px 0 0;color:var(--ink)}
-#etapeTexte em{color:var(--acc);font-style:normal;font-weight:600}
-.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-ol.steps button{width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--mute);border-radius:8px;padding:7px 9px;cursor:pointer;min-height:40px;font-size:14.5px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lbl{font:600 12px "Red Hat Text",sans-serif;color:#fff;background:#0b1f4be0;border:1.5px solid var(--c,#3a5aa5);border-radius:7px;padding:1px 7px;white-space:nowrap;pointer-events:none}
+.lbl.carte{font-size:13px;background:#13265ae6;border-color:#5b7cc8}
+aside{background:var(--pan);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 100px);overflow:auto}
+@media(max-width:980px){main{grid-template-columns:1fr}aside{max-height:none;border-left:0;border-top:1px solid var(--line)}}
+.ctl{display:flex;gap:8px}.ctl button{flex:1}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+#titre{font-size:21px}
+#texte{margin:6px 0 0}
+#texte em{color:var(--acc);font-style:normal;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:500;padding:4px 6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+td small{display:block;color:var(--mute)}
+#attention{background:#e0115f1c;border-left:4px solid var(--acc);border-radius:8px;padding:8px 12px;font-size:14.5px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+ol.steps button{width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--mute);border-radius:8px;padding:6px 9px;cursor:pointer;min-height:38px;font-size:14px}
 ol.steps button.on{color:var(--ink);border-color:var(--acc);background:#e0115f18}
 ol.steps button.done{color:var(--ink)}
-h3{font-size:17px;margin-bottom:6px}
-.calques{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.5px}
-.calques label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
-.calques i{width:22px;height:5px;border-radius:3px;display:inline-block}
-input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+h3{font-size:16px;margin-bottom:6px}
+footer{padding:12px clamp(16px,3vw,32px);color:var(--mute);font-size:13px}
 </style>
 <main>
-  <div id="scene"><div id="loading">Chargement de la scène 3D…</div><div id="vuebtn"><button id="bVue">Vue d'ensemble</button><button id="bDessus">Vue de dessus</button><button id="bLbl">Étiquettes : oui</button></div><div id="info"></div></div>
+  <div id="scene"><div id="vuebtn"><button id="bVue">Vue d'ensemble</button><button id="bEtape">Revenir sur l'étape</button></div><div id="info"></div></div>
   <aside>
     <section>
       <div class="ctl"><button id="prev">◀ Précédent</button><button id="next">Suivant ▶</button></div>
       <div class="prog" style="margin-top:10px"><i id="progBar"></i></div>
-      <h2 id="etapeTitre" style="margin-top:12px"></h2>
-      <p id="etapeTexte"></p>
+      <h2 id="titre" style="margin-top:12px"></h2>
+      <p id="texte"></p>
     </section>
-    <section><h3>Toutes les étapes</h3><ol class="steps" id="liste"></ol></section>
-    <section><h3>Afficher les fils</h3><div class="calques" id="calques"></div></section>
+    <section id="fils"><h3>Fils de cette étape</h3><table><thead><tr><th>De</th><th>Vers</th></tr></thead><tbody id="tab"></tbody></table></section>
+    <div id="attention"></div>
+    <section><h3>Étapes</h3><ol class="steps" id="liste"></ol></section>
   </aside>
 </main>
-
-<style>
-.depan{background:var(--band);color:#fff;padding:28px clamp(16px,3vw,32px)}
-.depan h2{font-size:clamp(24px,3vw,34px)}
-.depan>p{color:#b8c6e8;margin:6px 0 18px;max-width:75ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;max-width:1240px}
-.grid div{background:#0e2a63;border-radius:12px;padding:14px 16px;border-left:4px solid var(--acc)}
-.grid b{font-family:"Red Hat Display";font-size:17px;display:block;margin-bottom:4px}
-.grid p{margin:0;color:#d5def3;font-size:15px}
-footer{padding:14px clamp(16px,3vw,32px);color:var(--mute);font-size:13px}
-</style>
-<section class="depan">
-  <h2>Tout est alimenté et rien ne bouge ? Vérifie dans cet ordre</h2>
-  <p>Au démarrage, le firmware ne fait bouger aucun moteur : il attend les ordres de l'appli. Ces quatre points disent où ça coince.</p>
-  <div class="grid" id="depan"></div>
-</section>
-<footer>Position des connecteurs de la FPB indicative : se repérer à la sérigraphie (D9, Pmod2, J3…). Brochage = firmware_bras_complet.ino.</footer>
+<footer>Shield reproduit d'après la photo du CNC Shield V3, Pmod d'après le manuel FPB-RA6T3 (cavaliers d'origine). Emplacement exact de J3 et ordre des broches du Mini : se fier à la sérigraphie. Brochage = firmware_bras_complet.ino.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
 <script>
 {
-// ------------------------------------------------------------------ donnees (mm, z vers le haut, origine = centre de J1 sur le socle)
-const ZP = 3, CX = 88, BW = 53, BL = 85, zf = ZP + 7, zft = zf + 1.6, ZS = zft + 11;
-const SY0 = -BL / 2 + 1, SY1 = -BL / 2 + 69.6, XE = CX - BW / 2 + 4, ZPIN = ZS + 1.6 + 6;
+// ================================================================== geometrie (mm, z vers le haut, origine = centre de J1)
+const ZP = 3, CX = 88, BW = 53, BL = 85, zf = ZP + 7, zft = zf + 1.6, ZS = zft + 11, ZT = ZS + 1.6;
+const SY0 = -BL / 2 + 1;
+// photo du shield (644 x 499 px) -> plaque : haut de la photo = cote +X, gauche = cote -Y
+const S = (px, py, z = ZT) => [CX + 26.65 - py * 53.3 / 499, SY0 + px * 68.6 / 644, z];
 const XJ3 = CX - BW / 2 + 1.6, YJ3 = i => -BL / 2 + 2.5 + (i - 1) * 2.54;
-const XP = CX + 8, PMOD = k => [XP - 6.35 + ((k - 1) % 6) * 2.54, BL / 2 + 4, k <= 6 ? zft + 4.2 : zft + 1.6];
+const PMOD = (xc, k) => [xc - 6.35 + ((k - 1) % 6) * 2.54, BL / 2 + 4.5, k <= 6 ? zft + 4.6 : zft + 2];
+const XP2 = CX + 9, XP1 = CX - 12;
 const MINIS = [[105, 62.4, ZP + 6], [105, -62.4, ZP + 6], [32, -82, 6]];
-const MCOL = ['#4FA3FF', '#3DDC84', '#C77DFF'];
-const P = {
-  D9: [XE, SY1 - 6, ZPIN], D10: [XE, SY1 - 8.5, ZPIN], D11: [XE, SY1 - 11, ZPIN], D12: [XE, SY1 - 13.5, ZPIN],
-  A1: [XE + 9, SY1 - 3, ZPIN], A2: [XE + 11.5, SY1 - 3, ZPIN], D0: [XE + 17, SY1 - 3, ZPIN], D1: [XE + 19.5, SY1 - 3, ZPIN],
-  SDA: [CX + BW / 2 - 4.5, 25.5, zft + 9.5], SCL: [CX + BW / 2 - 4.5, 28, zft + 9.5],
-  J3_9: [XJ3, YJ3(9), zft + 6], J3_10: [XJ3, YJ3(10), zft + 6],
-  PM1: PMOD(1), PM4: PMOD(4), PM5: PMOD(5), PM6: PMOD(6), PM7: PMOD(7), PM11: PMOD(11),
-  BORN: [CX - BW / 2 + 6, SY0 + 5, ZS + 11]
-};
-const miniPin = (k, n) => { const [x, y, z] = MINIS[k]; const i = ['IN1', 'IN2', 'IN3', 'EN', 'GND'].indexOf(n); return [x - 5 + i * 2.54, y - 10.5, z + 7.6]; };
-const miniM = (k, i) => { const [x, y, z] = MINIS[k]; return [x - 9 + i * 4.5, y + 12, z + 6]; };
-const miniV = (k, i) => { const [x, y, z] = MINIS[k]; return [x + 6.5 + i * 3, y + 12, z + 6]; };
+const MCOL = ['#4FA3FF', '#3DDC84', '#C77DFF'], C12 = '#FF5C5C', CG = '#AEB6C2', C33 = '#FFB020', CY = '#F4E04D', CA = '#FF7EB6', CT = '#6EE7F9';
 
+// ---- registre des broches : cle -> position, carte, nom
+const PIN = {};
+const pin = (k, p, carte, nom) => (PIN[k] = { p, carte, nom });
+const ES = { Zp: 156, Zm: 179, Yp: 203, Ym: 226, Xp: 249, Xm: 272, SpnEn: 294, SpnDir: 318, CoolEn: 341, Abort: 365, Hold: 387, Resume: 410, Estop: 434 };
+const ESN = { Zp: 'Z+ (D11)', Zm: 'Z−', Yp: 'Y+ (D10)', Ym: 'Y−', Xp: 'X+ (D9)', Xm: 'X−', SpnEn: 'SpnEn (D12)', SpnDir: 'SpnDir', CoolEn: 'CoolEn', Abort: 'Abort', Hold: 'Hold (A1)', Resume: 'Resume (A2)', Estop: 'E-STOP' };
+for (const [k, py] of Object.entries(ES)) { pin('S_' + k, S(593, py, ZT + 8.5), 'Shield · End stops', ESN[k] + ' · signal'); pin('SG_' + k, S(612, py, ZT + 8.5), 'Shield · End stops', ESN[k].split(' ')[0] + ' · GND (à vérifier)'); }
+[['S_RX', 545, 63, 'RX = D0'], ['S_TX', 545, 86, 'TX = D1'], ['S_5V', 545, 110, '« 5V » (= 3,3 V après la modif)'], ['S_3V3', 545, 133, '3V3'],
+ ['S_SCL', 575, 63, 'SCL'], ['S_SDA', 575, 86, 'SDA'], ['S_GND', 575, 110, 'GND'], ['S_RST', 575, 133, 'RST']].forEach(([k, x, y, n]) => pin(k, S(x, y, ZT + 8.5), 'Shield · connecteur bleu', n));
+pin('S_5VP', [CX - BW / 2 - 6, S(385, 478)[1], ZS - 3.3], 'Shield', 'broche 5V pliée');
+pin('S_P12', S(45, 365, ZT + 9), 'Shield', 'bornier + (12 V)'); pin('S_M12', S(85, 365, ZT + 9), 'Shield', 'bornier − (GND)');
+const MCONN = { X: [310, 160], Y: [505, 160], Z: [310, 390] };
+for (const [a, [x, y]] of Object.entries(MCONN)) pin('S_M' + a, S(x, y, ZT + 8.5), 'Shield', `sortie moteur ${a}`);
+for (const k of [1, 2, 3, 4, 5, 6, 7, 11, 12]) pin('P2_' + k, PMOD(XP2, k), 'FPB · Pmod2', `Pmod2-${k} · ${{ 1: 'P103', 2: 'D1', 3: 'D0', 4: 'P102', 5: 'GND', 6: '+3,3 V', 7: 'P205', 11: 'GND', 12: '+3,3 V' }[k]}`);
+for (const k of [2, 3, 5, 6]) pin('P1_' + k, PMOD(XP1, k), 'FPB · Pmod1', `Pmod1-${k} · ${{ 2: 'P109 = D11', 3: 'P110 = D12', 5: 'GND', 6: 'VCC' }[k]}`);
+pin('J3_9', [XJ3, YJ3(9), zft + 6], 'FPB · J3', 'J3-9 · P213'); pin('J3_10', [XJ3, YJ3(10), zft + 6], 'FPB · J3', 'J3-10 · P212');
+pin('USB', [CX + 14, -BL / 2 - 2, zft + 1.5], 'FPB', 'micro-USB');
+const MPN = ['IN1', 'IN2', 'IN3', 'EN', 'GND'];
+MINIS.forEach(([x, y, z], k) => {
+  MPN.forEach((n, i) => pin(`M${k}_${n}`, [x - 5 + i * 2.54, y - 10.5, z + 8.4], `Mini ${k + 1}`, n));
+  pin(`M${k}_VIN`, [x + 6.5, y + 12, z + 7], `Mini ${k + 1}`, 'VIN 12 V'); pin(`M${k}_VG`, [x + 9.5, y + 12, z + 7], `Mini ${k + 1}`, 'GND puissance');
+  pin(`M${k}_M`, [x - 4, y + 12, z + 7], `Mini ${k + 1}`, 'M1 M2 M3 (moteur)');
+});
+const EXT = { E_J1: [[40, -150, 40], 'moteur J1 (base)'], E_J2: [[150, -80, 55], 'moteur J2 (épaule)'], E_J3: [[150, -45, 70], 'moteur J3 (coude)'],
+  E_PINCE: [[150, 105, 30], 'moteur 2804 (pince)'], E_J5: [[150, -115, 30], 'moteur 2805 (J5)'], E_J4: [[-10, -125, 30], 'moteur 2805 (J4)'],
+  E_ALIM: [[180, 0, 40], 'alimentation 12 V'], E_ALIMG: [[180, 6, 40], 'alim 12 V · GND'], E_USB: [[110, -110, 30], 'PC ou chargeur USB'],
+  E_AS: [[60, 75, 85], 'AS5600 (pince)'], E_TAC: [[95, 80, 90], 'capteur tactile SEN0705'] };
+for (const [k, [p, n]] of Object.entries(EXT)) pin(k, p, 'externe', n);
+
+// ================================================================== etapes
+const W = (a, b, c, txt = '') => ({ a, b, c, txt });
 const ETAPES = [
-  ['Plaque et FPB', 'Clipse la <em>FPB-RA6T3</em> dans le berceau de la plaque électronique : les 4 clips tiennent la carte, pas de vis.'],
-  ['Souder J3-9 et J3-10', 'La rangée de trous <em>J3</em> le long de la FPB est livrée vide. Soude 2 broches mâles sur <em>J3-9 (P213)</em> et <em>J3-10 (P212)</em> : elles pilotent les Mini 2 et 3. Pas de quartz monté : ces broches sont libres.'],
-  ['Modifier le shield (5 V → 3,3 V)', 'Plie vers l\'extérieur la broche <em>5V</em> du shield pour qu\'elle n\'entre pas dans la FPB, puis relie-la au <em>3V3</em> de la FPB (Pmod2 broche 6). La logique des TMC2209 passe en 3,3 V, comme les signaux de la FPB, et plus aucun 5 V ne remonte vers la carte.'],
-  ['Enficher le shield', 'Enfonce le <em>shield CNC</em> sur les connecteurs Arduino noirs de la FPB, broche 5V pliée à l\'extérieur. Vérifie qu\'aucune soudure du shield ne touche un composant de la FPB.'],
-  ['TMC2209 et cavaliers', 'Pose les 3 <em>TMC2209</em> sur X, Y, Z (broche EN du module vers EN du shield). Cavaliers <em>MS1 + MS2 posés</em> = 1/16 de pas. Vref ≈ 1,1 V (42×23) et 1,4 V (42×40).'],
-  ['Poser les 3 Mini', 'Visse les <em>Mini n°1 (pince)</em> et <em>n°2 (J5)</em> sur leurs bossages (vis M2). Le <em>Mini n°3 (J4)</em> n\'a pas encore d\'emplacement : il est posé à côté sur le socle.'],
-  ['PWM du Mini n°1 → pince', 'IN1 ← <em>D9</em> (connecteur X-limit du shield), IN2 ← <em>D10</em> (Y-limit), IN3 ← <em>Pmod2 broche 1</em>.'],
-  ['PWM du Mini n°2 → J5', 'IN1 ← <em>SDA</em>, IN2 ← <em>SCL</em> (en haut du connecteur Arduino, à côté d\'AREF), IN3 ← <em>J3-9</em>.'],
-  ['PWM du Mini n°3 → J4', 'IN1 ← <em>Pmod2 broche 4</em>, IN2 ← <em>J3-10</em>, IN3 ← <em>Pmod2 broche 7</em>.'],
-  ['EN et GND des Mini', 'Les 3 <em>EN → 3V3</em> (Pmod2 broche 6) et les 3 <em>GND → GND</em> (Pmod2 broche 5). Sans EN à 3,3 V, le DRV8316 dort et le moteur ne bouge pas.'],
-  ['Alimentations', '<em>12 V</em> sur le bornier du shield et sur le VIN de chaque Mini, GND commun. La FPB, elle, est alimentée par sa <em>micro-USB</em> : le 12 V ne va qu\'aux moteurs.'],
-  ['Moteurs', 'Shield : <em>X → J1, Y → J2, Z → J3</em> (4 fils). Mini : M1 M2 M3 → les 3 fils du moteur, dans n\'importe quel ordre (si le sens est inversé, croiser 2 fils).'],
-  ['Capteurs et USB-série', 'AS5600 : SDA → <em>Hold (A1)</em>, SCL → <em>Resume (A2)</em>, 3V3, GND. Tactile : <em>D11 (Z-limit) → RX</em>, <em>D12 (SpnEn) ← TX</em>. Adaptateur <em>USB-série 3,3 V</em> : TX → D0, RX ← D1, GND. C\'est par lui que passent le moniteur série et l\'appli.'],
-  ['Mise sous tension', 'Micro-USB branchée, 12 V allumé : <em>LED1 clignote</em> = le programme tourne, <em>LED2 éteinte</em> = les 9 sorties PWM sont OK. Les pas-à-pas deviennent durs à tourner à la main. Ouvre l\'appli : elle trouve le port de l\'adaptateur.']
+  { t: 'Plaque et FPB', x: 'Clipse la <em>FPB-RA6T3</em> dans le berceau de la plaque électronique : 4 clips, pas de vis. Les deux connecteurs Pmod (coudés) sont au bout, côté opposé à J1.', cam: 'ens', w: [] },
+  { t: 'Souder J3-9 et J3-10', x: 'La rangée de trous <em>J3</em> est livrée vide. Soude 2 broches sur <em>J3-9 (P213)</em> et <em>J3-10 (P212)</em>. Pas de quartz monté : elles sont libres.', cam: 'j3', w: [], pins: ['J3_9', 'J3_10'],
+    att: 'Emplacement de J3 sur cette vue indicatif : repère J3-9 et J3-10 à la sérigraphie de la carte.' },
+  { t: 'Plier la broche 5V du shield', x: 'Sous le shield, plie vers l\'extérieur la broche <em>5V</em> du connecteur d\'alimentation (RST / 3V3 / 5V / GND / VIN), pour qu\'elle n\'entre pas dans la FPB.', cam: 'p5', w: [], pins: ['S_5VP'] },
+  { t: 'Enficher le shield', x: 'Enfonce le <em>shield CNC</em> sur les connecteurs Arduino noirs de la FPB. Vérifie qu\'aucune soudure du shield ne touche un composant.', cam: 'ens', w: [] },
+  { t: 'Relier 5V pliée → 3V3', x: 'Un fil de la broche <em>5V pliée</em> vers <em>Pmod2-6 (+3,3 V)</em>. La logique des TMC2209 passe en 3,3 V, comme les signaux de la FPB.', cam: 'p5', w: [W('S_5VP', 'P2_6', C33)] },
+  { t: 'TMC2209 et cavaliers', x: 'Pose les drivers sur <em>X, Y, Z</em> (broche EN du module côté EN du shield). L\'emplacement <em>A reste vide</em>. Sous chaque driver, cavaliers <em>M0 + M1</em> posés = 1/16. Vref ≈ 1,1 V (42×23), 1,4 V (42×40).', cam: 'drv', w: [],
+    att: 'Tout éteint (12 V et USB) quand tu poses ou retires un driver.' },
+  { t: 'Moteurs pas-à-pas', x: 'Ton câblage actuel (réglé dans le firmware) : <em>Z → J1</em>, <em>X → J2</em>, <em>Y → J3</em>. Connecteurs 4 broches à côté de chaque driver.', cam: 'drv',
+    w: [W('S_MZ', 'E_J1', CY), W('S_MX', 'E_J2', CY), W('S_MY', 'E_J3', CY)] },
+  { t: 'Mini 1 → pince', x: 'Les 2 premières phases sur les <em>End stops</em> du shield, la 3e sur <em>Pmod2-1</em>, EN sur la broche marquée <em>« 5V »</em> du connecteur bleu : après la modif elle est à 3,3 V (pas le « 3V3 » voisin, dont la liaison n\'est pas sûre). Mesure 3,3 V entre EN et GND du Mini.', cam: 'm0',
+    w: [W('S_Xp', 'M0_IN1', MCOL[0]), W('S_Yp', 'M0_IN2', MCOL[0]), W('P2_1', 'M0_IN3', MCOL[0]), W('S_5V', 'M0_EN', C33), W('S_GND', 'M0_GND', CG)],
+    att: 'Sur les End stops, une rangée est le signal, l\'autre le GND : vérifie au multimètre avant de brancher les IN.' },
+  { t: 'Mini 2 → J5', x: 'IN1 / IN2 sur <em>SDA / SCL</em> du connecteur bleu du shield, IN3 sur <em>J3-9</em>, EN sur <em>Pmod2-12</em>.', cam: 'm1',
+    w: [W('S_SDA', 'M1_IN1', MCOL[1]), W('S_SCL', 'M1_IN2', MCOL[1]), W('J3_9', 'M1_IN3', MCOL[1]), W('P2_12', 'M1_EN', C33), W('P2_11', 'M1_GND', CG)],
+    att: 'Vérifie au multimètre que le SDA du shield sonne avec le SDA de la FPB (et pas avec A4). Sinon prends SDA/SCL directement sur la FPB.' },
+  { t: 'Mini 3 → J4', x: 'Tout sur la FPB : <em>Pmod2-4</em>, <em>J3-10</em>, <em>Pmod2-7</em>. EN partagé avec le Mini 2 (deux fils sur Pmod2-12 ou câble en Y).', cam: 'm2',
+    w: [W('P2_4', 'M2_IN1', MCOL[2]), W('J3_10', 'M2_IN2', MCOL[2]), W('P2_7', 'M2_IN3', MCOL[2]), W('P2_12', 'M2_EN', C33), W('P2_5', 'M2_GND', CG)] },
+  { t: 'Moteurs des Mini', x: 'Les 3 fils de chaque moteur sur <em>M1 M2 M3</em>, dans n\'importe quel ordre (si le sens est inversé, croise 2 fils).', cam: 'ens',
+    w: [W('M0_M', 'E_PINCE', '#D0D4DA'), W('M1_M', 'E_J5', '#D0D4DA'), W('M2_M', 'E_J4', '#D0D4DA')] },
+  { t: 'Alimentations', x: '<em>12 V</em> sur le bornier du shield et sur le VIN de chaque Mini, GND commun. La FPB s\'alimente par sa <em>micro-USB</em> : sans elle, rien ne tourne.', cam: 'ens',
+    w: [W('E_ALIM', 'S_P12', C12), W('E_ALIMG', 'S_M12', CG), W('E_ALIM', 'M0_VIN', C12), W('E_ALIM', 'M1_VIN', C12), W('E_ALIM', 'M2_VIN', C12),
+        W('E_ALIMG', 'M0_VG', CG), W('E_ALIMG', 'M1_VG', CG), W('E_ALIMG', 'M2_VG', CG), W('E_USB', 'USB', '#5A6270')] },
+  { t: 'AS5600 de la pince', x: 'SDA → <em>Hold (A1)</em>, SCL → <em>Resume (A2)</em>. Alimentation sur la broche marquée <em>« 5V »</em> du connecteur bleu (3,3 V après la modif), la même que l\'EN du Mini 1 : deux fils ou un câble en Y.', cam: 'es',
+    w: [W('S_Hold', 'E_AS', CA, 'SDA'), W('S_Resume', 'E_AS', CA, 'SCL'), W('S_5V', 'E_AS', C33, 'VCC 3,3 V'), W('SG_Hold', 'E_AS', CG, 'GND')] },
+  { t: 'Capteur tactile', x: 'D11 = <em>Z+</em> vers le RX du capteur, D12 = <em>SpnEn</em> depuis son TX. Variante : <em>Pmod1-2</em> (= D11) et <em>Pmod1-3</em> (= D12), même firmware.', cam: 'es',
+    w: [W('S_Zp', 'E_TAC', CT, 'RX'), W('E_TAC', 'S_SpnEn', CT), W('SG_Zp', 'E_TAC', CG, 'GND')],
+    att: 'Alimente le capteur selon sa notice. Le « 5V » du shield ne sort plus que 3,3 V après la modif.' },
+  { t: 'Port série : rien à brancher', x: 'La <em>micro-USB</em> fait tout : alimentation de la FPB, programmation et port série de l\'appli (J-Link, relié en interne à D0/D1). <em>Ne branche rien sur RX/TX (D0/D1)</em> du connecteur bleu ni sur Pmod2-2 et 2-3.', cam: 'bleu',
+    w: [], pins: ['S_RX', 'S_TX', 'USB'] },
+  { t: 'Mise sous tension', x: 'Micro-USB branchée, puis 12 V : <em>LED1 clignote</em> = programme en marche, <em>LED2 éteinte</em> = les 9 PWM sont OK, les pas-à-pas deviennent durs à la main. Dans l\'appli, envoie un ordre : le bras bouge.', cam: 'ens', w: [] }
 ];
-const CALQUES = [['pap', 'Pas-à-pas', '#F4E04D'], ['m0', 'Mini 1 (pince)', MCOL[0]], ['m1', 'Mini 2 (J5)', MCOL[1]], ['m2', 'Mini 3 (J4)', MCOL[2]],
-                 ['alim', 'Alimentation / GND', '#FF5C5C'], ['capt', 'Capteurs / USB', '#FF7EB6']];
-const DEPAN = [
-  ['La FPB est-elle alimentée ?', 'Le 12 V ne l\'alimente pas. La micro-USB doit être branchée (PC ou chargeur) : la LED d\'alimentation verte s\'allume.'],
-  ['Le programme tourne-t-il ?', 'Avec le dernier firmware, LED1 clignote. Sinon : refaire le téléversement (J-Link), ou le setup bloque.'],
-  ['Les TMC2209 sont-ils actifs ?', 'Carte allumée, un pas-à-pas doit être dur à tourner à la main. S\'il est libre : D8 (EN) ou la broche 5V du shield (étape 3) est mal reliée.'],
-  ['Les ordres arrivent-ils ?', 'Le moniteur série et l\'appli passent par l\'adaptateur USB-série sur D0/D1, pas par la micro-USB. Envoie « ? » : la carte répond « PULPY_ARM v1 ».']
-];
-document.getElementById('depan').innerHTML = DEPAN.map(([t, p]) => `<div><b>${t}</b><p>${p}</p></div>`).join('');
-document.getElementById('liste').innerHTML = ETAPES.map(([t], i) => `<li><button data-i="${i}">${i + 1}. ${t}</button></li>`).join('');
-document.getElementById('calques').innerHTML = CALQUES.map(([id, t, c]) => `<label><input type="checkbox" id="cq_${id}" checked><i style="background:${c}"></i>${t}</label>`).join('');
+const CAMS = { ens: [[215, -200, 210], [80, 0, 14]], j3: [[0, -95, 95], [63, -18, 14]], p5: [[10, -75, 70], [62, -2, 18]], drv: [[170, -120, 150], [87, -6, 24]],
+  m0: [[200, 120, 140], [100, 30, 18]], m1: [[195, -150, 140], [98, -20, 18]], m2: [[-40, -170, 150], [62, -40, 14]], es: [[180, 70, 120], [86, 20, 30]], bleu: [[175, 90, 110], [105, 20, 30]] };
 
-// ------------------------------------------------------------------ scene
+// ================================================================== scene
 const host = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-host.appendChild(renderer.domElement);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(renderer.domElement);
 const lr = new THREE.CSS2DRenderer(); lr.domElement.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none'; host.appendChild(lr.domElement);
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(36, 1, 1, 5000); cam.up.set(0, 0, 1);
 const ctl = new THREE.OrbitControls(cam, renderer.domElement); ctl.enableDamping = true;
-const VUES = { ens: [[215, -205, 205], [78, 2, 14]], dessus: [[80, -1, 300], [80, 0, 0]] };
-function vue(v) { cam.position.set(...VUES[v][0]); ctl.target.set(...VUES[v][1]); ctl.update(); }
-vue('ens');
 scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x1a1020, 0.75));
 const sun = new THREE.DirectionalLight(0xfff4e6, 0.9); sun.position.set(200, -150, 300); scene.add(sun);
 const rim = new THREE.DirectionalLight(0x6f8fd8, 0.4); rim.position.set(-200, 200, 120); scene.add(rim);
 
-const objets = [];   // {obj, step, calque}
-const pickables = [];
+const V = (...a) => new THREE.Vector3(...a);
 function mat(c, o = {}) { return new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? 0.55, metalness: o.m ?? 0.1, transparent: o.t != null, opacity: o.t ?? 1 }); }
-function ajoute(obj, step, info, calque) { obj.userData = { step, info, calque }; scene.add(obj); objets.push(obj); if (info) obj.traverse(m => { if (m.isMesh) { m.userData.parent = obj; pickables.push(m); } }); return obj; }
-function bloc(x0, x1, y0, y1, z0, z1, c, o) { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat(c, o)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return m; }
-function groupe(...items) { const g = new THREE.Group(); items.forEach(i => g.add(i)); return g; }
-function broche(x, y, z, c = 0xd4af37, h = 6) { return bloc(x - 0.32, x + 0.32, y - 0.32, y + 0.32, z, z + h, c, { m: 0.8, r: 0.3 }); }
-const lbls = [];
-function etiquette(obj, texte, pos, quand = 'propre') { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = texte; const l = new THREE.CSS2DObject(d); l.position.set(...pos); l.userData.quand = quand; obj.add(l); lbls.push(l); return l; }
+function bloc(x0, x1, y0, y1, z0, z1, c, o) { const m = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), z1 - z0), mat(c, o)); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return m; }
+const pinGeo = new THREE.BoxGeometry(0.64, 0.64, 6), pinMat = mat(0xd4af37, { m: 0.85, r: 0.3 });
+function broche(g, x, y, z, h = 6) { const m = new THREE.Mesh(pinGeo, pinMat); m.scale.z = h / 6; m.position.set(x, y, z + h / 2); g.add(m); }
+function etiq(parent, txt, pos, cls = '', col) { const d = document.createElement('div'); d.className = 'lbl ' + cls; d.textContent = txt; if (col) d.style.setProperty('--c', col); const l = new THREE.CSS2DObject(d); l.position.set(...pos); parent.add(l); return l; }
+const cartes = [];
+const pickables = [];
+function carte(g, step, nom, info, lblPos) { g.userData = { step, nom, info }; scene.add(g); cartes.push(g); g.traverse(m => { if (m.isMesh) { m.userData.carte = g; pickables.push(m); } }); if (lblPos) g.userData.lbl = etiq(g, nom, lblPos, 'carte'); return g; }
 
-// socle (coin +X) + empreinte de J1
-ajoute(groupe(bloc(-40, 125, -112, 112, -10, 0, 0x1a1f2b, { r: 0.8 })), 0);
-const anneau = new THREE.Mesh(new THREE.RingGeometry(30.5, 33.5, 64), new THREE.MeshBasicMaterial({ color: 0xff8a1f, side: THREE.DoubleSide })); anneau.position.z = 0.2;
-const gJ1 = ajoute(groupe(anneau), 0); etiquette(gJ1, 'J1 (centre du socle)', [0, -40, 2], 'toujours');
-
-// plaque reelle (CAO) chargee a cote
+// socle + empreinte J1
+const socle = new THREE.Group(); socle.add(bloc(-40, 130, -115, 115, -10, 0, 0x1a1f2b, { r: 0.85 }));
+const ring = new THREE.Mesh(new THREE.RingGeometry(30.5, 33.5, 64), new THREE.MeshBasicMaterial({ color: 0xff8a1f, side: THREE.DoubleSide })); ring.position.z = 0.2; socle.add(ring);
+carte(socle, 0, 'Socle', 'Socle 240 du bras. L\'anneau orange = emplacement de J1.', [0, -42, 2]);
 fetch('plaque.json').then(r => r.json()).then(d => {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(d.v, 3)); g.setIndex(d.f); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, mat(0xd9dee6, { r: 0.7 })); const gp = ajoute(groupe(m), 0, ['Plaque électronique', 'Imprimée, vissée sur le socle 240. Berceau à clips pour la FPB, bossages M2 pour 2 Mini.']);
-  etiquette(gp, 'Plaque électronique', [118, -30, 6]); appliquer(etape, false);
+  const gp = new THREE.Group(); gp.add(new THREE.Mesh(g, mat(0xd9dee6, { r: 0.7 }))); carte(gp, 0, 'Plaque électronique', 'Berceau à clips pour la FPB, bossages M2 pour 2 Mini.'); appliquer(etape, false);
 }).catch(() => {});
 
 // FPB
-const fpb = groupe(
-  bloc(CX - BW / 2, CX + BW / 2, -BL / 2, BL / 2, zf, zft, 0x1f5f95, { r: 0.6 }),
-  bloc(CX - 5, CX + 5, -BL / 2 + 52, -BL / 2 + 62, zft, zft + 1.4, 0x111111),
-  bloc(CX - 20, CX - 12, BL / 2 - 6, BL / 2 + 1, zft, zft + 3, 0xaeb6c0, { m: 0.8, r: 0.3 }),
-  bloc(XP - 8, XP + 8, BL / 2 - 4, BL / 2 + 4, zft, zft + 5.5, 0x151515),
-  bloc(CX + BW / 2 - 6, CX + BW / 2 - 3, 24, 30, zft, zft + 8.5, 0x151515)
-);
-for (const sx of [-1, 1]) fpb.add(bloc(CX + sx * (BW / 2 - 4.5) - 1.3, CX + sx * (BW / 2 - 4.5) + 1.3, -BL / 2 + 3, -BL / 2 + 66, zft, zft + 8.5, 0x151515));
-for (let i = 1; i <= 32; i++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.2, 12), mat(0xd4af37, { m: 0.8 })); r.rotation.x = Math.PI / 2; r.position.set(XJ3, YJ3(i), zft + 0.1); fpb.add(r); }
-ajoute(fpb, 0, ['FPB-RA6T3', 'Alimentée par sa micro-USB (J-Link). Le port série du firmware est sur D0/D1, pas sur la micro-USB.']);
-etiquette(fpb, 'FPB-RA6T3', [CX + 20, 34, zft + 2], 'toujours'); etiquette(fpb, 'micro-USB (alim + programmation)', [CX - 16, BL / 2 + 4, zft + 4], [10, 13]); etiquette(fpb, 'Pmod2', [XP + 10, BL / 2 + 6, zft + 6], [2, 3, 6, 8, 9]);
-const pJ3 = ajoute(groupe(broche(XJ3, YJ3(9), zft), broche(XJ3, YJ3(10), zft)), 1, ['J3-9 / J3-10', 'P213 (Mini 2, IN3) et P212 (Mini 3, IN2). Broches à souder.']);
-etiquette(pJ3, 'J3-9 / J3-10', [XJ3 - 8, YJ3(9), zft + 8], [1, 7, 8]);
+const fpb = new THREE.Group();
+fpb.add(bloc(CX - BW / 2, CX + BW / 2, -BL / 2, BL / 2, zf, zft, 0x1f5f95, { r: 0.6 }), bloc(CX - 5, CX + 5, 8, 18, zft, zft + 1.4, 0x111111),
+  bloc(CX + 10, CX + 18, -BL / 2 - 2, -BL / 2 + 5, zft, zft + 3, 0xaeb6c0, { m: 0.8, r: 0.3 }));
+for (const sx of [-1, 1]) fpb.add(bloc(CX + sx * (BW / 2 - 4.5) - 1.3, CX + sx * (BW / 2 - 4.5) + 1.3, SY0 + 2, SY0 + 66, zft, zft + 8.5, 0x151515));
+for (const xc of [XP1, XP2]) { fpb.add(bloc(xc - 8, xc + 8, BL / 2 - 4, BL / 2 + 2, zft, zft + 6, 0x151515));
+  for (let k = 1; k <= 12; k++) { const [x, y, z] = PMOD(xc, k); const m = new THREE.Mesh(new THREE.BoxGeometry(0.64, 5, 0.64), pinMat); m.position.set(x, y - 2, z); fpb.add(m); } }
+for (let i = 1; i <= 32; i++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.2, 12), pinMat); r.rotation.x = Math.PI / 2; r.position.set(XJ3, YJ3(i), zft + 0.1); fpb.add(r); }
+carte(fpb, 0, 'FPB-RA6T3', 'Alimentée par la micro-USB. Pmod1 et Pmod2 au bout, rangée J3 le long d\'un bord.', [CX + 30, 30, zft + 2]);
+etiq(fpb, 'Pmod2', [XP2 + 4, BL / 2 + 10, zft + 9]); etiq(fpb, 'Pmod1', [XP1 - 4, BL / 2 + 10, zft + 9]);
+const j3 = new THREE.Group(); broche(j3, XJ3, YJ3(9), zft); broche(j3, XJ3, YJ3(10), zft); carte(j3, 1, 'J3-9 / J3-10', 'Broches soudées : P213 et P212.');
 
-// shield CNC (groupe qui descend sur la FPB a l'etape 4)
-const shield = groupe(bloc(CX - BW / 2 - 0.2, CX + BW / 2 + 0.2, SY0, SY1, ZS, ZS + 1.6, 0xb3202a, { r: 0.6 }),
-  bloc(CX - BW / 2 + 1, CX - BW / 2 + 11, SY0 + 1, SY0 + 9, ZS + 1.6, ZS + 11, 0x2f7bd8));
-for (const k of ['D9', 'D10', 'D11', 'D12', 'A1', 'A2', 'D0', 'D1']) shield.add(broche(P[k][0], P[k][1], ZS + 1.6));
-// broche 5V pliee (jaune) a l'exterieur
-const b5 = bloc(CX + BW / 2 - 1, CX + BW / 2 + 7, -20.3, -19.7, ZS - 4, ZS - 3.4, 0xffd400, { m: 0.8 }); shield.add(b5);
-ajoute(shield, 2, ['Shield CNC V3', 'Enfiché sur les connecteurs Arduino de la FPB. Sa broche 5V est pliée et reliée au 3V3 (logique des TMC2209 en 3,3 V).']);
-shield.userData.lift = s => s <= 2 ? 48 : 0;
-etiquette(shield, 'Shield CNC V3', [CX - 30, SY0 + 10, ZS + 4], 'toujours'); etiquette(shield, 'broche 5V pliée', [CX + BW / 2 + 12, -20, ZS - 4], [2, 3]);
-const tmc = groupe();
-for (let i = 0; i < 3; i++) { const y = SY0 + 12 + i * 18; tmc.add(bloc(CX - 8, CX + 8, y - 7.5, y + 7.5, ZS + 11.2, ZS + 12.8, 0x1d5e3a), bloc(CX - 5.5, CX + 5.5, y - 5.5, y + 5.5, ZS + 12.8, ZS + 19, 0x8a94a3, { m: 0.9, r: 0.35 }));
-  for (let k = 0; k < 4; k++) tmc.add(broche(CX + BW / 2 - 4, y - 3.8 + k * 2.54, ZS + 1.6)); }
-for (let i = 0; i < 3; i++) tmc.add(bloc(CX - 16, CX - 12, SY0 + 9 + i * 18, SY0 + 15 + i * 18, ZS + 1.6, ZS + 4, 0x111111));
-ajoute(tmc, 4, ['3 × TMC2209', 'X = J1, Y = J2, Z = J3. Cavaliers MS1 + MS2 = 1/16 de pas.']);
-['X → J1', 'Y → J2', 'Z → J3'].forEach((t, i) => etiquette(tmc, t, [CX, SY0 + 12 + i * 18, ZS + 22], [4, 11]));
-
+// shield (d'apres la photo)
+const sh = new THREE.Group();
+sh.add(bloc(CX - 26.65, CX + 26.65, SY0, SY0 + 68.6, ZS, ZT, 0xc8202c, { r: 0.6 }));
+{ const a = S(20, 330), b = S(110, 395); sh.add(bloc(a[0], b[0], a[1], b[1], ZT, ZT + 10, 0x2f7bd8)); }            // bornier 12 V
+{ const a = S(30, 25), b = S(75, 70); sh.add(bloc(a[0], b[0], a[1], b[1], ZT, ZT + 4, 0x333a44)); }               // RST
+for (const [px, py] of [[150, 40], [345, 40], [150, 270], [345, 270]]) {                                             // supports de drivers
+  const a = S(px, py), b = S(px + 140, py + 190), col = px === 345 && py === 270 ? 0xd2242e : 0xf2c40f;
+  for (const yy of [a[1], b[1] - 2.5]) sh.add(bloc(a[0], b[0], yy, yy + 2.5, ZT, ZT + 8.5, col));
+}
+for (const py of Object.values(ES)) { const s1 = S(593, py), s2 = S(612, py); broche(sh, s1[0], s1[1], ZT, 8.5); broche(sh, s2[0], s2[1], ZT, 8.5); }
+{ const a = S(583, 140), b = S(602, 445); sh.add(bloc(a[0], b[0], a[1], b[1], ZT, ZT + 2.5, 0xf2f2f2)); const c = S(603, 140), d = S(622, 445); sh.add(bloc(c[0], d[0], c[1], d[1], ZT, ZT + 2.5, 0x111111)); }
+for (const k of ['S_RX', 'S_TX', 'S_5V', 'S_3V3', 'S_SCL', 'S_SDA', 'S_GND', 'S_RST']) { const [x, y] = PIN[k].p; broche(sh, x, y, ZT, 8.5); }
+{ const a = S(535, 50), b = S(555, 145); sh.add(bloc(a[0], b[0], a[1], b[1], ZT, ZT + 2.5, 0xf2c40f)); const c = S(565, 50), d = S(585, 145); sh.add(bloc(c[0], d[0], c[1], d[1], ZT, ZT + 2.5, 0x2f7bd8)); }
+for (const [px, py] of Object.values(MCONN)) for (let i = 0; i < 4; i++) { const p = S(px, py - 40 + i * 27); broche(sh, p[0], p[1], ZT, 8.5); }
+sh.add(bloc(CX - BW / 2 - 6, CX - BW / 2 + 1, PIN.S_5VP.p[1] - 0.32, PIN.S_5VP.p[1] + 0.32, ZS - 3.6, ZS - 3, 0xffd400, { m: 0.8 }));
+carte(sh, 2, 'Shield CNC V3', 'Enfiché sur les connecteurs Arduino. Emplacements X, Y, Z utilisés, A vide. Broche 5V pliée et reliée au 3V3.', [CX - 34, SY0 + 10, ZT + 2]);
+sh.userData.lift = s => s <= 2 ? 50 : 0;
+const lettres = new THREE.Group(); sh.add(lettres);
+[['X', 220, 245], ['Y', 418, 245], ['Z', 220, 470], ['A (vide)', 418, 470]].forEach(([t, px, py]) => etiq(lettres, t, S(px, py, ZT + 3)));
+etiq(lettres, 'End stops', S(640, 290, ZT + 12)); etiq(lettres, 'connecteur bleu', S(560, 20, ZT + 12));
+// drivers
+const drv = new THREE.Group();
+[[150, 40], [345, 40], [150, 270]].forEach(([px, py]) => { const a = S(px + 10, py + 15), b = S(px + 130, py + 175);
+  drv.add(bloc(a[0], b[0], a[1], b[1], ZT + 8.5, ZT + 10, 0x1d5e3a), bloc(a[0] - 3, b[0] + 3, a[1] + 3, b[1] - 3, ZT + 10, ZT + 16, 0x8a94a3, { m: 0.9, r: 0.35 })); });
+carte(drv, 5, '3 × TMC2209', 'Sur X, Y, Z (A vide). Cavaliers M0 + M1 = 1/16.');
 // Mini
 MINIS.forEach(([x, y, z], k) => {
-  const g = groupe(bloc(x - 12, x + 12, y - 12.5, y + 12.5, z, z + 1.6, 0x3b1f5c), bloc(x - 3, x + 3, y - 3, y + 3, z + 1.6, z + 2.6, 0x111111),
-    bloc(x - 11, x + 3, y + 7.5, y + 12, z + 1.6, z + 10, 0x2f7bd8), bloc(x + 5, x + 11, y + 7.5, y + 12, z + 1.6, z + 10, 0x2f7bd8));
-  for (let i = 0; i < 5; i++) g.add(broche(x - 5 + i * 2.54, y - 10.5, z + 1.6));
+  const g = new THREE.Group();
+  g.add(bloc(x - 12, x + 12, y - 12.5, y + 12.5, z, z + 1.6, 0x3b1f5c), bloc(x - 3, x + 3, y - 3, y + 3, z + 1.6, z + 2.6, 0x111111),
+    bloc(x - 11, x + 2, y + 7.5, y + 12, z + 1.6, z + 10, 0x2f7bd8), bloc(x + 4.5, x + 11, y + 7.5, y + 12, z + 1.6, z + 10, 0x2f7bd8));
+  for (let i = 0; i < 5; i++) broche(g, x - 5 + i * 2.54, y - 10.5, z + 1.6);
   if (k === 2) g.add(bloc(x - 13, x + 13, y - 13, y + 13, 0, z, 0x7c8aa8, { t: 0.35 }));
-  ajoute(g, 5, [['Mini n°1 → pince (2804)', 'Mini n°2 → J5 (2805)', 'Mini n°3 → J4 (2805)'][k], ['IN1 D9 · IN2 D10 · IN3 Pmod2-1', 'IN1 SDA · IN2 SCL · IN3 J3-9', 'IN1 Pmod2-4 · IN2 J3-10 · IN3 Pmod2-7 (pas encore de support sur la plaque)'][k] + ' · EN → 3V3 · VIN 12 V']);
-  etiquette(g, ['Mini 1 · pince', 'Mini 2 · J5', 'Mini 3 · J4'][k], [x + 18, y, z + 4], 'toujours');
+  carte(g, 7 + k, `Mini ${k + 1} → ${['pince', 'J5', 'J4'][k]}`, ['Moteur 2804 de la pince.', 'Moteur 2805 de J5 (rotation).', 'Moteur 2805 de J4 (poignet). Pas encore de support sur la plaque.'][k] + ' Ordre réel des broches : lire la sérigraphie du Mini.', [x + 20, y, z + 4]);
 });
 
-// fils
-function fil(a, b, c, h, step, calque, info, r = 0.75) {
-  a = new THREE.Vector3(...a); b = new THREE.Vector3(...b); h *= 0.6;
-  const zt = Math.max(a.z, b.z) + h, mid = a.clone().add(b).multiplyScalar(0.5); mid.z = zt;
-  const pts = [a, a.clone().add(new THREE.Vector3(0, 0, h * 0.5)), mid, b.clone().add(new THREE.Vector3(0, 0, h * 0.5)), b];
-  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, r, 10, false), mat(c, { r: 0.35, m: 0.1 }));
-  return ajoute(groupe(m), step, info, calque);
-}
-const src = [[P.D9, P.D10, P.PM1], [P.SDA, P.SCL, P.J3_9], [P.PM4, P.J3_10, P.PM7]];
-const nomSrc = [['D9 (X-limit)', 'D10 (Y-limit)', 'Pmod2 broche 1'], ['SDA', 'SCL', 'J3-9'], ['Pmod2 broche 4', 'J3-10', 'Pmod2 broche 7']];
-for (let k = 0; k < 3; k++) ['IN1', 'IN2', 'IN3'].forEach((n, i) =>
-  fil(src[k][i], miniPin(k, n), MCOL[k], 14 + i * 3, 6 + k, 'm' + k, [`Mini ${k + 1} · ${n}`, `${nomSrc[k][i]} → ${n} du Mini n°${k + 1} (${['pince', 'J5', 'J4'][k]}).`], 0.7));
-// 5V shield -> 3V3
-fil([CX + BW / 2 + 7, -20, ZS - 3.7], P.PM6, 0xffb020, 10, 3, 'alim', ['5V du shield → 3V3', 'Broche 5V pliée du shield reliée au 3V3 de la FPB (Pmod2 broche 6).'], 0.6);
-for (let k = 0; k < 3; k++) {
-  fil(P.PM6, miniPin(k, 'EN'), 0xffb020, 8 + k * 3, 9, 'alim', [`EN Mini ${k + 1} → 3V3`, 'Active le DRV8316 (sinon il dort).'], 0.55);
-  fil(P.PM5, miniPin(k, 'GND'), 0x9aa3af, 6 + k * 3, 9, 'alim', [`GND Mini ${k + 1}`, 'Masse commune avec la FPB.'], 0.55);
-  fil(miniV(k, 0), [135 + k * 2, 0, 30], 0xff5c5c, 10, 10, 'alim', [`VIN Mini ${k + 1} : 12 V`, 'Alimentation puissance du Mini.'], 0.9);
-  fil(miniV(k, 1), [133 + k * 2, 3, 30], 0x9aa3af, 9, 10, 'alim', [`GND puissance Mini ${k + 1}`, 'Masse de l\'alimentation 12 V.'], 0.9);
-  [0, 1, 2].forEach(i => fil(miniM(k, i), [[140, 100, 25], [140, -100, 25], [5, -110, 25]][k].map((v, j) => j === 0 ? v + i * 2.5 : v), [0xe05050, 0xf2f2f2, 0x202020][i], 10, 11, 'm' + k, [`Moteur Mini ${k + 1} · M${i + 1}`, ['Vers le 2804 de la pince', 'Vers le 2805 de J5', 'Vers le 2805 de J4'][k] + ' (ordre des 3 fils libre).'], 0.85));
-}
-fil(P.BORN, [135, 0, 30], 0xff5c5c, 10, 10, 'alim', ['12 V du shield', 'Bornier : n\'alimente que les moteurs pas-à-pas (VMOT).'], 1.1);
-fil([135, 0, 30], [175, 0, 30], 0xff5c5c, 0, 10, 'alim', ['Alimentation 12 V', 'Vers l\'alimentation (≥ 5 A conseillé).'], 1.3);
-fil([CX - 16, BL / 2 + 1, zft + 1.5], [CX - 16, 120, 20], 0x404650, 6, 10, 'alim', ['Câble micro-USB', 'Alimente la FPB (5 V) et sert à programmer. Indispensable.'], 1.4);
-for (let i = 0; i < 3; i++) fil([CX + BW / 2 - 4, SY0 + 12 + i * 18, ZPIN], [150, -30 - i * 12, 28], 0xf4e04d, 6, 11, 'pap', [`Moteur ${['J1', 'J2', 'J3'][i]}`, `Sortie ${['X', 'Y', 'Z'][i]} du shield → NEMA17 (4 fils A1 A2 B1 B2).`], 1.0);
-const C = [['A1', [30, 55, 45], 0xff7eb6, 'SDA AS5600', 'A1 (Hold) → SDA de l\'AS5600 de la pince.'], ['A2', [32, 57, 45], 0xff7eb6, 'SCL AS5600', 'A2 (Resume) → SCL de l\'AS5600.'],
-  ['D0', [45, 75, 40], 0xf4e04d, 'USB-série TX → D0', 'TX de l\'adaptateur 3,3 V → D0 (RX de la FPB).'], ['D1', [47, 77, 40], 0xf4e04d, 'D1 → RX USB-série', 'D1 (TX de la FPB) → RX de l\'adaptateur.'],
-  ['D11', [25, 20, 45], 0x6ee7f9, 'D11 → RX tactile', 'D11 (Z-limit) = TX Serial1 → RX du capteur SEN0705.'], ['D12', [27, 22, 45], 0x6ee7f9, 'TX tactile → D12', 'TX du capteur → D12 (SpnEn) = RX Serial1.']];
-C.forEach(([p, b, c, t, i], n) => fil(P[p], b, c, 8 + (n % 2), 12, 'capt', [t, i]));
-const ext = ajoute(groupe(), 12); etiquette(ext, '→ AS5600', [30, 55, 50]); etiquette(ext, '→ USB-série → PC', [46, 80, 45]); etiquette(ext, '→ capteur tactile', [24, 18, 50]);
+// ================================================================== fils et marqueurs
+const fils = [];
+const markGeo = new THREE.SphereGeometry(1.15, 16, 12);
+function arc(a, b, h) { a = V(...a); b = V(...b); const zt = Math.max(a.z, b.z) + h, m = a.clone().add(b).multiplyScalar(0.5); m.z = zt;
+  return new THREE.CatmullRomCurve3([a, a.clone().add(V(0, 0, h * 0.5)), m, b.clone().add(V(0, 0, h * 0.5)), b]); }
+ETAPES.forEach((e, s) => e.w.forEach((w, i) => {
+  const A = PIN[w.a], B = PIN[w.b], ext = w.a.startsWith('E_') || w.b.startsWith('E_');
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(arc(A.p, B.p, 8 + i * 2.5), 64, ext ? 0.9 : 0.7, 10, false), mat(w.c, { r: 0.35 }));
+  tube.material.transparent = true;
+  tube.userData = { step: s, info: [`${A.nom} → ${B.nom}`, `${A.carte} → ${B.carte}`] }; scene.add(tube); fils.push(tube); pickables.push(tube);
+}));
+const marques = new THREE.Group(); scene.add(marques);
 
-// ------------------------------------------------------------------ etapes
-let etape = 0, anim = [];
+// ================================================================== etapes : affichage
+let etape = 0, anim = [], fly = null;
+const $ = id => document.getElementById(id);
+$('liste').innerHTML = ETAPES.map((e, i) => `<li><button data-i="${i}">${i + 1}. ${e.t}</button></li>`).join('');
+function nomPin(k) { const p = PIN[k]; return `<b>${p.nom}</b><small>${p.carte}</small>`; }
+function voler(nom) { const [p, t] = CAMS[nom]; fly = { t0: performance.now(), p0: cam.position.clone(), q0: ctl.target.clone(), p1: V(...p), q1: V(...t) }; }
 function appliquer(s, animer = true) {
-  etape = s;
-  for (const o of objets) {
-    const st = o.userData.step, cq = o.userData.calque;
-    const okCalque = !cq || document.getElementById('cq_' + cq)?.checked !== false;
-    o.visible = st <= s && okCalque;
-    const lift = o.userData.lift ? o.userData.lift(s) : 0;
-    const from = o.position.z;
-    if (animer && st === s && !o.userData.lift) { o.position.z = 40; anim.push([o, 40, 0]); }
-    else if (o.userData.lift) { if (animer && from !== lift) anim.push([o, from, lift]); else o.position.z = lift; }
-    else o.position.z = 0;
-    o.traverse(m => { if (m.isMesh && m.material.emissive) { if (st === s && s > 0) m.material.emissive.copy(m.material.color).multiplyScalar(0.45); else m.material.emissive.setHex(0); } });
+  etape = s; const e = ETAPES[s];
+  for (const g of cartes) {
+    const st = g.userData.step; g.visible = st <= s;
+    const cible = g.userData.lift ? g.userData.lift(s) : 0;
+    if (animer && st === s && st > 0 && !g.userData.lift) anim.push([g, 40, 0]);
+    else if (animer && g.userData.lift && g.position.z !== cible) anim.push([g, g.position.z, cible]);
+    else g.position.z = cible;
+    if (g.userData.lbl) g.userData.lbl.visible = g.visible;
   }
-  for (const l of lbls) { let o = l.parent, vis = true; while (o) { vis = vis && o.visible; o = o.parent; } const q = l.userData.quand, src = l.parent;
-    l.visible = vis && (q === 'toujours' || (q === 'propre' ? src.userData.step === s : q.includes(s))); }
-  anim.t0 = performance.now();
-  document.getElementById('etapeTitre').textContent = `${s + 1}. ${ETAPES[s][0]}`;
-  document.getElementById('etapeTexte').innerHTML = ETAPES[s][1];
-  document.getElementById('progBar').style.width = `${(s + 1) / ETAPES.length * 100}%`;
+  for (const f of fils) { const cur = f.userData.step === s; f.visible = f.userData.step <= s; f.material.opacity = cur ? 1 : 0.3; f.material.depthWrite = cur;
+    f.material.emissive.copy(f.material.color).multiplyScalar(cur ? 0.4 : 0); }
+  lettres.visible = s >= 2 && s <= 6; lettres.children.forEach(l => l.visible = lettres.visible);
+  for (const c of [...marques.children]) { marques.remove(c); if (c.element) c.element.remove(); }
+  const vus = {}; let nl = 0;
+  const marque = (k, col) => { if (vus[k]) return; vus[k] = 1; const p = PIN[k];
+    const m = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ color: col })); m.position.set(...p.p); marques.add(m);
+    const h = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.25 })); h.position.copy(m.position); h.userData.halo = 1; marques.add(h);
+    const mini = /^M\d_/.test(k), dz = mini ? 5 + (nl++ % 5) * 4.5 : 6;
+    etiq(marques, (p.carte === 'externe' ? '→ ' : '') + (mini ? p.carte + ' · ' + p.nom : p.nom), [p.p[0], p.p[1], p.p[2] + dz], '', col); };
+  e.w.forEach(w => { marque(w.a, w.c); marque(w.b, w.c); });
+  (e.pins || []).forEach(k => marque(k, '#FFD400'));
+  anim.t0 = performance.now(); voler(e.cam);
+  $('titre').textContent = `${s + 1}. ${e.t}`; $('texte').innerHTML = e.x;
+  $('progBar').style.width = `${(s + 1) / ETAPES.length * 100}%`;
+  $('fils').style.display = e.w.length ? '' : 'none';
+  $('tab').innerHTML = e.w.map(w => `<tr><td><i style="background:${w.c}"></i>${nomPin(w.a)}</td><td>${nomPin(w.b)}${w.txt ? `<small>sur sa broche ${w.txt}</small>` : ''}</td></tr>`).join('');
+  $('attention').style.display = e.att ? '' : 'none'; $('attention').textContent = e.att || '';
   document.querySelectorAll('#liste button').forEach((b, i) => { b.classList.toggle('on', i === s); b.classList.toggle('done', i < s); });
-  document.getElementById('info').style.display = 'none';
+  $('info').style.display = 'none';
 }
-document.getElementById('prev').onclick = () => appliquer(Math.max(0, etape - 1));
-document.getElementById('next').onclick = () => appliquer(Math.min(ETAPES.length - 1, etape + 1));
-document.getElementById('liste').onclick = e => { const b = e.target.closest('button'); if (b) appliquer(+b.dataset.i); };
-document.getElementById('calques').onchange = () => appliquer(etape, false);
-addEventListener('keydown', e => { if (e.key === 'ArrowRight') document.getElementById('next').click(); if (e.key === 'ArrowLeft') document.getElementById('prev').click(); });
-document.getElementById('bVue').onclick = () => vue('ens');
-document.getElementById('bDessus').onclick = () => vue('dessus');
-let lblOn = true;
-document.getElementById('bLbl').onclick = e => { lblOn = !lblOn; lr.domElement.style.display = lblOn ? '' : 'none'; e.target.textContent = 'Étiquettes : ' + (lblOn ? 'oui' : 'non'); };
+$('prev').onclick = () => appliquer(Math.max(0, etape - 1));
+$('next').onclick = () => appliquer(Math.min(ETAPES.length - 1, etape + 1));
+$('liste').onclick = ev => { const b = ev.target.closest('button'); if (b) appliquer(+b.dataset.i); };
+$('bVue').onclick = () => voler('ens'); $('bEtape').onclick = () => voler(ETAPES[etape].cam);
+addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') $('next').click(); if (ev.key === 'ArrowLeft') $('prev').click(); });
 
-// clic = info
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
-renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
-renderer.domElement.addEventListener('pointerup', e => {
-  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
-  const r = renderer.domElement.getBoundingClientRect();
-  ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+renderer.domElement.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; fly = null; });
+renderer.domElement.addEventListener('pointerup', ev => {
+  if (!down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 5) return;
+  const r = renderer.domElement.getBoundingClientRect(); ptr.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(ptr, cam);
-  const hit = ray.intersectObjects(pickables.filter(m => { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; }))[0];
-  const box = document.getElementById('info');
+  const vis = m => { let o = m; while (o) { if (!o.visible) return false; o = o.parent; } return true; };
+  const hit = ray.intersectObjects(pickables.filter(vis))[0]; const box = $('info');
   if (!hit) { box.style.display = 'none'; return; }
-  const [t, d] = hit.object.userData.parent.userData.info;
+  const [t, d] = hit.object.userData.info || [hit.object.userData.carte.userData.nom, hit.object.userData.carte.userData.info];
   box.innerHTML = ''; const b = document.createElement('b'); b.textContent = t; box.append(b, document.createTextNode(d)); box.style.display = 'block';
 });
 
-function taille() { const w = host.clientWidth, h = Math.max(host.clientHeight, 420); renderer.setSize(w, h); lr.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+function taille() { const w = host.clientWidth, h = Math.max(host.clientHeight, 440); renderer.setSize(w, h); lr.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 const ro = new ResizeObserver(taille); ro.observe(host);
-document.getElementById('loading').remove();
+cam.position.set(...CAMS.ens[0]); ctl.target.set(...CAMS.ens[1]);
 appliquer(0, false);
 (function boucle(t) {
   requestAnimationFrame(boucle);
   if (anim.length) { const k = Math.min(1, (t - anim.t0) / 650), e = 1 - (1 - k) ** 3; for (const [o, a, b] of anim) o.position.z = a + (b - a) * e; if (k >= 1) anim = []; }
+  if (fly) { const k = Math.min(1, (t - fly.t0) / 900), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; cam.position.lerpVectors(fly.p0, fly.p1, e); ctl.target.lerpVectors(fly.q0, fly.q1, e); if (k >= 1) fly = null; }
+  const pulse = 2.4 * (1 + 0.25 * Math.sin(t / 220)); for (const m of marques.children) if (m.userData.halo) m.scale.setScalar(pulse);
   ctl.update(); renderer.render(scene, cam); lr.render(scene, cam);
 })(0);
 }

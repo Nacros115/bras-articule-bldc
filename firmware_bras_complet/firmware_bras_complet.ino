@@ -16,7 +16,7 @@
 
   VOYANTS : LED1 clignote = le programme tourne ; LED2 allumee = une sortie PWM refusee (voir le moniteur serie).
   ALIMENTATION : la FPB s'alimente par sa micro-USB (le 12 V du shield ne va qu'aux moteurs).
-  Le moniteur serie / l'appli passent par D0/D1 (adaptateur USB-serie 3,3 V), PAS par la micro-USB (J-Link).
+  Le moniteur serie / l'appli passent par la micro-USB (port COM du J-Link, relie a D0/D1) : rien a brancher sur D0/D1.
   Shield CNC : plier sa broche 5V et la relier au 3V3 de la FPB (logique des TMC2209 en 3,3 V).
 
   ------------------------------------------------------------------ CABLAGE (a verifier avant tension)

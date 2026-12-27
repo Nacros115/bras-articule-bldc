@@ -52,7 +52,7 @@ droite = [("D9  (X-limit)", 112, CM[0]), ("D10 (Y-limit)", 108.5, CM[0]), ("Pmod
           ("Pmod2 broche 4  (P102)", 46, CM[2]), ("J3 broche 10  (P212)", 42.5, CM[2]), ("Pmod2 broche 7  (P205)", 39, CM[2]),
           ("3V3", 30, C33), ("GND", 26.5, CGND)]
 for nom, y, c in droite: borne(FX + FW, y, nom, "g", c)
-ax.text(FX + FW / 2, FY + 47, "micro-USB : ALIMENTE la FPB + programmation\n(J-Link, pas de port série ici)\nshield : broche 5V pliée → 3V3 FPB", ha="center", color=GRIS, fontsize=9.5)
+ax.text(FX + FW / 2, FY + 47, "micro-USB : alimentation + programmation\n+ port série de l'appli (J-Link → D0/D1)\nshield : broche 5V pliée → 3V3 FPB", ha="center", color=GRIS, fontsize=9.5)
 ax.text(FX + FW - 2, FY + 33, "D9 D10 D11 D12 A1 A2 : prendre le\nsignal sur les connecteurs du shield\n(X-, Y-, Z-limit, SpnEn, Hold, Resume)",
         ha="right", va="center", color=GRIS, fontsize=8.8)
 
@@ -78,10 +78,10 @@ fil([(33, 55.5), (50, 55.5), (50, 62), (FX, 62)], "#FF7EB6"); fil([(33, 52.5), (
 ax.text(18, 48, "+ 3V3 et GND de la FPB", color=GRIS, fontsize=9, ha="center")
 
 # ------------------------------------------------------------------ adaptateur USB-serie
-boite(3, 34, 30, 11, "USB-série 3,3 V", "→ PC : appli Processing", col=CSIG)
+boite(3, 34, 30, 11, "J-Link (micro-USB)", "port série de l'appli, interne", col=CSIG)
 borne(33, 41.5, "TX", "g", CSIG); borne(33, 38.5, "RX", "g", CSIG)
 fil([(33, 41.5), (50, 41.5), (50, 44), (FX, 44)], CSIG); fil([(33, 38.5), (53, 38.5), (53, 40.5), (FX, 40.5)], CSIG)
-ax.text(18, 32, "+ GND commun · 115200 bauds", color=GRIS, fontsize=9, ha="center")
+ax.text(18, 32, "rien à câbler sur D0/D1 · 115200 bauds", color=GRIS, fontsize=9, ha="center")
 
 # ------------------------------------------------------------------ capteur tactile
 boite(3, 14, 30, 14, "Capteur tactile SEN0705", "4 × 8, UART Modbus", col="#6EE7F9")
