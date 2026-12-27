@@ -172,7 +172,7 @@ void panneauGauche() {
   bStop.couleur = ROUGE; bStop.dessiner();
   bZero.dessiner(); bOrigine.dessiner();
   fill(GRIS); textSize(11);
-  text("J4 : pas de driver cable (2 SimpleFOC Mini : pince + J5)", 24, 768);
+  text("J1-J3 : shield CNC  |  J4, J5, pince : 3 SimpleFOC Mini v2", 24, 768);
 }
 
 void panneauDroit() {
