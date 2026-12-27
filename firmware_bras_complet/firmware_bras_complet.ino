@@ -20,8 +20,9 @@
     Sorties PWM (table GPT de ton core FPB_RA6T3). 9 phases pour 6 timers : le core sait mettre
     deux PwmOut sur les voies A et B d'un meme timer (meme frequence 25 kHz pour tous, comme D3/D5 sur UNO R4).
       Mini n°1 (pince) : IN1 D9 (P403, GPT3A)          IN2 D10 (P301, GPT4B)          IN3 Pmod2 broche 1 (P103, GPT2A)
-      Mini n°2 (J5)    : IN1 P104 (GPT1B)              IN2 P213 (GPT0A)               IN3 SDA P101 (GPT5A)
-      Mini n°3 (J4)    : IN1 Pmod2 broche 4 (P102, GPT2B)  IN2 P212 (GPT0B)           IN3 P302 (GPT4A)
+      Mini n°2 (J5)    : IN1 SDA (P101, GPT5A)         IN2 SCL (P100, GPT5B)          IN3 J3 broche 9 (P213, GPT0A)
+      Mini n°3 (J4)    : IN1 Pmod2 broche 4 (P102, GPT2B)  IN2 J3 broche 10 (P212, GPT0B)  IN3 Pmod2 broche 7 (P205, GPT4A)
+      (J3 = rangee de trous "breakout" de la FPB, a equiper de broches ; pas de quartz monte : P212/P213 libres)
       EN des 3 Mini -> 3V3 (D8 est pris par le shield)        GND commun, 12 V sur VIN des 3 Mini
     AS5600 pince     : SDA A1 (P001)  SCL A2 (P002)  3V3  GND   (I2C logiciel ; SDA/SCL materiels pris par le PWM)
     Tactile SEN0705  : Serial1 = SCI9 : TX D11 (P109) -> RX capteur, RX D12 (P110) <- TX capteur, 5 V, GND
@@ -59,8 +60,8 @@ const int   DIR_PIN[3]  = { 5, 6, 7 };
 #define EN_STEP_PIN      8
 
 const int MINI1_PINS[3] = { 9, 10, 31 };    // pince (2804) : D9 GPT3A, D10 GPT4B, P103 (n°31) GPT2A
-const int MINI2_PINS[3] = { 41, 43, 20 };   // J5 (2805)    : P104 (n°41) GPT1B, P213 (n°43) GPT0A, P101 (n°20) GPT5A
-const int MINI3_PINS[3] = { 32, 42, 38 };   // J4 (2805)    : P102 (n°32) GPT2B, P212 (n°42) GPT0B, P302 (n°38) GPT4A
+const int MINI2_PINS[3] = { 20, 21, 43 };   // J5 (2805)    : P101 SDA (n°20) GPT5A, P100 SCL (n°21) GPT5B, P213 J3-9 (n°43) GPT0A
+const int MINI3_PINS[3] = { 32, 42, 33 };   // J4 (2805)    : P102 Pmod2-4 (n°32) GPT2B, P212 J3-10 (n°42) GPT0B, P205 Pmod2-7 (n°33) GPT4A
 #define PP_PINCE         11                 // ton 2804 du kit (valeur qui marche chez toi)
 #define PP_2805          7                  // 2805 12N14P
 // poignet : indice 0 = J4, 1 = J5
@@ -312,8 +313,8 @@ void setup() {
 #endif
   Serial.println("PULPY_ARM v1");
   Serial.println(ok1 ? "M,Pince : PWM OK (D9 D10 P103)" : "M,Pince : ERREUR PWM");
-  Serial.println(ok2 ? "M,Mini 2 (J5) : PWM OK (P104 P213 P101)" : "M,Mini 2 (J5) : ERREUR PWM");
-  Serial.println(ok3 ? "M,Mini 3 (J4) : PWM OK (P102 P212 P302)" : "M,Mini 3 (J4) : ERREUR PWM");
+  Serial.println(ok2 ? "M,Mini 2 (J5) : PWM OK (SDA SCL J3-9)" : "M,Mini 2 (J5) : ERREUR PWM");
+  Serial.println(ok3 ? "M,Mini 3 (J4) : PWM OK (Pmod2-4 J3-10 Pmod2-7)" : "M,Mini 3 (J4) : ERREUR PWM");
 #if AVEC_TACTILE
   Serial.println(tactile_ok ? "M,Capteur tactile OK" : "M,Capteur tactile absent");
 #endif
