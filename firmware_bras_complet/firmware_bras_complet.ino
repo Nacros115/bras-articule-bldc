@@ -24,7 +24,9 @@
       X = J2 : STEP D2  DIR D5      Y = J3 : STEP D3  DIR D6      Z = J1 : STEP D4  DIR D7      EN D8 (BAS = actifs)
       (ordre modifiable dans EMPL ; le 4e emplacement A n'est pas utilise)
     Sorties PWM (table GPT de ton core FPB_RA6T3). 9 phases pour 6 timers : le core sait mettre
-    deux PwmOut sur les voies A et B d'un meme timer (meme frequence 25 kHz pour tous, comme D3/D5 sur UNO R4).
+    deux sorties sur les voies A et B d'un meme timer (meme frequence 25 kHz pour tous). ATTENTION : le core ne sait PAS
+    partager un timer entre deux PwmOut crees a la main (il cherche le premier dans la table d'analogWrite et lit
+    n'importe quoi) : ici un seul PwmOut par timer, la 2e voie est activee directement (voir init_voie).
       Mini n°1 (pince) : IN1 D9 (P403, GPT3A)          IN2 D10 (P301, GPT4B)          IN3 Pmod2 broche 1 (P103, GPT2A)
       Mini n°2 (J5)    : IN1 SDA (P101, GPT5A)         IN2 SCL (P100, GPT5B)          IN3 J3 broche 9 (P213, GPT0A)
       Mini n°3 (J4)    : IN1 Pmod2 broche 4 (P102, GPT2B)  IN2 J3 broche 10 (P212, GPT0B)  IN3 Pmod2 broche 7 (P205, GPT4A)
@@ -89,8 +91,34 @@ const float LIM_POIGNET[2]     = { 120.0f, 170.0f };
 #define N_SIN 1024
 static float tsin[N_SIN];
 
+// ---- sorties PWM : un seul FspTimer par canal GPT, 2e voie (A/B) activee a la main
+struct VoiePwm { FspTimer *t; TimerPWMChannel_t ab; uint32_t per; };
+static FspTimer *timer_gpt[8] = { nullptr };
+static bool init_voie(VoiePwm &v, int pin) {
+  auto c = getPinCfgs(pin, PIN_CFG_REQ_PWM);
+  if (c[0] == 0 || IS_PIN_AGT_PWM(c[0])) return false;
+  int ch = GET_CHANNEL(c[0]);
+  v.ab = IS_PWM_ON_A(c[0]) ? CHANNEL_A : CHANNEL_B;
+  if (ch >= 8) return false;
+  if (timer_gpt[ch] == nullptr) {                                   // 1re voie de ce timer : PwmOut normal
+    PwmOut *p = new PwmOut(pin);
+    if (!p->begin(PWM_FREQ_HZ, 0.0f)) return false;
+    timer_gpt[ch] = p->get_timer();
+  } else {                                                          // 2e voie : meme timer, on ajoute la sortie
+    FspTimer *t = timer_gpt[ch];
+    R_IOPORT_PinCfg(&g_ioport_ctrl, g_pin_cfg[pin].pin, (uint32_t)(IOPORT_CFG_PERIPHERAL_PIN | IOPORT_PERIPHERAL_GPT1));
+    t->stop(); t->close();
+    t->enable_pwm_channel(v.ab);
+    if (!t->open() || !t->start()) return false;
+  }
+  v.t = timer_gpt[ch]; v.per = v.t->get_period_raw();
+  v.t->set_duty_cycle(0, v.ab);
+  return v.per > 0;
+}
+static inline void voie_rc(VoiePwm &v, float d) { v.t->set_duty_cycle((uint32_t)(d * v.per), v.ab); }
+
 struct Bldc {
-  PwmOut *pa, *pb, *pc;
+  VoiePwm pa, pb, pc;
   int pp; float u, vmax, acc;
   float ang, cible, v;            // boucle ouverte : angle moteur commande (rad)
   bool actif, pwm_ok;
@@ -100,7 +128,7 @@ struct Bldc {
 Bldc pince, poignet[2];          // poignet[0] = J4 (Mini 3), poignet[1] = J5 (Mini 2)
 
 static void ecrire(Bldc &m, float da, float db, float dc) {
-  m.pa->pulse_perc(da * 100.0f); m.pb->pulse_perc(db * 100.0f); m.pc->pulse_perc(dc * 100.0f);
+  voie_rc(m.pa, da); voie_rc(m.pb, db); voie_rc(m.pc, dc);
 }
 static void zero_phases(Bldc &m) { ecrire(m, 0, 0, 0); }
 // tension d'amplitude u (signe = sens du couple) a l'angle electrique ae (rad)
@@ -112,11 +140,9 @@ static void tension_elec(Bldc &m, float ae, float u) {
   ecrire(m, constrain((a + ce) * k, 0.0f, 1.0f), constrain((b + ce) * k, 0.0f, 1.0f), constrain((c + ce) * k, 0.0f, 1.0f));
 }
 static bool init_bldc(Bldc &m, const int *pins, int pp) {
-  m.pa = new PwmOut(pins[0]); m.pb = new PwmOut(pins[1]); m.pc = new PwmOut(pins[2]);
   bool ok = true;
-  if (!m.pa->begin(PWM_FREQ_HZ, 0.0f)) { Serial.print("M,PWM refuse broche n°"); Serial.println(pins[0]); ok = false; }
-  if (!m.pb->begin(PWM_FREQ_HZ, 0.0f)) { Serial.print("M,PWM refuse broche n°"); Serial.println(pins[1]); ok = false; }
-  if (!m.pc->begin(PWM_FREQ_HZ, 0.0f)) { Serial.print("M,PWM refuse broche n°"); Serial.println(pins[2]); ok = false; }
+  VoiePwm *v[3] = { &m.pa, &m.pb, &m.pc };
+  for (int i = 0; i < 3; i++) if (!init_voie(*v[i], pins[i])) { Serial.print("M,PWM refuse broche n°"); Serial.println(pins[i]); ok = false; }
   m.pp = pp; m.u = 4.0f; m.vmax = 40.0f; m.acc = 150.0f; m.ang = m.cible = m.v = 0;
   m.actif = false; m.pwm_ok = ok; m.cl_ok = false; m.dir_s = 1;
   if (ok) zero_phases(m);
@@ -257,11 +283,18 @@ static void changer_mode(char m) {
   Serial.println("M,J1-J3 (pas a pas), J4 et J5 restent sans capteur");
 }
 
+static bool ok1 = false, ok2 = false, ok3 = false;
+static void etat_pwm() {                    // renvoye aussi a chaque "?" : l'appli l'affiche a la connexion
+  Serial.println(ok1 ? "M,Pince : PWM OK (D9 D10 P103)" : "M,Pince : ERREUR PWM");
+  Serial.println(ok2 ? "M,Mini 2 (J5) : PWM OK (SDA SCL J3-9)" : "M,Mini 2 (J5) : ERREUR PWM");
+  Serial.println(ok3 ? "M,Mini 3 (J4) : PWM OK (Pmod2-4 J3-10 Pmod2-7)" : "M,Mini 3 (J4) : ERREUR PWM");
+}
+
 // ============================================================== serie
 static char ligne[48]; static uint8_t nl = 0;
 static void traiter(char *l) {
   while (*l == ' ') l++;
-  if (l[0] == '?') { Serial.println("PULPY_ARM v1"); return; }
+  if (l[0] == '?') { Serial.println("PULPY_ARM v1"); etat_pwm(); return; }
   if (!strncmp(l, "MODE", 4)) { char *p = l + 4; while (*p == ' ') p++; changer_mode(*p == 'C' || *p == 'c' ? 'C' : 'O'); return; }
   if (!strncmp(l, "STOP", 4)) { stop_tout(); return; }
   if (!strncmp(l, "ZERO", 4)) {
@@ -312,9 +345,9 @@ void setup() {
   Serial.begin(115200);
   for (int i = 0; i < N_SIN; i++) tsin[i] = sinf(TWO_PI * i / N_SIN);
   pinMode(EN_STEP_PIN, OUTPUT); digitalWrite(EN_STEP_PIN, LOW);         // TMC2209 actifs
-  bool ok1 = init_bldc(pince, MINI1_PINS, PP_PINCE);
-  bool ok2 = init_bldc(poignet[1], MINI2_PINS, PP_2805);                // J5
-  bool ok3 = init_bldc(poignet[0], MINI3_PINS, PP_2805);                // J4 (voies B des timers deja ouverts)
+  ok1 = init_bldc(pince, MINI1_PINS, PP_PINCE);
+  ok2 = init_bldc(poignet[1], MINI2_PINS, PP_2805);                // J5
+  ok3 = init_bldc(poignet[0], MINI3_PINS, PP_2805);                // J4 (voies B des timers deja ouverts)
   pince.ang = ang_pince(pince_pct);                                      // pince supposee ouverte a fond
   appliquer_vitesse();
   sclH(); sdaH();
@@ -324,9 +357,7 @@ void setup() {
   if (tactile_ok) tactile.setSampleRate(eSampleRate20Hz);
 #endif
   Serial.println("PULPY_ARM v1");
-  Serial.println(ok1 ? "M,Pince : PWM OK (D9 D10 P103)" : "M,Pince : ERREUR PWM");
-  Serial.println(ok2 ? "M,Mini 2 (J5) : PWM OK (SDA SCL J3-9)" : "M,Mini 2 (J5) : ERREUR PWM");
-  Serial.println(ok3 ? "M,Mini 3 (J4) : PWM OK (Pmod2-4 J3-10 Pmod2-7)" : "M,Mini 3 (J4) : ERREUR PWM");
+  etat_pwm();
 #if AVEC_TACTILE
   Serial.println(tactile_ok ? "M,Capteur tactile OK" : "M,Capteur tactile absent");
 #endif
