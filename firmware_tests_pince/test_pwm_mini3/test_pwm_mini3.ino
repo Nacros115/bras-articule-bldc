@@ -10,7 +10,7 @@
 #include "pwm.h"
 
 const int PINS[3] = { 32, 42, 33 };
-const float V_ALIM = 12.0f, TENSION = 4.0f, PP = 7;         // 2805 : 7 paires de poles (12N14P)
+const float V_ALIM = 12.0f, TENSION = 9.0f, PP = 7;         // 2805 : 7 paires de poles (12N14P)
 PwmOut *ph[3];
 bool ok[3];
 char mode = 'f';

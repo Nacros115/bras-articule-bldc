@@ -115,7 +115,7 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 | `SENS_STEP`, `SENS_POIGNET` | sens de rotation (mettre −1 si un axe part à l'envers) |
 | `RAPPORT_STEP`, `RAPPORT_POIGNET` | rapports de réduction |
 | `MINI1_PINS` … `MINI3_PINS` | broches PWM des 3 Mini |
-| `V_ALIM`, `PP_PINCE`, `PP_2805` | tension d'alimentation, paires de pôles |
+| `V_ALIM` (12 V), `TENSION_BLDC` (9 V), `PP_PINCE`, `PP_2805` | alimentation des Mini, tension appliquée aux BLDC, paires de pôles |
 | `AVEC_TACTILE` | 0 pour compiler sans les capteurs tactiles |
 | `ENC_PINCE`, `ENC_J5`, `ENC_J4` | broches PWM des 3 AS5048A |
 | `TAC2_TX`, `TAC2_RX`, `TAC2_BAUD` | UART logicielle du capteur tactile du doigt 2 |
@@ -130,7 +130,7 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 | `V 60` | vitesse en % |
 | `MODE O` / `MODE C` | boucle ouverte / boucle fermée (pince, J4 et J5 avec leur AS5048A ; chaque axe se calibre en faisant un petit mouvement) |
 | `STOP`, `ZERO` | arrêt / pose actuelle = 0 |
-| `U 5` | tension des BLDC en volts |
+| `U 9` | tension des BLDC en volts (9 V par défaut, max 9 ; alimentation des Mini : 12 V) |
 | `DIAG` | tensions fixes sur les IN des 3 Mini (IN1 0,66 V, IN2 1,65 V, IN3 2,64 V) |
 
 ---

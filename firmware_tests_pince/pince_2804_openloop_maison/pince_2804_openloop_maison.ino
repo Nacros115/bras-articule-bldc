@@ -29,8 +29,8 @@
 #define PWM_FREQ_HZ     25000.0f
 
 // ---------------- reglages ----------------
-#define TENSION_DEPART  2.0f     // V (amplitude phase) -> couple
-#define TENSION_MAX     5.0f
+#define TENSION_DEPART  9.0f     // V (amplitude phase) -> couple
+#define TENSION_MAX     9.0f
 #define VITESSE_RAPIDE  40.0f    // rad/s moteur (~6,4 tr/s)
 #define VITESSE_LENTE   10.0f    // rad/s moteur (~1,6 tr/s)
 #define V_DEPART        3.0f     // rad/s : vitesse de depart de la rampe

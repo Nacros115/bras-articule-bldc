@@ -23,7 +23,7 @@ Mini minis[3] = {
   { "Mini 2 (J5)",    { 20, 21, 43 }, 7, {}, 0, 1 },
   { "Mini 3 (J4)",    { 32, 42, 33 }, 7, {}, 0, 1 },
 };
-const float V_ALIM = 12.0f, TENSION = 4.0f, VITESSE = 6.0f;   // rad/s cote moteur
+const float V_ALIM = 12.0f, TENSION = 9.0f, VITESSE = 6.0f;   // rad/s cote moteur
 FspTimer *timer_gpt[8] = { nullptr };
 char mode = 'f';
 unsigned long t0;
