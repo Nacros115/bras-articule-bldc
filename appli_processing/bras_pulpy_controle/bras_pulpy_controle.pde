@@ -71,7 +71,7 @@ void draw() {
   gererSerie();
   if (!connecte) {                                   // en attendant : le bras tourne doucement en fond
     float t = millis() / 1000.0;
-    float[] demo = { 40 * sin(t * 0.4), 25 * sin(t * 0.33), 45 * sin(t * 0.27 + 1), 30 * sin(t * 0.5), 90 * sin(t * 0.3), 50 + 50 * sin(t * 0.8) };
+    float[] demo = demoPose(t);
     arrayCopy(demo, mesure); arrayCopy(demo, consigne);
     dessiner3D(0, width, 0);
     hint(DISABLE_DEPTH_TEST); fill(13, 15, 18, 170); noStroke(); rect(width / 2 - 360, height / 2 - 160, 720, 230 + ports.length * 40, 14);
@@ -305,6 +305,7 @@ void chargerModele() {
   String[] sv = loadStrings("sens_vue.txt");
   if (sv != null && sv.length > 0) { String[] t = splitTokens(sv[0]); for (int i = 0; i < min(5, t.length); i++) SENS_VUE[i] = float(t[i]) < 0 ? -1 : 1; }
   modeleOk = axeO[4] != null;
+  if (modeleOk) preparerDemo();
 }
 
 // vue : orbite autour du bras. Glisser = tourner (le bras suit la souris), molette = zoom, double-clic = vue par defaut
@@ -340,10 +341,11 @@ void dessiner3D(int x0, int w, float alphaUi) {
   float z0 = -10.0, lx = 0.45 / -0.7, ly = 0.55 / -0.7;
   hint(DISABLE_DEPTH_MASK);
   pushMatrix(); applyMatrix(1, 0, -lx, lx * z0,   0, 1, -ly, ly * z0,   0, 0, 0, z0 + 0.2,   0, 0, 0, 1);
-  bras(mesure, 2); popMatrix();
+  bras(mesure, 2); if (demoActive()) cube(true); popMatrix();
   hint(ENABLE_DEPTH_MASK);
 
   bras(mesure, 0);                                    // le bras tel qu'il est (position renvoyee)
+  if (demoActive()) cube(false);
   boolean ecart = false;
   for (int i = 0; i < 6; i++) ecart |= abs(consigne[i] - mesure[i]) > (i < 5 ? 0.5 : 2);
   if (ecart && alphaUi > 0.5) { hint(DISABLE_DEPTH_MASK); bras(consigne, 1); hint(ENABLE_DEPTH_MASK); }   // fantome de la consigne
@@ -414,6 +416,87 @@ void bras(float[] q, int type) {
   }
   popMatrix();
   if (type == 2) lights2();
+}
+
+// ================================================================== demo : le bras prend un cube et le pose ailleurs
+// (ecran d'attente). Angles calcules par cinematique inverse : pince verticale, cube de 30 mm sur la table.
+final float CUBE = 30, Z_TABLE = -10, R_PRISE = 150, AZ_A = 110, AZ_B = -110, ROT_B = 90, PINCE_FERMEE = 50;   // tout reste dans les butees des curseurs
+float[][] demoK; float[] demoDur, demoPause;
+float demoT = -1;                       // >= 0 : temps impose (enregistrement d'une animation)
+float demoTotal = 0, tFerme, tOuvre;
+PVector cubeA, cubeB;
+
+boolean demoActive() { return !connecte || demoT >= 0; }
+
+float[] ikVertical(float r, float zt) {         // pince verticale, bout de pince a (r, zt) dans le plan du bras
+  float L1 = axeO[2].z - axeO[1].z, L2 = axeO[3].z - axeO[2].z;
+  float dz = zt + (outil.z - axeO[3].z) - axeO[1].z, d = sqrt(r * r + dz * dz);
+  float q3 = degrees(acos(constrain((d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2), -1, 1)));
+  float q2 = degrees(atan2(r, dz)) - degrees(atan2(L2 * sin(radians(q3)), L1 + L2 * cos(radians(q3))));
+  return new float[] { q2, q3, 180 - q2 - q3 };
+}
+float[] pose(float az, float[] b, float j5, float pince) { return new float[] { az, b[0], b[1], b[2], j5, pince }; }
+
+void preparerDemo() {
+  float zc = Z_TABLE + CUBE / 2;
+  float[] haut = ikVertical(R_PRISE, zc + 28), bas = ikVertical(R_PRISE, zc), port = { 18, 40, 75 };
+  float[] home = { 0, 0, 0, 0, 0, 100 };
+  demoK = new float[][] {
+    home,
+    pose(AZ_A, haut, 0, 100),            // au-dessus du cube
+    pose(AZ_A, bas, 0, 100),             // descend
+    pose(AZ_A, bas, 0, PINCE_FERMEE),    // ferme
+    pose(AZ_A, port, 0, PINCE_FERMEE),   // souleve
+    pose(AZ_B, port, ROT_B, PINCE_FERMEE),  // transporte en tournant le poignet
+    pose(AZ_B, haut, ROT_B, PINCE_FERMEE),
+    pose(AZ_B, bas, ROT_B, PINCE_FERMEE),   // pose
+    pose(AZ_B, bas, ROT_B, 100),         // ouvre
+    pose(AZ_B, haut, ROT_B, 100),
+    home };
+  demoDur   = new float[] { 0,   1.6, 0.9, 0.8, 1.0, 1.8, 0.9, 0.9, 0.8, 0.9, 1.8 };
+  demoPause = new float[] { 0.8, 0.2, 0.2, 0.3, 0.1, 0.2, 0.1, 0.2, 0.3, 0.1, 0.6 };
+  demoTotal = 0; for (int i = 0; i < demoK.length; i++) { demoTotal += demoDur[i] + demoPause[i]; if (i == 3) tFerme = demoTotal; if (i == 7) tOuvre = demoTotal; }
+  cubeA = pointOutil(demoK[2]); cubeB = pointOutil(demoK[7]);
+}
+
+float[] demoPose(float t) {
+  if (demoK == null) return new float[] { 0, 0, 0, 0, 0, 100 };
+  t = t % demoTotal;
+  float acc = 0;
+  for (int i = 0; i < demoK.length; i++) {
+    float d = demoDur[i];
+    if (i > 0 && t < acc + d) {                          // mouvement adouci entre deux poses
+      float u = (t - acc) / d, e = 0.5 - 0.5 * cos(PI * u);
+      float[] q = new float[6];
+      for (int j = 0; j < 6; j++) q[j] = lerp(demoK[i - 1][j], demoK[i][j], e);
+      return q;
+    }
+    acc += d;
+    if (t < acc + demoPause[i]) return demoK[i].clone();
+    acc += demoPause[i];
+  }
+  return demoK[0].clone();
+}
+
+float tempsDemo() { return demoT >= 0 ? demoT : millis() / 1000.0; }
+
+void cube(boolean ombre) {
+  if (demoK == null) return;
+  float t = tempsDemo() % demoTotal;
+  if (!ombre) { lights2(); fill(#FF8A1F); noStroke(); }
+  pushMatrix();
+  if (t >= tFerme && t < tOuvre) {                       // dans la pince : suit le bout de la pince
+    for (int j = 0; j < 5; j++) tournerAutour(j, mesure[j]);
+    translate(outil.x, outil.y, outil.z);
+  } else {
+    PVector c = t < tFerme ? cubeA : cubeB;
+    float yaw = t < tFerme ? AZ_A : AZ_B + ROT_B;
+    translate(c.x, c.y, Z_TABLE + CUBE / 2); rotateZ(radians(yaw));
+  }
+  if (ombre) { noLights(); fill(#07080A); }
+  box(CUBE);
+  popMatrix();
+  if (ombre) lights2();
 }
 
 PVector pointOutil(float[] q) {

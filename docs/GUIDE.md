@@ -71,6 +71,8 @@ Pas de SimpleFOC : la commande des BLDC est écrite dans le firmware.
 
 ![Tutoriel 3D](img/tutoriel_3d.gif)
 
+Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
+
 **Résumé des broches** (firmware `firmware_bras_complet.ino`) :
 
 | | IN1 | IN2 | IN3 | EN |
@@ -127,6 +129,10 @@ Pas de SimpleFOC : la commande des BLDC est écrite dans le firmware.
 ---
 
 ## 5. Appli de pilotage
+
+Tant que la carte n'est pas connectée, l'appli joue une **démo** : le bras prend un cube sur la table, le transporte
+en tournant le poignet et le pose de l'autre côté (angles calculés par cinématique inverse, tout dans les butées).
+Vidéo : [`img/appli_demo.mp4`](img/appli_demo.mp4).
 
 1. Brancher la carte (micro-USB), lancer le sketch Processing (▶).
 2. L'appli cherche le port toute seule (ou cliquer sur le port). Une fois connectée, « Messages du bras » affiche
