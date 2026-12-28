@@ -40,8 +40,8 @@ ax.text(FX + FW / 2, FY + 82.5, "shield CNC V3 (rouge) enfiché sur la FPB", col
 
 # broches cote gauche (alim, serie, pas-a-pas)
 gauche = [("VIN 12 V (bornier shield)", 112, C12), ("GND", 108.5, CGND),
-          ("D2 / D5  → X  (J1)", 80, CSIG), ("D3 / D6  → Y  (J2)", 76, CSIG), ("D4 / D7  → Z  (J3)", 72, CSIG), ("D8 → EN (actif bas)", 68, CSIG),
-          ("A1 (HOLD) → SDA AS5600", 62, "#FF7EB6"), ("A2 (RESUME) → SCL AS5600", 58.5, "#FF7EB6"),
+          ("D2 / D5  → X  (J2)", 80, CSIG), ("D3 / D6  → Y  (J3)", 76, CSIG), ("D4 / D7  → Z  (J1)", 72, CSIG), ("D8 → EN (actif bas)", 68, CSIG),
+          ("A1 (HOLD) ← PWM AS5048A", 62, "#FF7EB6"), ("A2 (RESUME) : libre", 58.5, GRIS),
           ("D0  RX  ← TX adaptateur", 44, CSIG), ("D1  TX  → RX adaptateur", 40.5, CSIG),
           ("D11 TX (Z-limit) → RX tactile", 33, "#6EE7F9"), ("D12 RX (spindle) ← TX tactile", 29.5, "#6EE7F9"),
           ("5 V / GND", 25, C5)]
@@ -64,7 +64,7 @@ fil([(33, 109), (55, 109), (55, 108.5), (FX, 108.5)], CGND, 3.2)
 
 # ------------------------------------------------------------------ TMC2209 -> NEMA
 boite(3, 62, 34, 36, "3 × TMC2209", "sur le shield : X, Y, Z", col="#B23A3A")
-for i, (ax_, j, mot) in enumerate((("X", "J1 base", "NEMA17 42×23"), ("Y", "J2 épaule", "NEMA17 42×40"), ("Z", "J3 coude", "NEMA17 42×23"))):
+for i, (ax_, j, mot) in enumerate((("X", "J2 épaule", "NEMA17 42×40"), ("Y", "J3 coude", "NEMA17 42×23"), ("Z", "J1 base", "NEMA17 42×23"))):
     y = 88 - i * 8.5
     ax.text(6, y, f"{ax_} → {j}", color=TXT, fontsize=10.5, fontweight="bold", va="center")
     ax.text(6, y - 3, f"{mot} · 4 fils A1 A2 B1 B2", color=GRIS, fontsize=9, va="center")
@@ -72,10 +72,10 @@ ax.text(20, 64.5, "cavaliers MS1 + MS2 posés = 1/16\nVref ≈ 1,1 V (42×23) / 
 fil([(37, 80), (FX, 80)], CSIG, 1.4, ":"); fil([(37, 76), (FX, 76)], CSIG, 1.4, ":"); fil([(37, 72), (FX, 72)], CSIG, 1.4, ":")
 
 # ------------------------------------------------------------------ AS5600
-boite(3, 50, 30, 10, "AS5600 (pince)", "aimant sous l'adaptateur 2804", col="#FF7EB6")
-borne(33, 55.5, "SDA", "g", "#FF7EB6"); borne(33, 52.5, "SCL", "g", "#FF7EB6")
-fil([(33, 55.5), (50, 55.5), (50, 62), (FX, 62)], "#FF7EB6"); fil([(33, 52.5), (53, 52.5), (53, 58.5), (FX, 58.5)], "#FF7EB6")
-ax.text(18, 48, "+ 3V3 et GND de la FPB", color=GRIS, fontsize=9, ha="center")
+boite(3, 50, 30, 10, "AS5048A (pince)", "sortie PWM · aimant du 2804", col="#FF7EB6")
+borne(33, 55.5, "PWM", "g", "#FF7EB6")
+fil([(33, 55.5), (50, 55.5), (50, 62), (FX, 62)], "#FF7EB6")
+ax.text(18, 48, "3V3 + 5V → 3,3 V · GND", color=GRIS, fontsize=9, ha="center")
 
 # ------------------------------------------------------------------ adaptateur USB-serie
 boite(3, 34, 30, 11, "J-Link (micro-USB)", "port série de l'appli, interne", col=CSIG)

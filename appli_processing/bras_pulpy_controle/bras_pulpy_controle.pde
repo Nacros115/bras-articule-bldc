@@ -192,7 +192,7 @@ void panneauDroit() {
   fill(GRIS); text("Mode actif", x0 + 20, 68); fill(modeBras == 'C' ? ACCENT : ORANGE);
   text(modeBras == 'C' ? "BOUCLE FERMEE" : (modeBras == 'O' ? "BOUCLE OUVERTE" : "-"), x0 + 140, 68);
   fill(GRIS); text("Mouvement", x0 + 20, 88); fill(bouge ? ORANGE : VERT); text(bouge ? "en cours" : "a l'arret", x0 + 140, 88);
-  fill(GRIS); text("Capteur pince", x0 + 20, 108); fill(clPince ? VERT : GRIS); text(clPince ? "AS5600 actif" : "non utilise", x0 + 140, 108);
+  fill(GRIS); text("Capteur pince", x0 + 20, 108); fill(clPince ? VERT : GRIS); text(clPince ? "AS5048A actif" : "non utilise", x0 + 140, 108);
 
   // tactile 4 x 8
   fill(TEXTE); textSize(16); text("Capteur tactile pince", x0 + 20, 150);

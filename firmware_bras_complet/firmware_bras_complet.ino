@@ -4,7 +4,7 @@
 
   Materiel (alimentation 12 V pour tout) :
     - J1, J2, J3 : NEMA 17 + TMC2209 (STEP/DIR, 1/16) - reducteurs 5:1 / 25:1 / 25:1
-    - Pince      : 2804 sur SimpleFOC Mini v2 n°1 (DRV8316) + AS5600 (I2C logiciel) pour la boucle fermee
+    - Pince      : 2804 sur SimpleFOC Mini v2 n°1 (DRV8316) + AS5048A (sortie PWM) pour la boucle fermee
     - J4         : 2805 sur SimpleFOC Mini v2 n°3 (DRV8316) - reducteur 2 etages 25:1, sans capteur
     - J5         : 2805 sur SimpleFOC Mini v2 n°2 (DRV8316) - reducteur 1 etage 5:1, sans capteur
     - Capteur tactile DFRobot SEN0705 (4x8, UART Modbus) sur Serial1
@@ -12,7 +12,7 @@
 
   BIBLIOTHEQUES : AccelStepper (Mike McCauley) ; DFRobot_TactileSensor + DFRobot_RTU (si AVEC_TACTILE = 1).
   PAS de SimpleFOC : la commande des BLDC est faite ici (sinus centre + PWM GPT PwmOut), c'est la version
-  qui tourne bien sur ta carte. Boucle fermee = FOC en tension maison avec l'AS5600.
+  qui tourne bien sur ta carte. Boucle fermee = FOC en tension maison avec l'AS5048A.
 
   VOYANTS : LED1 clignote = le programme tourne ; LED2 allumee = une sortie PWM refusee (voir le moniteur serie).
   ALIMENTATION : la FPB s'alimente par sa micro-USB (le 12 V du shield ne va qu'aux moteurs).
@@ -32,7 +32,7 @@
       Mini n°3 (J4)    : IN1 Pmod2 broche 4 (P102, GPT2B)  IN2 J3 broche 10 (P212, GPT0B)  IN3 Pmod2 broche 7 (P205, GPT4A)
       (J3 = rangee de trous "breakout" de la FPB, a equiper de broches ; pas de quartz monte : P212/P213 libres)
       EN des 3 Mini -> 3V3 (D8 est pris par le shield)        GND commun, 12 V sur VIN des 3 Mini
-    AS5600 pince     : SDA A1 (P001)  SCL A2 (P002)  3V3  GND   (I2C logiciel ; SDA/SCL materiels pris par le PWM)
+    AS5048A pince    : PWM -> A1 (P001, broche Hold du shield, IRQ7)  3V3 + 5V de la carte AS5048A -> 3V3  GND\n                       (rien sur CSn/CLK/MOSI/MISO : le SPI n'est pas utilise ; A2 reste libre)
     Tactile SEN0705  : Serial1 = SCI9 : TX D11 (P109) -> RX capteur, RX D12 (P110) <- TX capteur, 5 V, GND
                        (D11/D12 = broches "fin de course" du shield : ne rien y brancher d'autre)
     Le shield occupe D2..D8 : la phase 3 de la pince quitte D6 pour P103 (Pmod2-1).
@@ -84,8 +84,7 @@ const float LIM_POIGNET[2]     = { 120.0f, 170.0f };
 #define COURSE_PINCE_RAD (16.5f * TWO_PI)   // vis M3 pas 0,5 : course utile 16,5 tours
 #define SENS_FERME       1.0f               // -1 si G 0 ouvre au lieu de fermer
 
-#define AS_SDA A1
-#define AS_SCL A2
+#define AS_PWM A1          // sortie PWM de l'AS5048A -> broche Hold du shield
 
 // ============================================================== BLDC maison
 #define N_SIN 1024
@@ -165,33 +164,40 @@ static void bldc_ouvert(Bldc &m, float dt) {
   tension_elec(m, m.ang * m.pp, m.u);
 }
 
-// ============================================================== AS5600 (I2C logiciel, repris de ton code)
-static inline void dly() { delayMicroseconds(3); }
-static inline void sdaL() { pinMode(AS_SDA, OUTPUT); digitalWrite(AS_SDA, LOW); }
-static inline void sdaH() { pinMode(AS_SDA, INPUT_PULLUP); }
-static inline void sclL() { pinMode(AS_SCL, OUTPUT); digitalWrite(AS_SCL, LOW); }
-static inline void sclH() { pinMode(AS_SCL, INPUT_PULLUP); }
-static void i2s() { sdaH(); sclH(); dly(); sdaL(); dly(); sclL(); dly(); }
-static void i2p() { sdaL(); dly(); sclH(); dly(); sdaH(); dly(); }
-static bool i2w(uint8_t b) {
-  for (int i = 0; i < 8; i++) { (b & 0x80) ? sdaH() : sdaL(); dly(); sclH(); dly(); sclL(); b <<= 1; }
-  sdaH(); dly(); sclH(); dly(); bool ack = digitalRead(AS_SDA) == LOW; sclL(); dly(); return ack;
+// ============================================================== AS5048A de la pince, lu par sa sortie PWM (1 fil)
+// Trame PWM ~1 kHz de 4119 tops : 12 tops d'init + 4 d'erreur (hauts), 4095 tops d'angle, 8 de fin (bas).
+// angle (0..4095) = t_haut * 4119 / periode - 16. Les fronts sont dates avec le compteur de cycles du Cortex-M33
+// (DWT, 200 MHz -> 5 ns) : la resolution 12 bits est gardee, ce que micros() (1 us) ne permet pas.
+static volatile uint32_t as_t_mont = 0, as_haut = 0, as_per = 0, as_n = 0;
+static bsp_io_port_pin_t as_broche;
+static void as_isr() {
+  uint32_t t = DWT->CYCCNT;
+  if (R_BSP_PinRead(as_broche)) { as_per = t - as_t_mont; as_t_mont = t; }   // front montant : debut de trame
+  else { as_haut = t - as_t_mont; as_n++; }                                    // front descendant : fin de l'impulsion
 }
-static uint8_t i2r(bool ack) {
-  uint8_t b = 0; sdaH();
-  for (int i = 0; i < 8; i++) { dly(); sclH(); dly(); b = (b << 1) | (digitalRead(AS_SDA) ? 1 : 0); sclL(); }
-  ack ? sdaL() : sdaH(); dly(); sclH(); dly(); sclL(); sdaH(); dly(); return b;
+static void as_init() {
+  *(volatile uint32_t *)0xE000EDFC |= (1u << 24);   // DEMCR.TRCENA : active le DWT
+  DWT->CYCCNT = 0; DWT->CTRL |= 1u;                  // CYCCNTENA
+  as_broche = g_pin_cfg[AS_PWM].pin;
+  pinMode(AS_PWM, INPUT);
+  attachInterrupt(digitalPinToInterrupt(AS_PWM), as_isr, CHANGE);
 }
-static bool as5600(float &rad) {   // angle brut 0..2pi
-  i2s(); if (!i2w(0x36 << 1)) { i2p(); return false; }
-  i2w(0x0C); i2s(); if (!i2w((0x36 << 1) | 1)) { i2p(); return false; }
-  uint8_t h = i2r(true), l = i2r(false); i2p();
-  rad = (((h & 0x0F) << 8) | l) * (TWO_PI / 4096.0f); return true;
+static uint32_t as_n_lu = 0, as_t_lu = 0;
+static bool as_neuf = false;        // vrai si lire_pince() vient de recevoir une nouvelle trame
+static bool as5048(float &rad) {    // angle brut 0..2pi
+  noInterrupts(); uint32_t h = as_haut, per = as_per, n = as_n; interrupts();
+  as_neuf = (n != as_n_lu);
+  if (as_neuf) { as_n_lu = n; as_t_lu = millis(); }
+  else if (millis() - as_t_lu > 10) return false;    // plus de trame depuis 10 ms : capteur absent / debranche
+  float f = SystemCoreClock / (float)per;            // frequence de la trame (Hz)
+  if (per == 0 || f < 500.0f || f > 2000.0f || h >= per) return false;
+  float c = (float)h * 4119.0f / (float)per - 16.0f;
+  rad = constrain(c, 0.0f, 4095.0f) * (TWO_PI / 4096.0f); return true;
 }
 // angle multi-tours (deroule)
 static float as_tour = 0, as_prec = 0;
 static bool lire_pince(float &ang_moteur) {
-  float a; if (!as5600(a)) return false;
+  float a; if (!as5048(a)) return false;
   float d = a - as_prec; if (d > PI) as_tour -= TWO_PI; else if (d < -PI) as_tour += TWO_PI;
   as_prec = a; ang_moteur = as_tour + a; return true;
 }
@@ -199,9 +205,9 @@ static bool lire_pince(float &ang_moteur) {
 // ---- boucle fermee pince : calibration (alignement + sens) puis FOC en tension + PD de position ----
 static bool calibrer_pince() {
   Bldc &m = pince; float a0, a1;
-  if (!m.pwm_ok || !lire_pince(a0)) { Serial.println("M,AS5600 introuvable : la pince reste en boucle ouverte"); return false; }
+  if (!m.pwm_ok || !lire_pince(a0)) { Serial.println("M,AS5048A introuvable (pas de PWM sur A1) : la pince reste en boucle ouverte"); return false; }
   for (int k = 0; k <= 200; k++) { tension_elec(m, 0, 3.0f); delay(2); lire_pince(a0); }        // aligne sur 0 electrique
-  for (int k = 0; k <= 200; k++) { tension_elec(m, k * (TWO_PI / 200.0f), 3.0f); delay(3); lire_pince(a1); }  // 1 tour electrique
+  for (int k = 0; k <= 200; k++) { tension_elec(m, k * (TWO_PI / 200.0f), 3.0f); delay(4); lire_pince(a1); }  // 1 tour electrique
   float d = a1 - a0;
   if (fabsf(d) < 0.3f * TWO_PI / m.pp) { zero_phases(m); Serial.println("M,Pince : moteur immobile pendant la calibration"); return false; }
   m.dir_s = d > 0 ? 1 : -1;
@@ -214,9 +220,13 @@ static bool calibrer_pince() {
   return true;
 }
 static void bldc_ferme(Bldc &m, float dt) {
+  static uint32_t t_prec = 0;
   float a; if (!lire_pince(a)) return;
-  m.mes = a;
-  float vi = (a - m.mes_prec) / dt; m.mes_prec = a; m.vit += (vi - m.vit) * 0.1f;
+  if (as_neuf) {                                   // une trame par ms : vitesse calculee entre deux trames
+    uint32_t t = micros(); float dtt = t_prec ? (t - t_prec) * 1e-6f : dt; t_prec = t;
+    float vi = (a - m.mes_prec) / dtt; m.mes_prec = a; m.vit += (vi - m.vit) * 0.2f;
+  }
+  m.mes = a + m.vit * (micros() - t_prec) * 1e-6f;   // compense l'age de la mesure (<= 1 ms)
   float err = m.cible_cl - m.mes;
   if (fabsf(err) < 0.08f && fabsf(m.vit) < 1.0f) { zero_phases(m); return; }      // arrive : 0 A
   float uq = constrain(1.5f * err - 0.03f * m.vit, -m.u, m.u);
@@ -364,7 +374,7 @@ void setup() {
   ok3 = init_bldc(poignet[0], MINI3_PINS, PP_2805);                // J4 (voies B des timers deja ouverts)
   pince.ang = ang_pince(pince_pct);                                      // pince supposee ouverte a fond
   appliquer_vitesse();
-  sclH(); sdaH();
+  as_init();
 #if AVEC_TACTILE
   Serial1.begin(115200);
   tactile_ok = tactile.begin(32) != -1;
@@ -372,6 +382,8 @@ void setup() {
 #endif
   Serial.println("PULPY_ARM v1");
   etat_pwm();
+  delay(20); float a_test;
+  Serial.println(as5048(a_test) ? "M,AS5048A pince OK" : "M,AS5048A pince absent (PWM sur A1 ?)");
 #if AVEC_TACTILE
   Serial.println(tactile_ok ? "M,Capteur tactile OK" : "M,Capteur tactile absent");
 #endif

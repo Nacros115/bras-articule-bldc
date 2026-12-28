@@ -14,7 +14,7 @@ l'appli de pilotage, les programmes de test et le dépannage.
 | Renesas **FPB-RA6T3** | carte de commande (Cortex-M33, 200 MHz), alimentée et programmée par sa micro-USB |
 | **Shield CNC V3** + 3 × **TMC2209** | pas-à-pas J1 (emplacement Z), J2 (X), J3 (Y) ; emplacement A vide |
 | 3 × **SimpleFOC Mini v2** (DRV8316) | Mini 1 = pince (2804), Mini 2 = J5 (2805), Mini 3 = J4 (2805) |
-| **AS5600** | capteur d'angle de la pince (boucle fermée) |
+| **AS5048A** | capteur d'angle de la pince (boucle fermée), lu par sa sortie PWM |
 | **DFRobot SEN0705** | capteur tactile 4 × 8 de la pince |
 | Alimentation **12 V** (≥ 5 A) | moteurs ; la FPB, elle, s'alimente par la micro-USB |
 
@@ -84,7 +84,7 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 | Autre | Broches |
 |---|---|
 | Pas-à-pas | J1 → **Z**, J2 → **X**, J3 → **Y** (tableau `EMPL` dans le firmware) ; cavaliers M0 + M1 = 1/16 |
-| AS5600 | SDA → **Hold** (A1), SCL → **Resume** (A2) |
+| AS5048A (pince) | **PWM → Hold** (A1) ; broches **3V3 et 5V** de la carte AS5048A → 3,3 V ; GND. Rien sur CSn / CLK / MOSI / MISO, Resume (A2) reste libre |
 | Capteur tactile | **Z+** (D11) → RX du capteur, **SpnEn** (D12) ← TX du capteur (ou Pmod1-2 / Pmod1-3) |
 | Port série | rien à câbler : la micro-USB (J-Link) fait aussi port série |
 
@@ -121,7 +121,7 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 | `J1 30` … `J5 -45` | consigne d'un axe en degrés |
 | `G 50` | pince à 50 % (0 = fermée, 100 = ouverte) |
 | `V 60` | vitesse en % |
-| `MODE O` / `MODE C` | boucle ouverte / boucle fermée (pince avec AS5600) |
+| `MODE O` / `MODE C` | boucle ouverte / boucle fermée (pince avec AS5048A) |
 | `STOP`, `ZERO` | arrêt / pose actuelle = 0 |
 | `U 5` | tension des BLDC en volts |
 | `DIAG` | tensions fixes sur les IN des 3 Mini (IN1 0,66 V, IN2 1,65 V, IN3 2,64 V) |
@@ -162,6 +162,7 @@ de la CAO, le régénérer avec `python3 cad/export_modele_appli.py`.
 | `test_pwm_pince` | Mini 1 seul (pince) |
 | `test_pwm_mini3` | Mini 3 seul (J4) |
 | `test_pwm_3mini` | les 3 Mini en même temps (même partage des timers que le firmware complet) |
+| `test_as5048a_pwm` | l'AS5048A de la pince (PWM sur Hold / A1), sans moteur : l'angle doit suivre l'arbre tourné à la main, trame ≈ 1 kHz |
 
 Moniteur série à 115200. Au démarrage, 5 s de **tensions fixes** à mesurer sur les IN (0,66 / 1,65 / 2,64 V),
 puis les moteurs tournent lentement. Touches : `f` = tensions fixes, `t` = rotation, `1` `2` `3` = un seul Mini
@@ -180,6 +181,8 @@ puis les moteurs tournent lentement. Touches : `f` = tensions fixes, `t` = rotat
 | Un BLDC force sans tourner | une phase manque : `DIAG` (touche D) et mesurer les 3 IN, celle qui est fausse est le fil en cause |
 | IN à ~0,5 V fixe | le fil n'est pas sur la bonne broche (rangée GND des End stops, mauvaise broche Pmod) |
 | LED2 allumée | une sortie PWM refusée : voir les messages dans l'appli |
+| « AS5048A pince absent » | pas de PWM sur Hold (A1) : fil, 3V3 / 5V de la carte AS5048A, GND ; vérifier avec `test_as5048a_pwm` |
+| Angle de la pince qui saute | aimant trop loin ou trop près (viser 0,5–2 mm), ou aimant décentré |
 
 ---
 

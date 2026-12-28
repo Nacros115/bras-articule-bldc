@@ -118,7 +118,7 @@ MINIS.forEach(([x, y, z], k) => {
 const EXT = { E_J1: [[40, -150, 40], 'moteur J1 (base)'], E_J2: [[150, -80, 55], 'moteur J2 (épaule)'], E_J3: [[150, -45, 70], 'moteur J3 (coude)'],
   E_PINCE: [[150, 105, 30], 'moteur 2804 (pince)'], E_J5: [[150, -115, 30], 'moteur 2805 (J5)'], E_J4: [[-10, -125, 30], 'moteur 2805 (J4)'],
   E_ALIM: [[180, 0, 40], 'alimentation 12 V'], E_ALIMG: [[180, 6, 40], 'alim 12 V · GND'], E_USB: [[110, -110, 30], 'PC ou chargeur USB'],
-  E_AS: [[60, 75, 85], 'AS5600 (pince)'], E_TAC: [[95, 80, 90], 'capteur tactile SEN0705'] };
+  E_AS: [[60, 75, 85], 'AS5048A (pince)'], E_TAC: [[95, 80, 90], 'capteur tactile SEN0705'] };
 for (const [k, [p, n]] of Object.entries(EXT)) pin(k, p, 'externe', n);
 
 // ================================================================== etapes
@@ -148,8 +148,8 @@ const ETAPES = [
   { t: 'Alimentations', x: '<em>12 V</em> sur le bornier du shield et sur le VIN des Mini 1 et 2 ; le Mini 3 prend son 12 V sur <em>VMOT de l\'emplacement A</em>. GND commun. La FPB s\'alimente par sa <em>micro-USB</em> : sans elle, rien ne tourne.', cam: 'ens',
     w: [W('E_ALIM', 'S_P12', C12), W('E_ALIMG', 'S_M12', CG), W('E_ALIM', 'M0_VIN', C12), W('E_ALIM', 'M1_VIN', C12), W('A_VMOT', 'M2_VIN', C12),
         W('E_ALIMG', 'M0_VG', CG), W('E_ALIMG', 'M1_VG', CG), W('A_GND1', 'M2_VG', CG), W('E_USB', 'USB', '#5A6270')] },
-  { t: 'AS5600 de la pince', x: 'SDA → <em>Hold (A1)</em>, SCL → <em>Resume (A2)</em>. Alimentation sur la broche marquée <em>« 5V »</em> du connecteur bleu (3,3 V après la modif), pratique pour l\'AS5600.', cam: 'es',
-    w: [W('S_Hold', 'E_AS', CA, 'SDA'), W('S_Resume', 'E_AS', CA, 'SCL'), W('S_5V', 'E_AS', C33, 'VCC 3,3 V'), W('SG_Hold', 'E_AS', CG, 'GND')] },
+  { t: 'AS5048A de la pince', x: 'Un seul fil de signal : <em>PWM → Hold (A1)</em>. Les broches <em>3V3 et 5V</em> de la carte AS5048A vont toutes les deux sur la broche marquée <em>« 5V »</em> du connecteur bleu (3,3 V après la modif). Rien sur CSn, CLK, MOSI, MISO ; Resume (A2) reste libre.', cam: 'es',
+    w: [W('S_Hold', 'E_AS', CA, 'PWM'), W('S_5V', 'E_AS', C33, '3V3 + 5V'), W('SG_Hold', 'E_AS', CG, 'GND')] },
   { t: 'Capteur tactile', x: 'D11 = <em>Z+</em> vers le RX du capteur, D12 = <em>SpnEn</em> depuis son TX. Variante : <em>Pmod1-2</em> (= D11) et <em>Pmod1-3</em> (= D12), même firmware.', cam: 'es',
     w: [W('S_Zp', 'E_TAC', CT, 'RX'), W('E_TAC', 'S_SpnEn', CT), W('SG_Zp', 'E_TAC', CG, 'GND')],
     att: 'Alimente le capteur selon sa notice. Le « 5V » du shield ne sort plus que 3,3 V après la modif.' },
