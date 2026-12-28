@@ -198,9 +198,9 @@ LAB = [((CX, SY0 + 20, ZS + 19), "Shield CNC V3 + 3 × TMC2209\n(X = J1, Y = J2,
        (bornier, "Bornier 12 V du shield", "#FF5C5C", (-280, -90)),
        ((160, 0, 30), "→ alimentation 12 V", "#FF5C5C", (170, 40)),
        ((150, -54, 28), "→ moteurs J1 J2 J3", "#F4E04D", (190, 90)),
-       ((31, 56, 45), "→ AS5048A : PWM sur A1 (Hold)", CAS, (-260, -60)),
+       ((31, 56, 45), "→ 3 AS5048A : PWM sur A1 / A2 / A3 (Hold, Resume, CoolEn)", CAS, (-260, -60)),
        ((46, 76, 40), "→ USB-série (D0 / D1) → PC", CS, (-140, -150)),
-       ((27, 22, 45), "→ capteur tactile (D11 / D12, 5 V)", CT, (-320, -10)),
+       ((27, 22, 45), "→ tactiles : doigt 1 D11 / D12, doigt 2 Pmod1-7 / 8", CT, (-320, -10)),
        ((0, -32, 1), "centre de J1", "#FF8A1F", (-120, 90))]
 for p, t, c, (dx, dy) in LAB: etiquette(p, t, dx, dy, c, 12)
 ax.text(30, 40, "PULPY - câblage sur la plaque électronique (vue 3D)", color=TXT, fontsize=22, fontweight="bold", va="top")

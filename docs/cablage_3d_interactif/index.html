@@ -96,7 +96,7 @@ const MCOL = ['#4FA3FF', '#3DDC84', '#C77DFF'], C12 = '#FF5C5C', CG = '#AEB6C2',
 const PIN = {};
 const pin = (k, p, carte, nom) => (PIN[k] = { p, carte, nom });
 const ES = { Zp: 156, Zm: 179, Yp: 203, Ym: 226, Xp: 249, Xm: 272, SpnEn: 294, SpnDir: 318, CoolEn: 341, Abort: 365, Hold: 387, Resume: 410, Estop: 434 };
-const ESN = { Zp: 'Z+ (D11)', Zm: 'Z−', Yp: 'Y+ (D10)', Ym: 'Y−', Xp: 'X+ (D9)', Xm: 'X−', SpnEn: 'SpnEn (D12)', SpnDir: 'SpnDir', CoolEn: 'CoolEn', Abort: 'Abort', Hold: 'Hold (A1)', Resume: 'Resume (A2)', Estop: 'E-STOP' };
+const ESN = { Zp: 'Z+ (D11)', Zm: 'Z−', Yp: 'Y+ (D10)', Ym: 'Y−', Xp: 'X+ (D9)', Xm: 'X−', SpnEn: 'SpnEn (D12)', SpnDir: 'SpnDir', CoolEn: 'CoolEn (A3)', Abort: 'Abort', Hold: 'Hold (A1)', Resume: 'Resume (A2)', Estop: 'E-STOP' };
 for (const [k, py] of Object.entries(ES)) { pin('S_' + k, S(593, py, ZT + 8.5), 'Shield · End stops', ESN[k] + ' · signal'); pin('SG_' + k, S(612, py, ZT + 8.5), 'Shield · End stops', ESN[k].split(' ')[0] + ' · GND (à vérifier)'); }
 [['S_RX', 545, 63, 'RX = D0'], ['S_TX', 545, 86, 'TX = D1'], ['S_5V', 545, 110, '« 5V » (= 3,3 V après la modif)'], ['S_3V3', 545, 133, '3V3'],
  ['S_SCL', 575, 63, 'SCL'], ['S_SDA', 575, 86, 'SDA'], ['S_GND', 575, 110, 'GND'], ['S_RST', 575, 133, 'RST']].forEach(([k, x, y, n]) => pin(k, S(x, y, ZT + 8.5), 'Shield · connecteur bleu', n));
@@ -106,7 +106,7 @@ pin('S_P12', S(45, 365, ZT + 9), 'Shield', 'bornier + (12 V)'); pin('S_M12', S(8
 const MCONN = { X: [310, 160], Y: [505, 160], Z: [310, 390] };
 for (const [a, [x, y]] of Object.entries(MCONN)) pin('S_M' + a, S(x, y, ZT + 8.5), 'Shield', `sortie moteur ${a}`);
 for (const k of [1, 2, 3, 4, 5, 6, 7, 11, 12]) pin('P2_' + k, PMOD(XP2, k), 'FPB · Pmod2', `Pmod2-${k} · ${{ 1: 'P103', 2: 'D1', 3: 'D0', 4: 'P102', 5: 'GND', 6: '+3,3 V', 7: 'P205', 11: 'GND', 12: '+3,3 V' }[k]}`);
-for (const k of [2, 3, 5, 6]) pin('P1_' + k, PMOD(XP1, k), 'FPB · Pmod1', `Pmod1-${k} · ${{ 2: 'P109 = D11', 3: 'P110 = D12', 5: 'GND', 6: 'VCC' }[k]}`);
+for (const k of [2, 3, 5, 6, 7, 8]) pin('P1_' + k, PMOD(XP1, k), 'FPB · Pmod1', `Pmod1-${k} · ${{ 2: 'P109 = D11', 3: 'P110 = D12', 5: 'GND', 6: 'VCC', 7: 'P402 (TX logiciel)', 8: 'P005 (RX logiciel)' }[k]}`);
 pin('J3_9', [XJ3, YJ3(9), zft + 6], 'FPB · J3', 'J3-9 · P213'); pin('J3_10', [XJ3, YJ3(10), zft + 6], 'FPB · J3', 'J3-10 · P212');
 pin('USB', [CX + 14, -BL / 2 - 2, zft + 1.5], 'FPB', 'micro-USB');
 const MPN = ['IN1', 'IN2', 'IN3', 'EN', 'GND'];
@@ -118,7 +118,8 @@ MINIS.forEach(([x, y, z], k) => {
 const EXT = { E_J1: [[40, -150, 40], 'moteur J1 (base)'], E_J2: [[150, -80, 55], 'moteur J2 (épaule)'], E_J3: [[150, -45, 70], 'moteur J3 (coude)'],
   E_PINCE: [[150, 105, 30], 'moteur 2804 (pince)'], E_J5: [[150, -115, 30], 'moteur 2805 (J5)'], E_J4: [[-10, -125, 30], 'moteur 2805 (J4)'],
   E_ALIM: [[180, 0, 40], 'alimentation 12 V'], E_ALIMG: [[180, 6, 40], 'alim 12 V · GND'], E_USB: [[110, -110, 30], 'PC ou chargeur USB'],
-  E_AS: [[60, 75, 85], 'AS5048A (pince)'], E_TAC: [[95, 80, 90], 'capteur tactile SEN0705'] };
+  E_AS: [[60, 75, 85], 'AS5048A pince'], E_AS5: [[38, 75, 85], 'AS5048A J5'], E_AS4: [[16, 75, 85], 'AS5048A J4'],
+  E_TAC: [[95, 80, 90], 'capteur tactile doigt 1'], E_TAC2: [[118, 80, 90], 'capteur tactile doigt 2'] };
 for (const [k, [p, n]] of Object.entries(EXT)) pin(k, p, 'externe', n);
 
 // ================================================================== etapes
@@ -148,11 +149,16 @@ const ETAPES = [
   { t: 'Alimentations', x: '<em>12 V</em> sur le bornier du shield et sur le VIN des Mini 1 et 2 ; le Mini 3 prend son 12 V sur <em>VMOT de l\'emplacement A</em>. GND commun. La FPB s\'alimente par sa <em>micro-USB</em> : sans elle, rien ne tourne.', cam: 'ens',
     w: [W('E_ALIM', 'S_P12', C12), W('E_ALIMG', 'S_M12', CG), W('E_ALIM', 'M0_VIN', C12), W('E_ALIM', 'M1_VIN', C12), W('A_VMOT', 'M2_VIN', C12),
         W('E_ALIMG', 'M0_VG', CG), W('E_ALIMG', 'M1_VG', CG), W('A_GND1', 'M2_VG', CG), W('E_USB', 'USB', '#5A6270')] },
-  { t: 'AS5048A de la pince', x: 'Un seul fil de signal : <em>PWM → Hold (A1)</em>. Les broches <em>3V3 et 5V</em> de la carte AS5048A vont toutes les deux sur la broche marquée <em>« 5V »</em> du connecteur bleu (3,3 V après la modif). Rien sur CSn, CLK, MOSI, MISO ; Resume (A2) reste libre.', cam: 'es',
-    w: [W('S_Hold', 'E_AS', CA, 'PWM'), W('S_5V', 'E_AS', C33, '3V3 + 5V'), W('SG_Hold', 'E_AS', CG, 'GND')] },
-  { t: 'Capteur tactile', x: 'D11 = <em>Z+</em> vers le RX du capteur, D12 = <em>SpnEn</em> depuis son TX. Variante : <em>Pmod1-2</em> (= D11) et <em>Pmod1-3</em> (= D12), même firmware.', cam: 'es',
+  { t: '3 AS5048A (pince, J5, J4)', x: 'Un seul fil de signal par capteur : pince → <em>Hold (A1)</em>, J5 → <em>Resume (A2)</em>, J4 → <em>CoolEn (A3)</em>. Sur chaque carte AS5048A, les broches <em>3V3 et 5V</em> vont toutes les deux sur la broche marquée <em>« 5V »</em> du connecteur bleu (3,3 V après la modif). Rien sur CSn, CLK, MOSI, MISO.', cam: 'es',
+    w: [W('S_Hold', 'E_AS', CA, 'PWM'), W('S_Resume', 'E_AS5', CA, 'PWM'), W('S_CoolEn', 'E_AS4', CA, 'PWM'),
+        W('S_5V', 'E_AS', C33, '3V3 + 5V'), W('S_5V', 'E_AS5', C33), W('S_5V', 'E_AS4', C33),
+        W('SG_Hold', 'E_AS', CG, 'GND'), W('SG_Resume', 'E_AS5', CG), W('SG_CoolEn', 'E_AS4', CG)] },
+  { t: 'Capteur tactile doigt 1', x: 'D11 = <em>Z+</em> vers le RX du capteur, D12 = <em>SpnEn</em> depuis son TX (115200 bauds). Variante : <em>Pmod1-2</em> (= D11) et <em>Pmod1-3</em> (= D12), même firmware.', cam: 'es',
     w: [W('S_Zp', 'E_TAC', CT, 'RX'), W('E_TAC', 'S_SpnEn', CT), W('SG_Zp', 'E_TAC', CG, 'GND')],
-    att: 'Alimente le capteur selon sa notice. Le « 5V » du shield ne sort plus que 3,3 V après la modif.' },
+    att: 'Mesure d\'abord le TX du capteur au repos : ~3,3 V attendu. Alimente le capteur selon sa notice : le « 5V » du shield ne sort plus que 3,3 V après la modif.' },
+  { t: 'Capteur tactile doigt 2', x: 'Il passe par une UART logicielle à 9600 bauds : <em>Pmod1-7</em> vers le RX du capteur, <em>Pmod1-8</em> depuis son TX, GND sur <em>Pmod1-5</em>. Avant, passe ce capteur à 9600 bauds une seule fois avec <em>config_tactile2_9600</em> (branché provisoirement sur D11 / D12).', cam: 'ens',
+    w: [W('P1_7', 'E_TAC2', '#22D3EE', 'RX'), W('E_TAC2', 'P1_8', '#22D3EE'), W('P1_5', 'E_TAC2', CG, 'GND')],
+    att: 'Même contrôle du TX au repos (~3,3 V) : P005 ne supporte pas le 5 V.' },
   { t: 'Port série : rien à brancher', x: 'La <em>micro-USB</em> fait tout : alimentation de la FPB, programmation et port série de l\'appli (J-Link, relié en interne à D0/D1). <em>Ne branche rien sur RX/TX (D0/D1)</em> du connecteur bleu ni sur Pmod2-2 et 2-3.', cam: 'bleu',
     w: [], pins: ['S_RX', 'S_TX', 'USB'] },
   { t: 'Mise sous tension', x: 'Micro-USB branchée, puis 12 V : <em>LED1 clignote</em> = programme en marche, <em>LED2 éteinte</em> = les 9 PWM sont OK, les pas-à-pas deviennent durs à la main. Dans l\'appli, envoie un ordre : le bras bouge.', cam: 'ens', w: [] }

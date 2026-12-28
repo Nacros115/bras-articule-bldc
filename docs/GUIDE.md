@@ -14,8 +14,8 @@ l'appli de pilotage, les programmes de test et le dépannage.
 | Renesas **FPB-RA6T3** | carte de commande (Cortex-M33, 200 MHz), alimentée et programmée par sa micro-USB |
 | **Shield CNC V3** + 3 × **TMC2209** | pas-à-pas J1 (emplacement Z), J2 (X), J3 (Y) ; emplacement A vide |
 | 3 × **SimpleFOC Mini v2** (DRV8316) | Mini 1 = pince (2804), Mini 2 = J5 (2805), Mini 3 = J4 (2805) |
-| **AS5048A** | capteur d'angle de la pince (boucle fermée), lu par sa sortie PWM |
-| **DFRobot SEN0705** | capteur tactile 4 × 8 de la pince |
+| 3 × **AS5048A** | capteurs d'angle de la pince, de J4 et de J5 (boucle fermée), lus par leur sortie PWM |
+| 2 × **DFRobot SEN0705** | capteurs tactiles 4 × 8, un par doigt de la pince |
 | Alimentation **12 V** (≥ 5 A) | moteurs ; la FPB, elle, s'alimente par la micro-USB |
 
 Plaque électronique : `cad/out/stl/support_electronique_plaque_FPB_3xMini.stl` (FPB + 3 Mini).
@@ -84,8 +84,12 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 | Autre | Broches |
 |---|---|
 | Pas-à-pas | J1 → **Z**, J2 → **X**, J3 → **Y** (tableau `EMPL` dans le firmware) ; cavaliers M0 + M1 = 1/16 |
-| AS5048A (pince) | **PWM → Hold** (A1) ; broches **3V3 et 5V** de la carte AS5048A → 3,3 V ; GND. Rien sur CSn / CLK / MOSI / MISO, Resume (A2) reste libre |
-| Capteur tactile | **Z+** (D11) → RX du capteur, **SpnEn** (D12) ← TX du capteur (ou Pmod1-2 / Pmod1-3) |
+| AS5048A pince | **PWM → Hold** (A1) |
+| AS5048A J5 | **PWM → Resume** (A2) |
+| AS5048A J4 | **PWM → CoolEn** (A3) |
+| les 3 AS5048A | broches **3V3 et 5V** de chaque carte → 3,3 V ; GND. Rien sur CSn / CLK / MOSI / MISO |
+| Tactile doigt 1 | **Z+** (D11) → RX du capteur, **SpnEn** (D12) ← TX du capteur (ou Pmod1-2 / Pmod1-3) ; 115200 bauds |
+| Tactile doigt 2 | **Pmod1-7** → RX du capteur, **Pmod1-8** ← TX du capteur ; UART logicielle à **9600 bauds** (régler le capteur une fois avec `config_tactile2_9600`) |
 | Port série | rien à câbler : la micro-USB (J-Link) fait aussi port série |
 
 **Points importants**
@@ -93,6 +97,7 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 - Connecteur **Pmod2 vu de face** : rangée du haut `6 5 4 3 2 1`, rangée du bas `12 11 10 9 8 7` (broche 1 en haut à droite).
 - **J3** : rangée de trous non équipée, chaque trou porte le nom de son port (« P212 », « P213 ») ; y souder 2 broches.
 - Toujours **couper le 12 V** avant de brancher ou débrancher un driver ou un moteur.
+- Capteurs tactiles : avant de brancher, mesurer leur **TX au repos** : il doit être à ~3,3 V. S'il est à 5 V, mettre un pont diviseur (1 kΩ série + 2 kΩ vers GND) : les broches de la FPB ne supportent pas toutes le 5 V.
 
 ---
 
@@ -111,7 +116,9 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 | `RAPPORT_STEP`, `RAPPORT_POIGNET` | rapports de réduction |
 | `MINI1_PINS` … `MINI3_PINS` | broches PWM des 3 Mini |
 | `V_ALIM`, `PP_PINCE`, `PP_2805` | tension d'alimentation, paires de pôles |
-| `AVEC_TACTILE` | 0 pour compiler sans le capteur tactile |
+| `AVEC_TACTILE` | 0 pour compiler sans les capteurs tactiles |
+| `ENC_PINCE`, `ENC_J5`, `ENC_J4` | broches PWM des 3 AS5048A |
+| `TAC2_TX`, `TAC2_RX`, `TAC2_BAUD` | UART logicielle du capteur tactile du doigt 2 |
 
 **Commandes série** (115200 bauds, une par ligne, utilisées par l'appli) :
 
@@ -121,7 +128,7 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 | `J1 30` … `J5 -45` | consigne d'un axe en degrés |
 | `G 50` | pince à 50 % (0 = fermée, 100 = ouverte) |
 | `V 60` | vitesse en % |
-| `MODE O` / `MODE C` | boucle ouverte / boucle fermée (pince avec AS5048A) |
+| `MODE O` / `MODE C` | boucle ouverte / boucle fermée (pince, J4 et J5 avec leur AS5048A ; chaque axe se calibre en faisant un petit mouvement) |
 | `STOP`, `ZERO` | arrêt / pose actuelle = 0 |
 | `U 5` | tension des BLDC en volts |
 | `DIAG` | tensions fixes sur les IN des 3 Mini (IN1 0,66 V, IN2 1,65 V, IN3 2,64 V) |
@@ -162,7 +169,8 @@ de la CAO, le régénérer avec `python3 cad/export_modele_appli.py`.
 | `test_pwm_pince` | Mini 1 seul (pince) |
 | `test_pwm_mini3` | Mini 3 seul (J4) |
 | `test_pwm_3mini` | les 3 Mini en même temps (même partage des timers que le firmware complet) |
-| `test_as5048a_pwm` | l'AS5048A de la pince (PWM sur Hold / A1), sans moteur : l'angle doit suivre l'arbre tourné à la main, trame ≈ 1 kHz |
+| `test_as5048a_pwm` | les 3 AS5048A (A1, A2, A3), sans moteur : chaque angle doit suivre l'arbre tourné à la main, trame ≈ 1 kHz |
+| `config_tactile2_9600` | à faire **une fois** : passe le capteur tactile du doigt 2 à 9600 bauds (branché temporairement sur D11 / D12) |
 
 Moniteur série à 115200. Au démarrage, 5 s de **tensions fixes** à mesurer sur les IN (0,66 / 1,65 / 2,64 V),
 puis les moteurs tournent lentement. Touches : `f` = tensions fixes, `t` = rotation, `1` `2` `3` = un seul Mini
@@ -181,7 +189,8 @@ puis les moteurs tournent lentement. Touches : `f` = tensions fixes, `t` = rotat
 | Un BLDC force sans tourner | une phase manque : `DIAG` (touche D) et mesurer les 3 IN, celle qui est fausse est le fil en cause |
 | IN à ~0,5 V fixe | le fil n'est pas sur la bonne broche (rangée GND des End stops, mauvaise broche Pmod) |
 | LED2 allumée | une sortie PWM refusée : voir les messages dans l'appli |
-| « AS5048A pince absent » | pas de PWM sur Hold (A1) : fil, 3V3 / 5V de la carte AS5048A, GND ; vérifier avec `test_as5048a_pwm` |
+| « AS5048A … absent » | pas de PWM sur sa broche (A1 / A2 / A3) : fil, 3V3 / 5V de la carte AS5048A, GND ; vérifier avec `test_as5048a_pwm` |
+| « Tactile doigt 2 absent » | capteur pas encore passé à 9600 (`config_tactile2_9600`), ou TX / RX inversés sur Pmod1-7 / Pmod1-8 |
 | Angle de la pince qui saute | aimant trop loin ou trop près (viser 0,5–2 mm), ou aimant décentré |
 
 ---

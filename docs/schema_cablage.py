@@ -41,10 +41,12 @@ ax.text(FX + FW / 2, FY + 82.5, "shield CNC V3 (rouge) enfiché sur la FPB", col
 # broches cote gauche (alim, serie, pas-a-pas)
 gauche = [("VIN 12 V (bornier shield)", 112, C12), ("GND", 108.5, CGND),
           ("D2 / D5  → X  (J2)", 80, CSIG), ("D3 / D6  → Y  (J3)", 76, CSIG), ("D4 / D7  → Z  (J1)", 72, CSIG), ("D8 → EN (actif bas)", 68, CSIG),
-          ("A1 (HOLD) ← PWM AS5048A", 62, "#FF7EB6"), ("A2 (RESUME) : libre", 58.5, GRIS),
-          ("D0  RX  ← TX adaptateur", 44, CSIG), ("D1  TX  → RX adaptateur", 40.5, CSIG),
-          ("D11 TX (Z-limit) → RX tactile", 33, "#6EE7F9"), ("D12 RX (spindle) ← TX tactile", 29.5, "#6EE7F9"),
-          ("5 V / GND", 25, C5)]
+          ("A1 (HOLD) ← PWM AS5048A pince", 62, "#FF7EB6"), ("A2 (RESUME) ← PWM AS5048A J5", 58.5, "#FF7EB6"),
+          ("A3 (COOLEN) ← PWM AS5048A J4", 55, "#FF7EB6"),
+          ("D0  RX  ← J-Link", 44, CSIG), ("D1  TX  → J-Link", 40.5, CSIG),
+          ("D11 TX (Z-limit) → RX tactile 1", 35, "#6EE7F9"), ("D12 RX (SpnEn) ← TX tactile 1", 32, "#6EE7F9"),
+          ("Pmod1-7 → RX tactile 2 (9600)", 28.5, "#22D3EE"), ("Pmod1-8 ← TX tactile 2 (9600)", 25.5, "#22D3EE"),
+          ("5 V / GND", 22, C5)]
 for nom, y, c in gauche: borne(FX, y, nom, "d", c)
 # broches cote droit (PWM des Mini)
 droite = [("D9  (X-limit)", 112, CM[0]), ("D10 (Y-limit)", 108.5, CM[0]), ("Pmod2 broche 1  (P103)", 105, CM[0]),
@@ -52,8 +54,8 @@ droite = [("D9  (X-limit)", 112, CM[0]), ("D10 (Y-limit)", 108.5, CM[0]), ("Pmod
           ("Pmod2 broche 4  (P102)", 46, CM[2]), ("J3 broche 10  (P212)", 42.5, CM[2]), ("Pmod2 broche 7  (P205)", 39, CM[2]),
           ("3V3", 30, C33), ("GND", 26.5, CGND)]
 for nom, y, c in droite: borne(FX + FW, y, nom, "g", c)
-ax.text(FX + FW / 2, FY + 47, "micro-USB : alimentation + programmation\n+ port série de l'appli (J-Link → D0/D1)\nshield : broche 5V pliée → 3V3 FPB", ha="center", color=GRIS, fontsize=9.5)
-ax.text(FX + FW - 2, FY + 33, "D9 D10 D11 D12 A1 A2 : prendre le\nsignal sur les connecteurs du shield\n(X-, Y-, Z-limit, SpnEn, Hold, Resume)",
+ax.text(FX + FW - 2, FY + 47.5, "micro-USB : alimentation + programmation\n+ port série de l'appli (J-Link → D0/D1)\nshield : broche 5V pliée → 3V3 FPB", ha="right", va="center", color=GRIS, fontsize=9.5)
+ax.text(FX + FW - 2, FY + 33, "D9 D10 D11 D12 A1 A2 A3 : prendre le\nsignal sur les connecteurs du shield\n(X-, Y-, Z-limit, SpnEn, Hold, Resume, CoolEn)",
         ha="right", va="center", color=GRIS, fontsize=8.8)
 
 # ------------------------------------------------------------------ alim 12 V
@@ -71,23 +73,26 @@ for i, (ax_, j, mot) in enumerate((("X", "J2 épaule", "NEMA17 42×40"), ("Y", "
 ax.text(20, 64.5, "cavaliers MS1 + MS2 posés = 1/16\nVref ≈ 1,1 V (42×23) / 1,4 V (42×40)", color=C33, fontsize=8.8, ha="center", va="center")
 fil([(37, 80), (FX, 80)], CSIG, 1.4, ":"); fil([(37, 76), (FX, 76)], CSIG, 1.4, ":"); fil([(37, 72), (FX, 72)], CSIG, 1.4, ":")
 
-# ------------------------------------------------------------------ AS5600
-boite(3, 50, 30, 10, "AS5048A (pince)", "sortie PWM · aimant du 2804", col="#FF7EB6")
-borne(33, 55.5, "PWM", "g", "#FF7EB6")
-fil([(33, 55.5), (50, 55.5), (50, 62), (FX, 62)], "#FF7EB6")
-ax.text(18, 48, "3V3 + 5V → 3,3 V · GND", color=GRIS, fontsize=9, ha="center")
+# ------------------------------------------------------------------ 3 x AS5048A
+CA = "#FF7EB6"
+boite(3, 45.5, 30, 15, "3 × AS5048A (PWM)", "3V3 + 5V → 3,3 V · GND", col=CA)
+for (nom, y, ym, xv) in (("PWM pince", 52, 62, 44), ("PWM J5", 49.5, 58.5, 47), ("PWM J4", 47, 55, 50)):
+    borne(33, y, nom, "g", CA); fil([(33, y), (xv, y), (xv, ym), (FX, ym)], CA)
 
-# ------------------------------------------------------------------ adaptateur USB-serie
-boite(3, 34, 30, 11, "J-Link (micro-USB)", "port série de l'appli, interne", col=CSIG)
-borne(33, 41.5, "TX", "g", CSIG); borne(33, 38.5, "RX", "g", CSIG)
-fil([(33, 41.5), (50, 41.5), (50, 44), (FX, 44)], CSIG); fil([(33, 38.5), (53, 38.5), (53, 40.5), (FX, 40.5)], CSIG)
-ax.text(18, 32, "rien à câbler sur D0/D1 · 115200 bauds", color=GRIS, fontsize=9, ha="center")
+# ------------------------------------------------------------------ J-Link
+boite(3, 33, 30, 10.5, "J-Link (micro-USB)", "port série de l'appli, interne", col=CSIG)
+borne(33, 39.5, "TX", "g", CSIG); borne(33, 36.5, "RX", "g", CSIG)
+fil([(33, 39.5), (56, 39.5), (56, 44), (FX, 44)], CSIG); fil([(33, 36.5), (59, 36.5), (59, 40.5), (FX, 40.5)], CSIG)
+ax.text(18, 31, "rien à câbler sur D0/D1 · 115200 bauds", color=GRIS, fontsize=9, ha="center")
 
-# ------------------------------------------------------------------ capteur tactile
-boite(3, 14, 30, 14, "Capteur tactile SEN0705", "4 × 8, UART Modbus", col="#6EE7F9")
-borne(33, 24, "RX", "g", "#6EE7F9"); borne(33, 21, "TX", "g", "#6EE7F9"); borne(33, 18, "5 V / GND", "g", C5)
-fil([(33, 24), (48, 24), (48, 33), (FX, 33)], "#6EE7F9"); fil([(33, 21), (51, 21), (51, 29.5), (FX, 29.5)], "#6EE7F9")
-fil([(33, 18), (60, 18), (60, 25), (FX, 25)], C5)
+# ------------------------------------------------------------------ 2 capteurs tactiles
+CT1, CT2 = "#6EE7F9", "#22D3EE"
+boite(3, 8, 30, 21, "2 × tactile SEN0705", "un par doigt · UART Modbus", col=CT1)
+borne(33, 21.5, "RX doigt 1", "g", CT1); borne(33, 19, "TX doigt 1", "g", CT1)
+borne(33, 15.5, "RX doigt 2", "g", CT2); borne(33, 13, "TX doigt 2", "g", CT2); borne(33, 10, "5 V / GND", "g", C5)
+fil([(33, 21.5), (48, 21.5), (48, 35), (FX, 35)], CT1); fil([(33, 19), (51, 19), (51, 32), (FX, 32)], CT1)
+fil([(33, 15.5), (62, 15.5), (62, 28.5), (FX, 28.5)], CT2); fil([(33, 13), (65, 13), (65, 25.5), (FX, 25.5)], CT2)
+fil([(33, 10), (68, 10), (68, 22), (FX, 22)], C5)
 
 # ------------------------------------------------------------------ 3 SimpleFOC Mini v2
 minis = [("SimpleFOC Mini n°1 → pince", "moteur 2804 (11 paires de pôles)", 100, [112, 108.5, 105]),
@@ -122,7 +127,7 @@ notes = ["• La FPB s'alimente par sa micro-USB : le 12 V ne va qu'aux moteurs.
          "• EN des 3 Mini → 3V3 de la FPB (D8 est pris par le shield).",
          "• Une phase du moteur par borne M1 / M2 / M3 : l'ordre importe peu (si le sens est inversé, croiser 2 fils ou changer le sens dans le firmware).",
          "• J3 : rangée de trous « breakout » le long de la FPB (non équipée) : souder 2 broches sur J3-9 et J3-10.",
-         "• Au démarrage le moniteur série doit afficher « PWM OK » pour la pince, Mini 2 et Mini 3."]
+         "• Au démarrage : « PWM OK » pour les 3 Mini, « OK » pour les 3 AS5048A et les 2 tactiles (doigt 2 réglé à 9600 bauds avec config_tactile2_9600)."]
 for i, n in enumerate(notes): ax.text(72, 12 - i * 2.6, n, color=GRIS, fontsize=10, va="center")
 leg = [(C12, "+12 V"), (CGND, "GND"), (C33, "3V3"), (C5, "5 V"), (CM[0], "PWM Mini 1"), (CM[1], "PWM Mini 2"), (CM[2], "PWM Mini 3"), (CSIG, "signaux")]
 for i, (c, t) in enumerate(leg):

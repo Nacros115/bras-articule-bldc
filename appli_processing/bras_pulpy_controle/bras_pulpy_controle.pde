@@ -9,7 +9,7 @@
     Plein = position renvoyee par le bras ; bleu transparent = consigne en cours ; trait bleu = trajet de la pince.
     Clic-glisse dans la vue = tourner (le bras suit la souris), molette = zoom, double-clic = vue par defaut.
     Clic droit sur le nom d'un curseur J1..J5 = inverser le sens de cet axe dans la vue (memorise).
-  - Capteur tactile de la pince (DFRobot SEN0705, 4 x 8) en carte de chaleur.
+  - Les 2 capteurs tactiles de la pince (DFRobot SEN0705, 4 x 8, un par doigt) en cartes de chaleur.
   Aucune bibliotheque externe : seulement processing.serial (incluse).
 */
 import processing.serial.*;
@@ -35,8 +35,8 @@ float[] consigne = { 0, 0, 0, 0, 0, 100 };
 float[] mesure = { 0, 0, 0, 0, 0, 100 };
 float vitesse = 50;
 char modeDemande = 'O', modeBras = '?';
-boolean bouge = false, clPince = false;
-int[] tactile = new int[32]; int tactileT = -9999;
+boolean bouge = false, clPince = false, clJ5 = false, clJ4 = false;
+int[][] tactile = new int[2][32]; int[] tactileT = { -9999, -9999 };   // doigt 1, doigt 2
 int dernierEnvoi = 0; boolean[] aEnvoyer = new boolean[6]; boolean vitesseAEnvoyer = false;
 
 // vue 3D
@@ -127,10 +127,12 @@ void traiterLigne(String l, Serial s) {
       modeBras = p[1].charAt(0);
       for (int i = 0; i < 5; i++) mesure[i] = float(p[2 + i]);
       mesure[5] = float(p[7]); bouge = p[8].equals("1"); clPince = p[9].equals("1");
+      clJ5 = p[10].equals("1"); clJ4 = p.length >= 12 && p[11].equals("1");
     }
-  } else if (l.startsWith("T,")) {
+  } else if (l.startsWith("T,") || l.startsWith("T2,")) {
+    int d = l.startsWith("T2,") ? 1 : 0;
     String[] p = split(l, ',');
-    if (p.length >= 33) { for (int i = 0; i < 32; i++) tactile[i] = int(p[1 + i]); tactileT = millis(); }
+    if (p.length >= 33) { for (int i = 0; i < 32; i++) tactile[d][i] = int(p[1 + i]); tactileT[d] = millis(); }
   } else if (l.startsWith("M,")) log(l.substring(2));
 }
 
@@ -192,35 +194,42 @@ void panneauDroit() {
   fill(GRIS); text("Mode actif", x0 + 20, 68); fill(modeBras == 'C' ? ACCENT : ORANGE);
   text(modeBras == 'C' ? "BOUCLE FERMEE" : (modeBras == 'O' ? "BOUCLE OUVERTE" : "-"), x0 + 140, 68);
   fill(GRIS); text("Mouvement", x0 + 20, 88); fill(bouge ? ORANGE : VERT); text(bouge ? "en cours" : "a l'arret", x0 + 140, 88);
-  fill(GRIS); text("Capteur pince", x0 + 20, 108); fill(clPince ? VERT : GRIS); text(clPince ? "AS5048A actif" : "non utilise", x0 + 140, 108);
+  fill(GRIS); text("Capteurs AS5048A", x0 + 20, 108);
+  String[] nomsCl = { "pince", "J4", "J5" }; boolean[] etatsCl = { clPince, clJ4, clJ5 };
+  for (int k = 0; k < 3; k++) { fill(etatsCl[k] ? VERT : GRIS); text(nomsCl[k] + (etatsCl[k] ? " ON" : " -"), x0 + 140 + k * 58, 108); }
 
-  // tactile 4 x 8
-  fill(TEXTE); textSize(16); text("Capteur tactile pince", x0 + 20, 150);
-  int cw = 34, ch = 34, gx = x0 + 22, gy = 166;
-  int maxv = 1; for (int v : tactile) maxv = max(maxv, v);
-  long somme = 0;
-  for (int y = 0; y < 4; y++) for (int x = 0; x < 8; x++) {
-    int v = tactile[y * 8 + x]; somme += v;
-    float t = constrain(v / 4095.0, 0, 1);
-    fill(lerpColor(lerpColor(#1E2A38, ACCENT, min(1, t * 2)), ROUGE, max(0, t * 2 - 1)));
-    stroke(BORD); rect(gx + x * cw, gy + y * ch, cw - 3, ch - 3, 4);
-    fill(t > 0.5 ? #000000 : TEXTE); textSize(9); textAlign(CENTER, CENTER);
-    text(v, gx + x * cw + cw / 2 - 1, gy + y * ch + ch / 2 - 1); textAlign(LEFT, BASELINE);
+  // 2 capteurs tactiles 4 x 8 (un par doigt)
+  fill(TEXTE); textSize(16); text("Capteurs tactiles", x0 + 20, 140);
+  int cw = 34, ch = 20, gx = x0 + 22;
+  long[] somme = { 0, 0 };
+  for (int d = 0; d < 2; d++) {
+    int gy = 162 + d * 112;
+    boolean frais = millis() - tactileT[d] < 1500;
+    int maxv = 1; for (int v : tactile[d]) maxv = max(maxv, v);
+    for (int v : tactile[d]) somme[d] += v;
+    textSize(11); fill(GRIS);
+    text("Doigt " + (d + 1) + (frais ? "   somme " + somme[d] + "   max " + maxv : "   pas de donnees"), x0 + 20, gy - 4);
+    for (int y = 0; y < 4; y++) for (int x = 0; x < 8; x++) {
+      int v = tactile[d][y * 8 + x];
+      float t = constrain(v / 4095.0, 0, 1);
+      fill(lerpColor(lerpColor(#1E2A38, ACCENT, min(1, t * 2)), ROUGE, max(0, t * 2 - 1)));
+      stroke(BORD); rect(gx + x * cw, gy + y * ch, cw - 3, ch - 3, 3);
+      fill(t > 0.5 ? #000000 : TEXTE); textSize(8); textAlign(CENTER, CENTER);
+      text(v, gx + x * cw + cw / 2 - 1, gy + y * ch + ch / 2 - 1); textAlign(LEFT, BASELINE);
+    }
   }
-  textSize(12); fill(GRIS);
-  boolean frais = millis() - tactileT < 1500;
-  text(frais ? "Somme : " + somme + "   max : " + maxv : "pas de donnees (le capteur est lu quand rien ne bouge)", x0 + 20, gy + 4 * ch + 20);
-  // barre "prise"
-  float prise = constrain(somme / 20000.0, 0, 1);
-  fill(BORD); noStroke(); rect(x0 + 20, gy + 4 * ch + 30, 290, 10, 5);
-  fill(prise > 0.6 ? ROUGE : VERT); rect(x0 + 20, gy + 4 * ch + 30, 290 * prise, 10, 5);
+  // barre "prise" : il faut que les 2 doigts appuient
+  float prise = constrain(min(somme[0], somme[1]) / 10000.0, 0, 1);
+  textSize(11); fill(GRIS); text("Prise (doigt le moins charge)", x0 + 20, 386);
+  fill(BORD); noStroke(); rect(x0 + 20, 392, 290, 10, 5);
+  fill(prise > 0.6 ? ROUGE : VERT); rect(x0 + 20, 392, 290 * prise, 10, 5);
 
   // positions
-  fill(TEXTE); textSize(16); text("Positions mesurees", x0 + 20, 380);
+  fill(TEXTE); textSize(16); text("Positions mesurees", x0 + 20, 428);
   textSize(12);
   for (int i = 0; i < 6; i++) {
-    fill(GRIS); text(NOMS[i], x0 + 20, 405 + i * 20);
-    fill(TEXTE); text(nf(mesure[i], 0, 1) + (i < 5 ? " deg" : " %"), x0 + 160, 405 + i * 20);
+    fill(GRIS); text(NOMS[i], x0 + 20, 448 + i * 15);
+    fill(TEXTE); text(nf(mesure[i], 0, 1) + (i < 5 ? " deg" : " %"), x0 + 160, 448 + i * 15);
   }
   // journal
   fill(TEXTE); textSize(16); text("Messages du bras", x0 + 20, 545);
