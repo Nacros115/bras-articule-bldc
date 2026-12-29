@@ -75,7 +75,7 @@ DFRobot SEN0705.
 - [Tutoriel de montage](#tutoriel-de-montage)
 - [Premiers essais sur le vrai bras (29/12)](#premiers-essais-sur-le-vrai-bras-2912)
 - [FlyCat 5010, ESC PULPY G40A et banc de test boucle fermée](#flycat-5010-esc-pulpy-g40a-et-banc-de-test-boucle-fermée)
-- [Améliorations prévues](#améliorations-prévues)
+- [Améliorations prévues](#améliorations-prévues) · [Amélioration 1, expérimentale](experimental/amelioration_1/README.md)
 - [Ce qui est vérifié, ce qui ne l'est pas](#ce-qui-est-vérifié-ce-qui-ne-lest-pas)
 
 ## Le robot
@@ -108,6 +108,7 @@ couronne fixe de 48 dents : 5:1 par étage. Bras 100 mm + 100 mm, axe d'épaule 
 | `firmware_arduino/bras3axes_simplefoc/` | version Arduino / SimpleFOC (ESP32-S3) |
 | `firmware_arduino/capteurs_tactiles_dfrobot/` | lecture des 2 capteurs tactiles (librairie DFRobot_TactileSensor) |
 | `processing/interface_tactile/` | interface PC Processing : cartes de pression 4×8, forces, historique |
+| `experimental/` | améliorations en cours d'étude, pas encore validées sur le vrai bras |
 | `test/` | simulation PC du firmware (`make sim`, `make sim6`, `make pince`) |
 | `docs/` | images du tutoriel, animation, schéma de câblage |
 
@@ -1088,6 +1089,9 @@ mais le but est un câblage **invisible** :
 2. **PCB dédiée** : une seule carte à la place de l'empilage FPB + shield CNC + 3 SimpleFOC Mini et de ses fils volants, avec de
    vrais connecteurs. Le [shield PULPY v1.0](hardware/pulpy_arm_shield/README.md) est un point de départ ; il ne porte pas
    encore les drivers des BLDC.
+
+**Première étape, expérimentale : [amélioration 1](experimental/amelioration_1/README.md)** : base J1 creuse avec slip ring, changeur
+d'outil pour remplacer la pince par une autre main, pince v2 à crémaillères. Dessinée et simulée, pas encore imprimée.
 
 Tout cela demande du temps : nouvelle CAO, nouvelles impressions, conception, fabrication et essais de la carte. Ces
 améliorations sont donc prévues pour une prochaine version.
