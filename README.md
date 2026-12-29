@@ -69,11 +69,13 @@ DFRobot SEN0705.
 - [Le robot](#le-robot)
 - [Contenu du dépôt](#contenu-du-dépôt)
 - [Électronique et câblage](#électronique-et-câblage)
+- [Liste du matériel (BOM)](#liste-du-matériel-bom) : toutes les pièces avec les liens, et le [fichier Excel](docs/BOM_bras_PULPY.xlsx)
 - [Firmware](#firmware)
 - [Capteurs tactiles + interface Processing](#capteurs-tactiles--interface-processing)
 - [Tutoriel de montage](#tutoriel-de-montage)
 - [Premiers essais sur le vrai bras (29/12)](#premiers-essais-sur-le-vrai-bras-2912)
 - [FlyCat 5010, ESC PULPY G40A et banc de test boucle fermée](#flycat-5010-esc-pulpy-g40a-et-banc-de-test-boucle-fermée)
+- [Améliorations prévues](#améliorations-prévues)
 - [Ce qui est vérifié, ce qui ne l'est pas](#ce-qui-est-vérifié-ce-qui-ne-lest-pas)
 
 ## Le robot
@@ -140,6 +142,102 @@ couronne fixe de 48 dents : 5:1 par étage. Bras 100 mm + 100 mm, axe d'épaule 
   U / R : le firmware démarre à **`U_LIMIT` = 1 V** sur ces deux axes. Mesurez la résistance entre deux fils
   (R_phase = R / 2) et ne montez pas au-delà de I_max_driver × R_phase (commande `ulim n volts` de la console).
 - Brochage détaillé : `firmware_ra6t3/FSP_CONFIG.md`. Le schéma se régénère avec `python3 docs/schema_cablage.py`.
+
+## Liste du matériel (BOM)
+
+**[Télécharger la BOM Excel](docs/BOM_bras_PULPY.xlsx)** : elle concerne uniquement la **dernière version** du robot
+(J1 à J3 en NEMA 17 + TMC2209, J4 et J5 en 2805, pince en 2804, carte FPB-RA6T3). Elle contient aussi les quantités
+conseillées à l'achat, les remarques et la liste des pièces à imprimer.
+
+✔ = fiche d'un produit. Les autres liens ouvrent une recherche : comparez les cotes avant de commander.
+Les prix et les stocks changent, ils ne sont pas indiqués.
+
+<!-- BOM:debut -->
+
+**Moteurs**
+
+| Pièce | Référence / cotes | Qté | Où | Liens |
+|---|---|---|---|---|
+| Moteur pas à pas NEMA 17 pancake | iMetrx 42×23, 13 N·cm, 1 A, arbre Ø5 en D | 2 | J1 (base), J3 (coude) | [Amazon](https://www.amazon.fr/iMetrx-Moteurs-dimprimante-3D-Nema/dp/B0CCF663Z1) ✔ · [AliExpress](https://fr.aliexpress.com/w/wholesale-nema-17-42x23-17HS4023.html) |
+| Moteur pas à pas NEMA 17 | STEPPERONLINE 42×42×39, 42 N·cm, 1,5 A | 1 | J2 (épaule) | [Amazon](https://www.amazon.fr/STEPPERONLINE-bipolaire-connecteur-imprimante-fraiseuse/dp/B0B38GX54H) ✔ · [AliExpress](https://fr.aliexpress.com/w/wholesale-stepperonline-nema-17-42x42x39-1.5A.html) |
+| Moteur gimbal 2805 140 KV | Ø34,2 × 14,2, arbre creux Ø5,4 | 2 | J4, J5 (poignet) | [Amazon](https://www.amazon.fr/s?k=moteur+gimbal+brushless+2805+140KV) · [AliExpress](https://fr.aliexpress.com/w/wholesale-2805-140kv-brushless-gimbal-motor.html) |
+| Kit moteur gimbal 2804 + AS5600 | Ø34,5 × 15, aimant déjà monté | 1 | Pince | [Amazon](https://www.amazon.fr/s?k=2804+gimbal+motor+AS5600+SimpleFOC) · [AliExpress](https://fr.aliexpress.com/w/wholesale-2804-outer-rotor-BLDC-motor-kit-with-AS5600.html) |
+
+**Électronique**
+
+| Pièce | Référence / cotes | Qté | Où | Liens |
+|---|---|---|---|---|
+| Carte Renesas FPB-RA6T3 | RTK7FPA6T3S00001BE | 1 | Commande | [DigiKey](https://www.digikey.be/en/products/detail/renesas-electronics-corporation/RTK7FPA6T3S00001BE/26848567) |
+| Shield CNC V3 | Format Arduino UNO, 4 emplacements StepStick | 1 | Sur la FPB | [Amazon](https://www.amazon.fr/s?k=CNC+Shield+V3) · [AliExpress](https://fr.aliexpress.com/w/wholesale-cnc-shield-v3.html) |
+| Driver TMC2209 | BIGTREETECH V1.3, format StepStick, avec dissipateur | 3 | J1, J2, J3 | [Amazon](https://www.amazon.fr/s?k=BIGTREETECH+TMC2209+V1.3) · [AliExpress](https://fr.aliexpress.com/w/wholesale-bigtreetech-tmc2209-v1.3.html) |
+| SimpleFOC Mini v2 | DRV8316, 24 × 25 mm | 3 | Pince, J5, J4 | [Amazon](https://www.amazon.fr/s?k=SimpleFOC+Mini+DRV8316) · [AliExpress](https://fr.aliexpress.com/w/wholesale-simplefoc-mini-v2-drv8316.html) · [Doc](https://docs.simplefoc.com/simplefocmini) |
+| Capteur magnétique AS5048A | Carte ronde, sortie PWM | 3 | Pince, J4, J5 | [Amazon](https://www.amazon.fr/s?k=AS5048A+encodeur+magn%C3%A9tique) · [AliExpress](https://www.aliexpress.com/i/32963790982.html) ✔ |
+| Aimant diamétral Ø6 × 4 | Aimantation diamétrale (pas axiale) | 2 | J4, J5 | [Amazon](https://www.amazon.fr/s?k=aimant+diam%C3%A9tral+6x4+mm+encodeur) · [AliExpress](https://fr.aliexpress.com/w/wholesale-diametrically-magnetized-magnet-6x4.html) |
+| Capteur tactile DFRobot SEN0705 | Matrice 4 × 8, UART | 2 | Doigts de la pince | [Amazon](https://www.amazon.fr/s?k=DFRobot+SEN0705) · [AliExpress](https://fr.aliexpress.com/w/wholesale-DFRobot-SEN0705.html) · [DFRobot](https://www.dfrobot.com/product-3117.html) |
+| Ventilateur 30 × 30 × 10 | 12 V (ou 5 V) | 3 | Carters J1, J2, J3 | [Amazon](https://www.amazon.fr/s?k=ventilateur+30x30x10+12V) · [AliExpress](https://fr.aliexpress.com/w/wholesale-fan-30x30x10-12v.html) |
+| Alimentation 12 V | ≥ 5 A | 1 | Moteurs | [Amazon](https://www.amazon.fr/s?k=alimentation+12V+5A) · [AliExpress](https://fr.aliexpress.com/w/wholesale-12v-5a-power-supply.html) |
+
+**Câblage**
+
+| Pièce | Référence / cotes | Qté | Où | Liens |
+|---|---|---|---|---|
+| Gaine fendue Alex Tech (split sleeving) | Tressée, auto-refermable, noire, 7,7 m | 1 | Tous les faisceaux | [Amazon](https://www.amazon.fr/Gaine-Blackred-Alex-Tech-8inblack25ft/dp/B07FWFB9H6) ✔ · [AliExpress](https://fr.aliexpress.com/w/wholesale-split-braided-cable-sleeve-self-closing.html) |
+| Colliers de serrage 2,5 mm | Largeur 2,5 mm | 20 | Pontets | [Amazon](https://www.amazon.fr/s?k=colliers+de+serrage+2%2C5+mm) · [AliExpress](https://fr.aliexpress.com/w/wholesale-cable-ties-2.5mm.html) |
+| Fil silicone 18 AWG | Rouge + noir, longueur selon l'installation | 1 | 12 V et GND | [Amazon](https://www.amazon.fr/s?k=fil+silicone+18+AWG+rouge+noir) · [AliExpress](https://fr.aliexpress.com/w/wholesale-18-awg-silicone-wire.html) |
+| Fil silicone 24–26 AWG | Assortiment de couleurs | 1 | Signaux, capteurs | [Amazon](https://www.amazon.fr/s?k=fil+silicone+26+AWG+assortiment) · [AliExpress](https://fr.aliexpress.com/w/wholesale-26-awg-silicone-wire-kit.html) |
+| Fils Dupont femelle | Assortiment | 1 | Shield, Pmod, Mini | [Amazon](https://www.amazon.fr/s?k=fils+dupont+femelle+femelle) · [AliExpress](https://fr.aliexpress.com/w/wholesale-dupont-wire-female.html) |
+| Barrette de broches 2,54 mm | À souder sur J3-9 et J3-10 | 1 | FPB-RA6T3 | [Amazon](https://www.amazon.fr/s?k=barrette+broches+2%2C54+mm) · [AliExpress](https://fr.aliexpress.com/w/wholesale-2.54mm-pin-header.html) |
+| Gaine thermorétractable | Assortiment | 1 | Soudures | [Amazon](https://www.amazon.fr/s?k=gaine+thermor%C3%A9tractable+assortiment) · [AliExpress](https://fr.aliexpress.com/w/wholesale-heat-shrink-tube-kit.html) |
+| Câble micro-USB (données) | USB-A vers micro-USB | 1 | FPB vers PC | [Amazon](https://www.amazon.fr/s?k=c%C3%A2ble+micro+USB+donn%C3%A9es) · [AliExpress](https://fr.aliexpress.com/w/wholesale-micro-usb-data-cable.html) |
+
+**Roulements**
+
+| Pièce | Référence / cotes | Qté | Où | Liens |
+|---|---|---|---|---|
+| Roulement 623ZZ | 3 × 10 × 4 | 48 | 2 par satellite (24 satellites) | [Amazon](https://www.amazon.fr/s?k=roulement+623ZZ+3x10x4) · [AliExpress](https://fr.aliexpress.com/w/wholesale-623zz-bearing.html) |
+| Roulement 6806-2RS | 30 × 42 × 7 | 3 | Sortie J1, J2, J3 | [Amazon](https://www.amazon.fr/BAFAFA-roulements-6806-2RS-%C3%A9tanch%C3%A9it%C3%A9-inf%C3%A9rieur/dp/B0D92RF9CL) ✔ · [AliExpress](https://fr.aliexpress.com/w/wholesale-6806-2rs-bearing.html) |
+| Roulement 6805-2RS | 25 × 37 × 7 | 2 | Sortie J4, J5 | [Amazon](https://www.amazon.fr/6806-2RS-Bearings-RUAJOGYNVM-6805-2RS-25x37x7mm/dp/B0DN9G2ML4) ✔ · [AliExpress](https://fr.aliexpress.com/w/wholesale-6805-2rs-bearing.html) |
+
+**Visserie**
+
+| Pièce | Référence / cotes | Qté | Où | Liens |
+|---|---|---|---|---|
+| Insert M3 à chaud | Longueur 4, Ø ext. 5 | 84 | Carters, flasques, brides, pince | [Amazon](https://www.amazon.fr/s?k=insert+filet%C3%A9+M3+x4+x5+laiton) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3-x4-x5-heat-set-insert.html) |
+| Vis M3×16 fraisée | Axes des satellites | 24 | 8 étages × 3 | [Amazon](https://www.amazon.fr/s?k=vis+M3x16+t%C3%AAte+frais%C3%A9e) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x16-countersunk-screw.html) |
+| Vis M3×10 fraisée |  | 4 | Plaque de pince sur J5 | [Amazon](https://www.amazon.fr/s?k=vis+M3x10+t%C3%AAte+frais%C3%A9e) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x10-countersunk-screw.html) |
+| Vis M3×8 CHC |  | 16 | Moteurs NEMA (12), socle de pince (4) | [Amazon](https://www.amazon.fr/s?k=vis+M3x8+CHC) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x8-socket-head-screw.html) |
+| Vis M3×10 CHC |  | 60 | Brides (20), structure (36), fourche (4) | [Amazon](https://www.amazon.fr/s?k=vis+M3x10+CHC) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x10-socket-head-screw.html) |
+| Vis M3×12 CHC |  | 6 | Flasque sur carter, J1 à J3 | [Amazon](https://www.amazon.fr/s?k=vis+M3x12+CHC) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x12-socket-head-screw.html) |
+| Vis M3×30 CHC | Tirants, 1 étage | 12 | J1, J5 | [Amazon](https://www.amazon.fr/s?k=vis+M3x30+CHC) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x30-socket-head-screw.html) |
+| Vis M3×45 CHC | Tirants, 2 étages | 18 | J2, J3, J4 | [Amazon](https://www.amazon.fr/s?k=vis+M3x45+CHC) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x45-socket-head-screw.html) |
+| Vis sans tête M3×6 | Clé de 1,5 | 3 | Solaires NEMA | [Amazon](https://www.amazon.fr/s?k=vis+sans+t%C3%AAte+M3x6) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x6-set-screw.html) |
+| Vis M3×35 | Tête en bas, sert de vis de translation | 1 | Mécanisme de la pince | [Amazon](https://www.amazon.fr/s?k=vis+M3x35+CHC) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x35-socket-head-screw.html) |
+| Écrou M3 |  | 2 | Adaptateur et chariot de la pince | [Amazon](https://www.amazon.fr/s?k=%C3%A9crou+M3) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3-hex-nut.html) |
+| Vis M2,5×8 fraisée |  | 12 | Stators : 2 × 2805, 1 × 2804 | [Amazon](https://www.amazon.fr/s?k=vis+M2.5x8+t%C3%AAte+frais%C3%A9e) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m2.5x8-countersunk-screw.html) |
+| Vis M2,5×5 |  | 4 | Rotor du 2804 | [Amazon](https://www.amazon.fr/s?k=vis+M2.5x5) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m2.5x5-screw.html) |
+| Vis M2×5 |  | 8 | Rotors des 2805 | [Amazon](https://www.amazon.fr/s?k=vis+M2x5) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m2x5-screw.html) |
+| Vis M2×8 |  | 4 | Patins des doigts | [Amazon](https://www.amazon.fr/s?k=vis+M2x8) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m2x8-screw.html) |
+| Vis M2×10 autotaraudeuse |  | 6 | Supports des 3 AS5048A | [Amazon](https://www.amazon.fr/s?k=vis+M2x10+autotaraudeuse) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m2x10-self-tapping-screw.html) |
+| Vis M2×6 autotaraudeuse |  | 12 | 3 SimpleFOC Mini | [Amazon](https://www.amazon.fr/s?k=vis+M2x6+autotaraudeuse) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m2x6-self-tapping-screw.html) |
+| Vis M3×10 autotaraudeuse |  | 4 | Plaque électronique sur le socle | [Amazon](https://www.amazon.fr/s?k=vis+M3x10+autotaraudeuse) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x10-self-tapping-screw.html) |
+| Vis autotaraudeuse pour ventilateur | Ø3 × 14 environ (avant-trou Ø2,6) | 12 | 3 ventilateurs | [Amazon](https://www.amazon.fr/s?k=vis+autotaraudeuse+3x14) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m3x14-self-tapping-screw.html) |
+| Rondelle M2, épaisseur 0,5 |  | 6 | Réglage de l'entrefer AS5048A | [Amazon](https://www.amazon.fr/s?k=rondelle+M2) · [AliExpress](https://fr.aliexpress.com/w/wholesale-m2-washer.html) |
+| Goupille cylindrique acier 3 × 8 |  | 12 | Pivots de la pince | [Amazon](https://www.amazon.fr/s?k=goupille+cylindrique+3x8+acier) · [AliExpress](https://fr.aliexpress.com/w/wholesale-dowel-pin-3x8.html) |
+
+**Consommables**
+
+| Pièce | Référence / cotes | Qté | Où | Liens |
+|---|---|---|---|---|
+| Filament PETG | Bobine 1 kg | 1 | Pièces imprimées | [Amazon](https://www.amazon.fr/s?k=filament+PETG+1.75+1kg) · [AliExpress](https://fr.aliexpress.com/w/wholesale-petg-filament-1.75-1kg.html) |
+| Filament TPU 95A | Environ 5 g utilisés | 1 | 2 patins de la pince | [Amazon](https://www.amazon.fr/s?k=filament+TPU+95A) · [AliExpress](https://fr.aliexpress.com/w/wholesale-tpu-95a-filament.html) |
+| Patins adhésifs Ø20 | Logements Ø21 du socle | 7 | Socle 240 × 240 | [Amazon](https://www.amazon.fr/s?k=patins+adh%C3%A9sifs+caoutchouc+20+mm) · [AliExpress](https://fr.aliexpress.com/w/wholesale-rubber-feet-20mm-adhesive.html) |
+| Graisse PTFE ou lithium |  | 1 | Engrenages, tige, goupilles | [Amazon](https://www.amazon.fr/s?k=graisse+PTFE) · [AliExpress](https://fr.aliexpress.com/w/wholesale-ptfe-grease.html) |
+| Frein-filet |  | 1 | Vis de translation de la pince | [Amazon](https://www.amazon.fr/s?k=frein+filet+fort) · [AliExpress](https://fr.aliexpress.com/w/wholesale-threadlocker.html) |
+| Colle cyanoacrylate ou époxy |  | 1 | Aimants | [Amazon](https://www.amazon.fr/s?k=colle+epoxy+5+minutes) · [AliExpress](https://fr.aliexpress.com/w/wholesale-epoxy-glue-5-minutes.html) |
+
+<!-- BOM:fin -->
+
+Pour modifier la BOM : `docs/scripts/generer_bom.py`, qui régénère le fichier Excel et ces tableaux.
 
 ## Firmware
 
@@ -621,7 +719,7 @@ Voir [l'image du bras](docs/img/bras_cables_vis_noyees.png).
 
 #### Étape 17b — Câbles (cable management)
 
-*Il faut :* colliers de serrage de 2,5 mm (une vingtaine) · gaine tressée de 6 à 8 mm, en option
+*Il faut :* colliers de serrage de 2,5 mm (une vingtaine) · gaine fendue **Alex Tech « split sleeving »** ([Amazon](https://www.amazon.fr/Gaine-Blackred-Alex-Tech-8inblack25ft/dp/B07FWFB9H6), diamètre à choisir selon le faisceau)
 
 ![Vue d'ensemble du passage des câbles : tout descend côté -X](docs/img/e01_cables_global.webp) ![Bras : J3 et le poignet sur les pontets du bras](docs/img/e02_cables_bras.webp)
 
@@ -638,6 +736,7 @@ Tous les câbles passent **côté −X**, du même côté que les fenêtres des 
 3. **J2** : son câble rejoint le faisceau sur les **2 pontets du chant −X de l'équerre**. Laissez une boucle au niveau de l'épaule.
 4. **J1** : le faisceau descend le long de J1 en formant une **boucle libre d'environ 6 cm**, car toute l'équerre tourne avec J1. Il passe sur les **2 pontets de la base**, où le câble de J1 le rejoint, puis par l'**encoche au bord de la base** vers l'électronique.
 5. **Contrôle** : faites tourner chaque axe à la main sur toute sa course. Aucun câble ne doit se tendre, frotter sur un engrenage ou se coincer entre deux pièces. Serrez les colliers à la fin, pas avant.
+6. **Gaine** : regroupez les fils de chaque tronçon dans la gaine fendue. Elle s'ouvre sur toute sa longueur et se referme seule, donc elle se pose sans rien débrancher. Coupez-la à chaque articulation pour garder les boucles souples.
 
 Le ventilateur de chaque carter est côté +X : faites passer son câble par-dessus le carter, jusqu'à la fenêtre −X, et ajoutez-le au faisceau.
 
@@ -972,6 +1071,22 @@ Un banc de test a servi à valider l'ESC et la commande en boucle fermée avant 
 Pour la boucle fermée, il vaut mieux des **aimants assez longs** (ou deux aimants empilés, comme sur la photo) :
 le champ vu par le capteur est plus fort et plus régulier, et la lecture reste fiable même si la distance
 aimant–capteur n'est pas parfaite. Avec un aimant trop court, le capteur lit mal ou décroche.
+
+## Améliorations prévues
+
+**Priorité : le câblage.** Aujourd'hui les câbles passent à l'extérieur du bras. La gaine fendue rend l'ensemble plus propre,
+mais le but est un câblage **invisible** :
+
+1. **Slip rings à l'intérieur des réducteurs** : les fils passeraient dans les articulations, sans boucle à l'extérieur et
+   sans torsion quand un axe tourne. Il faut pour cela redessiner les réducteurs, car leur centre est occupé par
+   l'arbre du moteur, les solaires et les porte-satellites. Il faut aussi choisir des slip rings avec assez de voies,
+   et un courant suffisant pour les moteurs.
+2. **PCB dédiée** : une seule carte à la place de l'empilage FPB + shield CNC + 3 SimpleFOC Mini et de ses fils volants, avec de
+   vrais connecteurs. Le [shield PULPY v1.0](hardware/pulpy_arm_shield/README.md) est un point de départ ; il ne porte pas
+   encore les drivers des BLDC.
+
+Tout cela demande du temps : nouvelle CAO, nouvelles impressions, conception, fabrication et essais de la carte. Ces
+améliorations sont donc prévues pour une prochaine version.
 
 ## Ce qui est vérifié, ce qui ne l'est pas
 
