@@ -71,6 +71,7 @@ DFRobot SEN0705.
 - [Capteurs tactiles + interface Processing](#capteurs-tactiles--interface-processing)
 - [Tutoriel de montage](#tutoriel-de-montage)
 - [Premiers essais sur le vrai bras (29/12)](#premiers-essais-sur-le-vrai-bras-2912)
+- [FlyCat 5010, ESC PULPY G40A et banc de test boucle fermée](#flycat-5010-esc-pulpy-g40a-et-banc-de-test-boucle-fermée)
 - [Ce qui est vérifié, ce qui ne l'est pas](#ce-qui-est-vérifié-ce-qui-ne-lest-pas)
 
 ## Le robot
@@ -925,6 +926,48 @@ au début : deux phases étaient inversées dans le câblage, corrigé.
 
 Prochaines étapes : poser les inserts, raccorder les 3 AS5048A (`test_as5048a_pwm`) puis passer en `MODE C`,
 et redescendre `TENSION_BLDC` (commande `U`).
+
+## FlyCat 5010, ESC PULPY G40A et banc de test boucle fermée
+
+**Les FlyCat 5010 ne sont plus utilisés** : il ne reste plus de moteur 5010 ni d'ESC assez puissant pour les piloter,
+ils ont tous grillé (voir [le rapport d'incident du 17/12](docs/incident_2026-12-17_esc_5010.md)). Les axes J1–J3
+sont donc en NEMA 17 + TMC2209, et le poignet et la pince en BLDC 2804 / 2805 sur SimpleFOC Mini.
+
+### L'ESC utilisé : PULPY G40A (AM32)
+
+| Dessus | Dessous |
+|---|---|
+| ![ESC PULPY G40A, dessus](docs/img/esc_pulpy_g40a_dessus.jpg) | ![ESC PULPY G40A, dessous](docs/img/esc_pulpy_g40a_dessous.jpg) |
+
+Cet ESC vient d'un projet précédent de drone, entièrement conçu maison à l'exception du châssis et des moteurs :
+contrôleur de vol, ESC, firmware. Les deux projets sont en open source sur OSHWLab :
+- **ESC PULPY G40A** : [oshwlab.com/nkhouatra4/am32_esc_v2](https://oshwlab.com/nkhouatra4/am32_esc_v2)
+  (STM32G071, driver DRV8300, demi-ponts CSD88584Q5DC 40 A continus / 50 A crête, 12–30 V, buck 12 V + 3,3 V,
+  LED adressable, télémétrie tension / courant / température, firmware AM32 adapté) ;
+- **contrôleur de vol PULPY F4PRO** : [oshwlab.com/nkhouatra4/pulpy_drone](https://oshwlab.com/nkhouatra4/pulpy_drone)
+  (STM32F405, ICM-42688-P, BMP581, 6 couches, Betaflight / INAV).
+
+### Banc de test ESC + boucle fermée
+
+Un banc de test a servi à valider l'ESC et la commande en boucle fermée avant de monter les actionneurs :
+- [`banc_test_esc_g40a_5010.mp4`](docs/videos/banc_test_esc_g40a_5010.mp4) : le 5010 sur son support, l'ESC G40A,
+  l'adaptateur de programmation et le code ;
+- [`banc_test_support_moteur_aimant.mp4`](docs/videos/banc_test_support_moteur_aimant.mp4) : le support imprimé du
+  moteur, avec l'aimant au centre pour le capteur.
+
+**Deux façons de faire la boucle fermée** avec cet ESC :
+1. **en I²C** : le capteur magnétique est lu sur le bus I²C de l'ESC ;
+2. **en PWM** : la sortie PWM du capteur (AS5048A) arrive sur **l'entrée PWM de l'ESC** (le pad `PWM`, normalement
+   utilisé pour la consigne de gaz), qui sert alors d'entrée codeur. C'est la méthode des firmwares de
+   [`firmware_esc_5010/`](firmware_esc_5010/README.md).
+
+### Aimants : les prendre assez longs
+
+![Aimants empilés](docs/img/aimants_empiles_closed_loop.jpg)
+
+Pour la boucle fermée, il vaut mieux des **aimants assez longs** (ou deux aimants empilés, comme sur la photo) :
+le champ vu par le capteur est plus fort et plus régulier, et la lecture reste fiable même si la distance
+aimant–capteur n'est pas parfaite. Avec un aimant trop court, le capteur lit mal ou décroche.
 
 ## Ce qui est vérifié, ce qui ne l'est pas
 

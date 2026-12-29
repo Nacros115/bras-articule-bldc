@@ -11,3 +11,10 @@
 | `ESC_5010_AS5048A_PWM_v5_safe.ino` | Réglages prudents : temps mort AM32 de 0,94 µs, alignement ≤ 1 V, 5 A, sans boost. **Jamais testée.** |
 
 Les axes J1–J3 sont passés en moteurs pas à pas NEMA 17 avec drivers TMC2209 : ce firmware n'est plus utilisé dans le bras.
+
+## Matériel
+
+- ESC **PULPY G40A** (AM32), conçu pour le drone PULPY : [oshwlab.com/nkhouatra4/am32_esc_v2](https://oshwlab.com/nkhouatra4/am32_esc_v2).
+- Boucle fermée possible de deux façons : capteur lu en **I²C**, ou sortie **PWM** du capteur branchée sur **l'entrée PWM de l'ESC** (méthode utilisée ici, broche PB8).
+- Prendre des **aimants assez longs** (ou deux empilés) pour que le capteur lise bien.
+- Plus aucun 5010 ni ESC assez puissant n'est disponible : tout a grillé, d'où l'abandon de cette version.
