@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461404.622002315
+2461404.6472685183
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461404.622002315
+2461404.6472685183
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-1F6
+1E8
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{CDD9EDE0-E327-4BAE-A491-24B60DE6CB91}
+{98046E08-27CD-4A08-8DD1-C9F7BFA5B063}
   9
 $VERSIONGUID
   2
-{FAAA536A-793D-4F85-93B8-9E2443EB5D10}
+{EF91E48E-782E-4747-A8ED-245B584E526E}
   9
 $EXTNAMES
 290
@@ -2233,7 +2233,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-6
+7
   0
 LAYER
   5
@@ -2343,11 +2343,35 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-COTES
+AXES
  70
 0
  62
 1
+  6
+CENTER
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+8D
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+COTES
+ 70
+0
+ 62
+2
   6
 CONTINUOUS
 370
@@ -2359,7 +2383,7 @@ CONTINUOUS
   0
 LAYER
   5
-8D
+8E
 330
 1
 100
@@ -3181,7 +3205,7 @@ ACAD
   0
 APPID
   5
-1F3
+1E5
 330
 3
 100
@@ -3195,7 +3219,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-1F4
+1E6
 330
 3
 100
@@ -4897,7 +4921,7 @@ BLOCK_RECORD
 100
 AcDbSymbolTable
  70
-23
+19
   0
 BLOCK_RECORD
   5
@@ -5001,7 +5025,7 @@ _CLOSEDBLANK
   0
 BLOCK_RECORD
   5
-BF
+C0
 330
 9
 100
@@ -5021,7 +5045,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-CE
+CF
 330
 9
 100
@@ -5041,7 +5065,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-DD
+EF
 330
 9
 100
@@ -5061,7 +5085,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-E8
+FE
 330
 9
 100
@@ -5081,7 +5105,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-104
+10F
 330
 9
 100
@@ -5101,7 +5125,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-113
+11E
 330
 9
 100
@@ -5121,7 +5145,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-122
+12D
 330
 9
 100
@@ -5141,7 +5165,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-12D
+13C
 330
 9
 100
@@ -5161,7 +5185,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-138
+14B
 330
 9
 100
@@ -5181,7 +5205,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-143
+15A
 330
 9
 100
@@ -5201,7 +5225,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-14E
+169
 330
 9
 100
@@ -5221,7 +5245,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-159
+178
 330
 9
 100
@@ -5241,7 +5265,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-164
+1C6
 330
 9
 100
@@ -5261,7 +5285,7 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-16F
+1D5
 330
 9
 100
@@ -5270,86 +5294,6 @@ AcDbSymbolTableRecord
 AcDbBlockTableRecord
   2
 *D14
-340
-0
- 70
-0
-280
-1
-281
-0
-  0
-BLOCK_RECORD
-  5
-1BE
-330
-9
-100
-AcDbSymbolTableRecord
-100
-AcDbBlockTableRecord
-  2
-*D15
-340
-0
- 70
-0
-280
-1
-281
-0
-  0
-BLOCK_RECORD
-  5
-1CD
-330
-9
-100
-AcDbSymbolTableRecord
-100
-AcDbBlockTableRecord
-  2
-*D16
-340
-0
- 70
-0
-280
-1
-281
-0
-  0
-BLOCK_RECORD
-  5
-1DC
-330
-9
-100
-AcDbSymbolTableRecord
-100
-AcDbBlockTableRecord
-  2
-*D17
-340
-0
- 70
-0
-280
-1
-281
-0
-  0
-BLOCK_RECORD
-  5
-1E7
-330
-9
-100
-AcDbSymbolTableRecord
-100
-AcDbBlockTableRecord
-  2
-*D18
 340
 0
  70
@@ -5661,9 +5605,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C0
+C1
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5687,9 +5631,9 @@ AcDbBlockBegin
   0
 LINE
   5
-C2
+C3
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5697,23 +5641,23 @@ AcDbEntity
 100
 AcDbLine
  10
-0.0
+-2.0
  20
-111.875
+113.125
  30
 0.0
  11
-0.0
+-2.0
  21
-103.625
+121.375
  31
 0.0
   0
 LINE
   5
-C3
+C4
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5721,23 +5665,23 @@ AcDbEntity
 100
 AcDbLine
  10
-67.0
+65.0
  20
-111.875
+113.125
  30
 0.0
  11
-67.0
+65.0
  21
-103.625
+121.375
  31
 0.0
   0
 INSERT
   5
-C4
+C5
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5747,9 +5691,9 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-0.0
+-2.0
  20
-104.0
+121.0
  30
 0.0
  41
@@ -5761,9 +5705,9 @@ _ARCHTICK
   0
 INSERT
   5
-C6
+C7
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5773,9 +5717,9 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-67.0
+65.0
  20
-104.0
+121.0
  30
 0.0
  41
@@ -5785,9 +5729,9 @@ _ARCHTICK
   0
 LINE
   5
-C8
+C9
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5795,23 +5739,23 @@ AcDbEntity
 100
 AcDbLine
  10
-0.0
+-2.0
  20
-104.0
+121.0
  30
 0.0
  11
-67.0
+65.0
  21
-104.0
+121.0
  31
 0.0
   0
 MTEXT
   5
-C9
+CA
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5819,9 +5763,9 @@ COTES
 100
 AcDbMText
  10
-33.5
+31.5
  20
-104.225
+121.225
  30
 0.0
  40
@@ -5835,27 +5779,9 @@ OpenSansCondensed-Light
   0
 POINT
   5
-CA
-330
-BF
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-104.0
- 30
-0.0
-  0
-POINT
-  5
 CB
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5863,9 +5789,9 @@ Defpoints
 100
 AcDbPoint
  10
-0.0
+-2.0
  20
-112.0
+121.0
  30
 0.0
   0
@@ -5873,7 +5799,7 @@ POINT
   5
 CC
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5881,17 +5807,35 @@ Defpoints
 100
 AcDbPoint
  10
-67.0
+-2.0
  20
-112.0
+113.0
+ 30
+0.0
+  0
+POINT
+  5
+CD
+330
+C0
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+65.0
+ 20
+113.0
  30
 0.0
   0
 ENDBLK
   5
-C1
+C2
 330
-BF
+C0
 100
 AcDbEntity
   8
@@ -5901,9 +5845,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-CF
+D0
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -5927,9 +5871,9 @@ AcDbBlockBegin
   0
 LINE
   5
-D1
+D2
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -5937,13 +5881,13 @@ AcDbEntity
 100
 AcDbLine
  10
--0.125
+-2.125
  20
 112.0
  30
 0.0
  11
--8.375
+-10.375
  21
 112.0
  31
@@ -5951,9 +5895,9 @@ AcDbLine
   0
 LINE
   5
-D2
+D3
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -5961,13 +5905,13 @@ AcDbEntity
 100
 AcDbLine
  10
--0.125
+-2.125
  20
 113.0
  30
 0.0
  11
--8.375
+-10.375
  21
 113.0
  31
@@ -5975,9 +5919,9 @@ AcDbLine
   0
 INSERT
   5
-D3
+D4
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -5987,7 +5931,7 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
--8.0
+-10.0
  20
 112.0
  30
@@ -6001,9 +5945,9 @@ _ARCHTICK
   0
 INSERT
   5
-D5
+D6
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -6013,7 +5957,7 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
--8.0
+-10.0
  20
 113.0
  30
@@ -6027,9 +5971,9 @@ _ARCHTICK
   0
 LINE
   5
-D7
+D8
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -6037,13 +5981,13 @@ AcDbEntity
 100
 AcDbLine
  10
--8.0
+-10.0
  20
 112.0
  30
 0.0
  11
--8.0
+-10.0
  21
 113.0
  31
@@ -6051,9 +5995,9 @@ AcDbLine
   0
 MTEXT
   5
-D8
+D9
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -6061,7 +6005,7 @@ COTES
 100
 AcDbMText
  10
--8.225
+-10.225
  20
 112.5
  30
@@ -6079,27 +6023,9 @@ OpenSansCondensed-Light
   0
 POINT
   5
-D9
-330
-CE
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
--8.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
-  5
 DA
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -6107,7 +6033,7 @@ Defpoints
 100
 AcDbPoint
  10
-0.0
+-10.0
  20
 112.0
  30
@@ -6117,7 +6043,7 @@ POINT
   5
 DB
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -6125,7 +6051,25 @@ Defpoints
 100
 AcDbPoint
  10
+-2.0
+ 20
+112.0
+ 30
 0.0
+  0
+POINT
+  5
+DC
+330
+CF
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+-2.0
  20
 113.0
  30
@@ -6133,9 +6077,9 @@ AcDbPoint
   0
 ENDBLK
   5
-D0
+D1
 330
-CE
+CF
 100
 AcDbEntity
   8
@@ -6144,394 +6088,10 @@ AcDbEntity
 AcDbBlockEnd
   0
 BLOCK
-  5
-DE
-330
-DD
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D3
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D3
-  1
-
-  0
-LINE
-  5
-E0
-330
-DD
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-0.0
- 20
-111.875
- 30
-0.0
- 11
-0.0
- 21
-98.7
- 31
-0.0
-  0
-LINE
-  5
-E1
-330
-DD
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-0.0
- 20
-98.7
- 30
-0.0
- 11
-6.000769315822031e-15
- 21
-98.35
- 31
-0.0
-  0
-LINE
-  5
-E2
-330
-DD
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-6.000769315822031e-15
- 20
-98.35
- 30
-0.0
- 11
-6.000769315822031e-15
- 21
-97.75
- 31
-0.0
-  0
-MTEXT
-  5
-E3
-330
-DD
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
--0.224999999999994
- 20
-97.875
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-0
-  7
-OpenSansCondensed-Light
- 50
-90.0
-  0
-POINT
-  5
-E4
-330
-DD
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
-  5
-E5
-330
-DD
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
-  5
-E6
-330
-DD
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-6.000769315822031e-15
- 20
-98.0
- 30
-0.0
-  0
-ENDBLK
-  5
-DF
-330
-DD
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-E9
-330
-E8
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D4
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D4
-  1
-
-  0
-LINE
-  5
-EB
-330
-E8
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-67.0
- 20
-111.875
- 30
-0.0
- 11
-67.0
- 21
-98.7
- 31
-0.0
-  0
-LINE
-  5
-EC
-330
-E8
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-67.0
- 20
-98.7
- 30
-0.0
- 11
-67.0
- 21
-98.35
- 31
-0.0
-  0
-LINE
-  5
-ED
-330
-E8
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-67.0
- 20
-98.35
- 30
-0.0
- 11
-67.0
- 21
-97.0
- 31
-0.0
-  0
-MTEXT
-  5
-EE
-330
-E8
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
-66.775
- 20
-97.5
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-6700
-  7
-OpenSansCondensed-Light
- 50
-90.0
-  0
-POINT
-  5
-EF
-330
-E8
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
   5
 F0
 330
-E8
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-67.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
-  5
-F1
-330
-E8
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-67.0
- 20
-98.0
- 30
-0.0
-  0
-ENDBLK
-  5
-EA
-330
-E8
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-105
-330
-104
+EF
 100
 AcDbEntity
   8
@@ -6539,7 +6099,7 @@ AcDbEntity
 100
 AcDbBlockBegin
   2
-*D5
+*D3
  70
 1
  10
@@ -6549,15 +6109,15 @@ AcDbBlockBegin
  30
 0.0
   3
-*D5
+*D3
   1
 
   0
 LINE
   5
-107
+F2
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6565,23 +6125,23 @@ AcDbEntity
 100
 AcDbLine
  10
-0.0
+-2.0
  20
--0.125
+99.125
  30
 0.0
  11
-0.0
+-2.0
  21
--8.375
+107.375
  31
 0.0
   0
 LINE
   5
-108
+F3
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6589,23 +6149,23 @@ AcDbEntity
 100
 AcDbLine
  10
-67.0
+65.0
  20
--0.125
+99.125
  30
 0.0
  11
-67.0
+65.0
  21
--8.375
+107.375
  31
 0.0
   0
 INSERT
   5
-109
+F4
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6615,9 +6175,9 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-0.0
+-2.0
  20
--8.0
+107.0
  30
 0.0
  41
@@ -6629,9 +6189,9 @@ _ARCHTICK
   0
 INSERT
   5
-10B
+F6
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6641,9 +6201,9 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-67.0
+65.0
  20
--8.0
+107.0
  30
 0.0
  41
@@ -6653,9 +6213,9 @@ _ARCHTICK
   0
 LINE
   5
-10D
+F8
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6663,23 +6223,23 @@ AcDbEntity
 100
 AcDbLine
  10
-0.0
+-2.0
  20
--8.0
+107.0
  30
 0.0
  11
-67.0
+65.0
  21
--8.0
+107.0
  31
 0.0
   0
 MTEXT
   5
-10E
+F9
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6687,9 +6247,9 @@ COTES
 100
 AcDbMText
  10
-33.5
+31.5
  20
--7.775
+107.225
  30
 0.0
  40
@@ -6703,9 +6263,9 @@ OpenSansCondensed-Light
   0
 POINT
   5
-10F
+FA
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6713,17 +6273,17 @@ Defpoints
 100
 AcDbPoint
  10
-0.0
+-2.0
  20
--8.0
+107.0
  30
 0.0
   0
 POINT
   5
-110
+FB
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6731,17 +6291,17 @@ Defpoints
 100
 AcDbPoint
  10
-0.0
+-2.0
  20
-0.0
+99.0
  30
 0.0
   0
 POINT
   5
-111
+FC
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6749,17 +6309,17 @@ Defpoints
 100
 AcDbPoint
  10
-67.0
+65.0
  20
-0.0
+99.0
  30
 0.0
   0
 ENDBLK
   5
-106
+F1
 330
-104
+EF
 100
 AcDbEntity
   8
@@ -6769,9 +6329,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-114
+FF
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6779,7 +6339,7 @@ AcDbEntity
 100
 AcDbBlockBegin
   2
-*D6
+*D4
  70
 1
  10
@@ -6789,15 +6349,15 @@ AcDbBlockBegin
  30
 0.0
   3
-*D6
+*D4
   1
 
   0
 LINE
   5
-116
+101
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6805,23 +6365,23 @@ AcDbEntity
 100
 AcDbLine
  10
--0.125
+-2.125
  20
-0.0
+32.0
  30
 0.0
  11
--8.375
+-10.375
  21
-0.0
+32.0
  31
 0.0
   0
 LINE
   5
-117
+102
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6829,23 +6389,23 @@ AcDbEntity
 100
 AcDbLine
  10
--0.125
+-2.125
  20
-67.0
+99.0
  30
 0.0
  11
--8.375
+-10.375
  21
-67.0
+99.0
  31
 0.0
   0
 INSERT
   5
-118
+103
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6855,9 +6415,9 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
--8.0
+-10.0
  20
-0.0
+32.0
  30
 0.0
  41
@@ -6869,9 +6429,9 @@ _ARCHTICK
   0
 INSERT
   5
-11A
+105
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6881,9 +6441,9 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
--8.0
+-10.0
  20
-67.0
+99.0
  30
 0.0
  41
@@ -6895,9 +6455,9 @@ _ARCHTICK
   0
 LINE
   5
-11C
+107
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6905,23 +6465,23 @@ AcDbEntity
 100
 AcDbLine
  10
--8.0
+-10.0
  20
-0.0
+32.0
  30
 0.0
  11
--8.0
+-10.0
  21
-67.0
+99.0
  31
 0.0
   0
 MTEXT
   5
-11D
+108
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6929,9 +6489,9 @@ COTES
 100
 AcDbMText
  10
--8.225
+-10.225
  20
-33.5
+65.5
  30
 0.0
  40
@@ -6947,9 +6507,9 @@ OpenSansCondensed-Light
   0
 POINT
   5
-11E
+109
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6957,17 +6517,17 @@ Defpoints
 100
 AcDbPoint
  10
--8.0
+-10.0
  20
-0.0
+32.0
  30
 0.0
   0
 POINT
   5
-11F
+10A
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6975,17 +6535,17 @@ Defpoints
 100
 AcDbPoint
  10
-0.0
+-2.0
  20
-0.0
+32.0
  30
 0.0
   0
 POINT
   5
-120
+10B
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -6993,17 +6553,17 @@ Defpoints
 100
 AcDbPoint
  10
-0.0
+-2.0
  20
-67.0
+99.0
  30
 0.0
   0
 ENDBLK
   5
-115
+100
 330
-113
+FE
 100
 AcDbEntity
   8
@@ -7013,9 +6573,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-123
+110
 330
-122
+10F
 100
 AcDbEntity
   8
@@ -7023,7 +6583,7 @@ AcDbEntity
 100
 AcDbBlockBegin
   2
-*D7
+*D5
  70
 1
  10
@@ -7033,15 +6593,67 @@ AcDbBlockBegin
  30
 0.0
   3
-*D7
+*D5
   1
 
   0
+INSERT
+  5
+112
+330
+10F
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+7.811922830250655
+ 20
+41.81192283025066
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+INSERT
+  5
+114
+330
+10F
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+55.18807716974935
+ 20
+89.18807716974933
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
 LINE
   5
-125
+116
 330
-122
+10F
 100
 AcDbEntity
   8
@@ -7049,23 +6661,23 @@ AcDbEntity
 100
 AcDbLine
  10
-5.0
+7.811922830250655
  20
--0.125
+41.81192283025066
  30
 0.0
  11
-5.0
+55.18807716974935
  21
--13.3
+89.18807716974933
  31
 0.0
   0
 LINE
   5
-126
+117
 330
-122
+10F
 100
 AcDbEntity
   8
@@ -7073,47 +6685,23 @@ AcDbEntity
 100
 AcDbLine
  10
-5.0
+7.811922830250655
  20
--13.3
+41.81192283025066
  30
 0.0
  11
-5.000000000000001
+6.857328675648816
  21
--13.65
- 31
-0.0
-  0
-LINE
-  5
-127
-330
-122
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-5.000000000000001
- 20
--13.65
- 30
-0.0
- 11
-5.000000000000001
- 21
--14.75
+40.857328675648816
  31
 0.0
   0
 MTEXT
   5
-128
+118
 330
-122
+10F
 100
 AcDbEntity
   8
@@ -7121,9 +6709,9 @@ COTES
 100
 AcDbMText
  10
-4.775000000000001
+7.016427701415789
  20
--14.375
+41.334625752949734
  30
 0.0
  40
@@ -7131,17 +6719,17 @@ AcDbMText
  71
 5
   1
-500
+%%c6700
   7
 OpenSansCondensed-Light
  50
-90.0
+45.0
   0
 POINT
   5
-129
+119
 330
-122
+10F
 100
 AcDbEntity
   8
@@ -7149,17 +6737,17 @@ Defpoints
 100
 AcDbPoint
  10
-0.0
+31.5
  20
-0.0
+65.5
  30
 0.0
   0
 POINT
   5
-12A
+11A
 330
-122
+10F
 100
 AcDbEntity
   8
@@ -7167,35 +6755,219 @@ Defpoints
 100
 AcDbPoint
  10
-5.0
+7.811922830250655
  20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-12B
-330
-122
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-5.000000000000001
- 20
--14.0
+41.81192283025066
  30
 0.0
   0
 ENDBLK
   5
-124
+111
 330
-122
+10F
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+11F
+330
+11E
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*D6
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*D6
+  1
+
+  0
+INSERT
+  5
+121
+330
+11E
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+16.047918471982868
+ 20
+39.61619446413287
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+INSERT
+  5
+123
+330
+11E
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+18.452081528017132
+ 20
+42.02035752016713
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+LINE
+  5
+125
+330
+11E
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+16.047918471982868
+ 20
+39.61619446413287
+ 30
+0.0
+ 11
+18.452081528017132
+ 21
+42.02035752016713
+ 31
+0.0
+  0
+LINE
+  5
+126
+330
+11E
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+16.047918471982868
+ 20
+39.61619446413287
+ 30
+0.0
+ 11
+15.270101012677666
+ 21
+38.83837700482766
+ 31
+0.0
+  0
+MTEXT
+  5
+127
+330
+11E
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbMText
+ 10
+15.34081169079632
+ 20
+39.22728573448026
+ 30
+0.0
+ 40
+0.25
+ 71
+5
+  1
+%%c340
+  7
+OpenSansCondensed-Light
+ 50
+45.0
+  0
+POINT
+  5
+128
+330
+11E
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+17.25
+ 20
+40.81827599215
+ 30
+0.0
+  0
+POINT
+  5
+129
+330
+11E
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+16.047918471982868
+ 20
+39.61619446413287
+ 30
+0.0
+  0
+ENDBLK
+  5
+120
+330
+11E
 100
 AcDbEntity
   8
@@ -7215,7 +6987,7 @@ AcDbEntity
 100
 AcDbBlockBegin
   2
-*D8
+*D7
  70
 1
  10
@@ -7225,11 +6997,11 @@ AcDbBlockBegin
  30
 0.0
   3
-*D8
+*D7
   1
 
   0
-LINE
+INSERT
   5
 130
 330
@@ -7237,47 +7009,25 @@ LINE
 100
 AcDbEntity
   8
-0
+COTES
 100
-AcDbLine
+AcDbBlockReference
+  2
+_ARCHTICK
  10
-19.25
+44.54791847198287
  20
--0.125
+39.61619446413287
  30
 0.0
- 11
-19.25
- 21
--13.3
- 31
-0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
   0
-LINE
-  5
-131
-330
-12D
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-19.25
- 20
--13.3
- 30
-0.0
- 11
-19.25
- 21
--13.65
- 31
-0.0
-  0
-LINE
+INSERT
   5
 132
 330
@@ -7285,25 +7035,75 @@ LINE
 100
 AcDbEntity
   8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+46.95208152801713
+ 20
+42.02035752016713
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+LINE
+  5
+134
+330
+12D
+100
+AcDbEntity
+  8
 0
 100
 AcDbLine
  10
-19.25
+44.54791847198287
  20
--13.65
+39.61619446413287
  30
 0.0
  11
-19.25
+46.95208152801713
  21
--15.0
+42.02035752016713
+ 31
+0.0
+  0
+LINE
+  5
+135
+330
+12D
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+44.54791847198287
+ 20
+39.61619446413287
+ 30
+0.0
+ 11
+43.770101012677664
+ 21
+38.83837700482766
  31
 0.0
   0
 MTEXT
   5
-133
+136
 330
 12D
 100
@@ -7313,9 +7113,9 @@ COTES
 100
 AcDbMText
  10
-19.025
+43.84081169079632
  20
--14.5
+39.22728573448026
  30
 0.0
  40
@@ -7323,15 +7123,15 @@ AcDbMText
  71
 5
   1
-1925
+%%c340
   7
 OpenSansCondensed-Light
  50
-90.0
+45.0
   0
 POINT
   5
-134
+137
 330
 12D
 100
@@ -7341,15 +7141,15 @@ Defpoints
 100
 AcDbPoint
  10
-0.0
+45.75
  20
-0.0
+40.81827599215
  30
 0.0
   0
 POINT
   5
-135
+138
 330
 12D
 100
@@ -7359,27 +7159,9 @@ Defpoints
 100
 AcDbPoint
  10
-19.25
+44.54791847198287
  20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-136
-330
-12D
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-19.25
- 20
--14.0
+39.61619446413287
  30
 0.0
   0
@@ -7397,201 +7179,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-139
-330
-138
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D9
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D9
-  1
-
-  0
-LINE
-  5
-13B
-330
-138
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-33.5
- 20
--0.125
- 30
-0.0
- 11
-33.5
- 21
--13.300000000000002
- 31
-0.0
-  0
-LINE
-  5
-13C
-330
-138
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-33.5
- 20
--13.300000000000002
- 30
-0.0
- 11
-33.5
- 21
--13.650000000000002
- 31
-0.0
-  0
-LINE
-  5
 13D
 330
-138
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-33.5
- 20
--13.650000000000002
- 30
-0.0
- 11
-33.5
- 21
--15.000000000000002
- 31
-0.0
-  0
-MTEXT
-  5
-13E
-330
-138
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
-33.275
- 20
--14.500000000000002
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-3350
-  7
-OpenSansCondensed-Light
- 50
-90.0
-  0
-POINT
-  5
-13F
-330
-138
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-140
-330
-138
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-33.5
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-141
-330
-138
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-33.5
- 20
--14.000000000000002
- 30
-0.0
-  0
-ENDBLK
-  5
-13A
-330
-138
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-144
-330
-143
+13C
 100
 AcDbEntity
   8
@@ -7599,7 +7189,7 @@ AcDbEntity
 100
 AcDbBlockBegin
   2
-*D10
+*D8
  70
 1
  10
@@ -7609,1017 +7199,15 @@ AcDbBlockBegin
  30
 0.0
   3
-*D10
+*D8
   1
 
-  0
-LINE
-  5
-146
-330
-143
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-47.75
- 20
--0.125
- 30
-0.0
- 11
-47.75
- 21
--13.3
- 31
-0.0
-  0
-LINE
-  5
-147
-330
-143
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-47.75
- 20
--13.3
- 30
-0.0
- 11
-47.75
- 21
--13.65
- 31
-0.0
-  0
-LINE
-  5
-148
-330
-143
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-47.75
- 20
--13.65
- 30
-0.0
- 11
-47.75
- 21
--15.0
- 31
-0.0
-  0
-MTEXT
-  5
-149
-330
-143
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
-47.525
- 20
--14.5
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-4775
-  7
-OpenSansCondensed-Light
- 50
-90.0
-  0
-POINT
-  5
-14A
-330
-143
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-14B
-330
-143
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-47.75
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-14C
-330
-143
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-47.75
- 20
--14.0
- 30
-0.0
-  0
-ENDBLK
-  5
-145
-330
-143
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-14F
-330
-14E
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D11
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D11
-  1
-
-  0
-LINE
-  5
-151
-330
-14E
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-62.0
- 20
--0.125
- 30
-0.0
- 11
-62.0
- 21
--13.3
- 31
-0.0
-  0
-LINE
-  5
-152
-330
-14E
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-62.0
- 20
--13.3
- 30
-0.0
- 11
-62.00000000000001
- 21
--13.65
- 31
-0.0
-  0
-LINE
-  5
-153
-330
-14E
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-62.00000000000001
- 20
--13.65
- 30
-0.0
- 11
-62.00000000000001
- 21
--15.0
- 31
-0.0
-  0
-MTEXT
-  5
-154
-330
-14E
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
-61.775000000000006
- 20
--14.5
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-6200
-  7
-OpenSansCondensed-Light
- 50
-90.0
-  0
-POINT
-  5
-155
-330
-14E
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-156
-330
-14E
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-62.0
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-157
-330
-14E
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-62.00000000000001
- 20
--14.0
- 30
-0.0
-  0
-ENDBLK
-  5
-150
-330
-14E
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-15A
-330
-159
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D12
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D12
-  1
-
-  0
-LINE
-  5
-15C
-330
-159
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--0.12499999999999946
- 20
-8.81827599215
- 30
-0.0
- 11
--13.299999999999997
- 21
-8.81827599215
- 31
-0.0
-  0
-LINE
-  5
-15D
-330
-159
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--13.299999999999997
- 20
-8.81827599215
- 30
-0.0
- 11
--13.649999999999997
- 21
-8.818275992150001
- 31
-0.0
-  0
-LINE
-  5
-15E
-330
-159
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--13.649999999999997
- 20
-8.818275992150001
- 30
-0.0
- 11
--15.499999999999996
- 21
-8.818275992150001
- 31
-0.0
-  0
-MTEXT
-  5
-15F
-330
-159
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
--14.749999999999996
- 20
-9.04327599215
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-881.83
-  7
-OpenSansCondensed-Light
-  0
-POINT
-  5
-160
-330
-159
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-161
-330
-159
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-5.399636733892224e-16
- 20
-8.81827599215
- 30
-0.0
-  0
-POINT
-  5
-162
-330
-159
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
--13.999999999999996
- 20
-8.818275992150001
- 30
-0.0
-  0
-ENDBLK
-  5
-15B
-330
-159
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-165
-330
-164
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D13
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D13
-  1
-
-  0
-LINE
-  5
-167
-330
-164
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--0.12499999999999795
- 20
-33.5
- 30
-0.0
- 11
--13.299999999999999
- 21
-33.5
- 31
-0.0
-  0
-LINE
-  5
-168
-330
-164
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--13.299999999999999
- 20
-33.5
- 30
-0.0
- 11
--13.649999999999999
- 21
-33.50000000000001
- 31
-0.0
-  0
-LINE
-  5
-169
-330
-164
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--13.649999999999999
- 20
-33.50000000000001
- 30
-0.0
- 11
--14.999999999999998
- 21
-33.50000000000001
- 31
-0.0
-  0
-MTEXT
-  5
-16A
-330
-164
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
--14.499999999999998
- 20
-33.72500000000001
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-3350
-  7
-OpenSansCondensed-Light
-  0
-POINT
-  5
-16B
-330
-164
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-16C
-330
-164
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-2.0512833885718165e-15
- 20
-33.5
- 30
-0.0
-  0
-POINT
-  5
-16D
-330
-164
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
--13.999999999999998
- 20
-33.50000000000001
- 30
-0.0
-  0
-ENDBLK
-  5
-166
-330
-164
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-170
-330
-16F
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D14
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D14
-  1
-
-  0
-LINE
-  5
-172
-330
-16F
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--0.12499999999999643
- 20
-58.181724007856005
- 30
-0.0
- 11
--13.3
- 21
-58.181724007856005
- 31
-0.0
-  0
-LINE
-  5
-173
-330
-16F
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--13.3
- 20
-58.181724007856005
- 30
-0.0
- 11
--13.65
- 21
-58.181724007856005
- 31
-0.0
-  0
-LINE
-  5
-174
-330
-16F
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
--13.65
- 20
-58.181724007856005
- 30
-0.0
- 11
--15.75
- 21
-58.181724007856005
- 31
-0.0
-  0
-MTEXT
-  5
-175
-330
-16F
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
--14.875
- 20
-58.406724007856006
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-5818.17
-  7
-OpenSansCondensed-Light
-  0
-POINT
-  5
-176
-330
-16F
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  0
-POINT
-  5
-177
-330
-16F
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-3.5626031037547785e-15
- 20
-58.181724007856005
- 30
-0.0
-  0
-POINT
-  5
-178
-330
-16F
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
--14.0
- 20
-58.181724007856005
- 30
-0.0
-  0
-ENDBLK
-  5
-171
-330
-16F
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-1BF
-330
-1BE
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D15
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D15
-  1
-
-  0
-LINE
-  5
-1C1
-330
-1BE
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-112.0
- 20
-111.875
- 30
-0.0
- 11
-112.0
- 21
-103.625
- 31
-0.0
-  0
-LINE
-  5
-1C2
-330
-1BE
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-179.0
- 20
-111.875
- 30
-0.0
- 11
-179.0
- 21
-103.625
- 31
-0.0
   0
 INSERT
   5
-1C3
+13F
 330
-1BE
+13C
 100
 AcDbEntity
   8
@@ -8629,9 +7217,1067 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-112.0
+1.7979184719828691
  20
-104.0
+64.29791847198287
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.00000000000003
+  0
+INSERT
+  5
+141
+330
+13C
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+4.202081528017131
+ 20
+66.70208152801713
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.00000000000003
+  0
+LINE
+  5
+143
+330
+13C
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+1.7979184719828691
+ 20
+64.29791847198287
+ 30
+0.0
+ 11
+4.202081528017131
+ 21
+66.70208152801713
+ 31
+0.0
+  0
+LINE
+  5
+144
+330
+13C
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+1.7979184719828691
+ 20
+64.29791847198287
+ 30
+0.0
+ 11
+1.020101012677667
+ 21
+63.520101012677664
+ 31
+0.0
+  0
+MTEXT
+  5
+145
+330
+13C
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbMText
+ 10
+1.0908116907963217
+ 20
+63.90900974233026
+ 30
+0.0
+ 40
+0.25
+ 71
+5
+  1
+%%c340
+  7
+OpenSansCondensed-Light
+ 50
+45.00000000000003
+  0
+POINT
+  5
+146
+330
+13C
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+3.0
+ 20
+65.5
+ 30
+0.0
+  0
+POINT
+  5
+147
+330
+13C
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+1.7979184719828691
+ 20
+64.29791847198287
+ 30
+0.0
+  0
+ENDBLK
+  5
+13E
+330
+13C
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+14C
+330
+14B
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*D9
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*D9
+  1
+
+  0
+INSERT
+  5
+14E
+330
+14B
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+16.047918471982868
+ 20
+88.97964247983987
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+INSERT
+  5
+150
+330
+14B
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+18.452081528017132
+ 20
+91.38380553587413
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+LINE
+  5
+152
+330
+14B
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+16.047918471982868
+ 20
+88.97964247983987
+ 30
+0.0
+ 11
+18.452081528017132
+ 21
+91.38380553587413
+ 31
+0.0
+  0
+LINE
+  5
+153
+330
+14B
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+16.047918471982868
+ 20
+88.97964247983987
+ 30
+0.0
+ 11
+15.270101012677666
+ 21
+88.20182502053467
+ 31
+0.0
+  0
+MTEXT
+  5
+154
+330
+14B
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbMText
+ 10
+15.34081169079632
+ 20
+88.59073375018727
+ 30
+0.0
+ 40
+0.25
+ 71
+5
+  1
+%%c340
+  7
+OpenSansCondensed-Light
+ 50
+45.0
+  0
+POINT
+  5
+155
+330
+14B
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+17.25
+ 20
+90.181724007857
+ 30
+0.0
+  0
+POINT
+  5
+156
+330
+14B
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+16.047918471982868
+ 20
+88.97964247983987
+ 30
+0.0
+  0
+ENDBLK
+  5
+14D
+330
+14B
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+15B
+330
+15A
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*D10
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*D10
+  1
+
+  0
+INSERT
+  5
+15D
+330
+15A
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+16.650757595082503
+ 20
+50.6507575950825
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+INSERT
+  5
+15F
+330
+15A
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+46.3492424049175
+ 20
+80.3492424049175
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+LINE
+  5
+161
+330
+15A
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+16.650757595082503
+ 20
+50.6507575950825
+ 30
+0.0
+ 11
+46.3492424049175
+ 21
+80.3492424049175
+ 31
+0.0
+  0
+LINE
+  5
+162
+330
+15A
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+16.650757595082503
+ 20
+50.6507575950825
+ 30
+0.0
+ 11
+15.696163440480664
+ 21
+49.69616344048066
+ 31
+0.0
+  0
+MTEXT
+  5
+163
+330
+15A
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbMText
+ 10
+15.855262466247638
+ 20
+50.17346051778158
+ 30
+0.0
+ 40
+0.25
+ 71
+5
+  1
+%%c4200
+  7
+OpenSansCondensed-Light
+ 50
+45.0
+  0
+POINT
+  5
+164
+330
+15A
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+31.5
+ 20
+65.5
+ 30
+0.0
+  0
+POINT
+  5
+165
+330
+15A
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+16.650757595082503
+ 20
+50.6507575950825
+ 30
+0.0
+  0
+ENDBLK
+  5
+15C
+330
+15A
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+16A
+330
+169
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*D11
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*D11
+  1
+
+  0
+INSERT
+  5
+16C
+330
+169
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+58.79791847198287
+ 20
+64.29791847198287
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+INSERT
+  5
+16E
+330
+169
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+61.20208152801713
+ 20
+66.70208152801713
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+LINE
+  5
+170
+330
+169
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+58.79791847198287
+ 20
+64.29791847198287
+ 30
+0.0
+ 11
+61.20208152801713
+ 21
+66.70208152801713
+ 31
+0.0
+  0
+LINE
+  5
+171
+330
+169
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+58.79791847198287
+ 20
+64.29791847198287
+ 30
+0.0
+ 11
+58.020101012677664
+ 21
+63.520101012677664
+ 31
+0.0
+  0
+MTEXT
+  5
+172
+330
+169
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbMText
+ 10
+58.09081169079632
+ 20
+63.90900974233026
+ 30
+0.0
+ 40
+0.25
+ 71
+5
+  1
+%%c340
+  7
+OpenSansCondensed-Light
+ 50
+45.0
+  0
+POINT
+  5
+173
+330
+169
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+60.0
+ 20
+65.5
+ 30
+0.0
+  0
+POINT
+  5
+174
+330
+169
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+58.79791847198287
+ 20
+64.29791847198287
+ 30
+0.0
+  0
+ENDBLK
+  5
+16B
+330
+169
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+179
+330
+178
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*D12
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*D12
+  1
+
+  0
+INSERT
+  5
+17B
+330
+178
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+44.54791847198287
+ 20
+88.97964247983887
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+INSERT
+  5
+17D
+330
+178
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+46.95208152801713
+ 20
+91.38380553587314
+ 30
+0.0
+ 41
+0.175
+ 42
+0.175
+ 50
+45.0
+  0
+LINE
+  5
+17F
+330
+178
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+44.54791847198287
+ 20
+88.97964247983887
+ 30
+0.0
+ 11
+46.95208152801713
+ 21
+91.38380553587314
+ 31
+0.0
+  0
+LINE
+  5
+180
+330
+178
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+44.54791847198287
+ 20
+88.97964247983887
+ 30
+0.0
+ 11
+43.770101012677664
+ 21
+88.20182502053368
+ 31
+0.0
+  0
+MTEXT
+  5
+181
+330
+178
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbMText
+ 10
+43.84081169079632
+ 20
+88.59073375018627
+ 30
+0.0
+ 40
+0.25
+ 71
+5
+  1
+%%c340
+  7
+OpenSansCondensed-Light
+ 50
+45.0
+  0
+POINT
+  5
+182
+330
+178
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+45.75
+ 20
+90.181724007856
+ 30
+0.0
+  0
+POINT
+  5
+183
+330
+178
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+44.54791847198287
+ 20
+88.97964247983887
+ 30
+0.0
+  0
+ENDBLK
+  5
+17A
+330
+178
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+1C7
+330
+1C6
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*D13
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*D13
+  1
+
+  0
+LINE
+  5
+1C9
+330
+1C6
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+78.0
+ 20
+113.125
+ 30
+0.0
+ 11
+78.0
+ 21
+121.375
+ 31
+0.0
+  0
+LINE
+  5
+1CA
+330
+1C6
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+145.0
+ 20
+113.125
+ 30
+0.0
+ 11
+145.0
+ 21
+121.375
+ 31
+0.0
+  0
+INSERT
+  5
+1CB
+330
+1C6
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbBlockReference
+  2
+_ARCHTICK
+ 10
+78.0
+ 20
+121.0
  30
 0.0
  41
@@ -8643,9 +8289,9 @@ _ARCHTICK
   0
 INSERT
   5
-1C5
+1CD
 330
-1BE
+1C6
 100
 AcDbEntity
   8
@@ -8655,9 +8301,9 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-179.0
+145.0
  20
-104.0
+121.0
  30
 0.0
  41
@@ -8667,9 +8313,9 @@ _ARCHTICK
   0
 LINE
   5
-1C7
+1CF
 330
-1BE
+1C6
 100
 AcDbEntity
   8
@@ -8677,23 +8323,23 @@ AcDbEntity
 100
 AcDbLine
  10
-112.0
+78.0
  20
-104.0
+121.0
  30
 0.0
  11
-179.0
+145.0
  21
-104.0
+121.0
  31
 0.0
   0
 MTEXT
   5
-1C8
+1D0
 330
-1BE
+1C6
 100
 AcDbEntity
   8
@@ -8701,9 +8347,9 @@ COTES
 100
 AcDbMText
  10
-145.5
+111.5
  20
-104.225
+121.225
  30
 0.0
  40
@@ -8717,9 +8363,9 @@ OpenSansCondensed-Light
   0
 POINT
   5
-1C9
+1D1
 330
-1BE
+1C6
 100
 AcDbEntity
   8
@@ -8727,17 +8373,17 @@ Defpoints
 100
 AcDbPoint
  10
-112.0
+78.0
  20
-104.0
+121.0
  30
 0.0
   0
 POINT
   5
-1CA
+1D2
 330
-1BE
+1C6
 100
 AcDbEntity
   8
@@ -8745,17 +8391,17 @@ Defpoints
 100
 AcDbPoint
  10
-112.0
+78.0
  20
-112.0
+113.0
  30
 0.0
   0
 POINT
   5
-1CB
+1D3
 330
-1BE
+1C6
 100
 AcDbEntity
   8
@@ -8763,17 +8409,17 @@ Defpoints
 100
 AcDbPoint
  10
-179.0
+145.0
  20
-112.0
+113.0
  30
 0.0
   0
 ENDBLK
   5
-1C0
+1C8
 330
-1BE
+1C6
 100
 AcDbEntity
   8
@@ -8783,9 +8429,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-1CE
+1D6
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8793,7 +8439,7 @@ AcDbEntity
 100
 AcDbBlockBegin
   2
-*D16
+*D14
  70
 1
  10
@@ -8803,15 +8449,15 @@ AcDbBlockBegin
  30
 0.0
   3
-*D16
+*D14
   1
 
   0
 LINE
   5
-1D0
+1D8
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8819,13 +8465,13 @@ AcDbEntity
 100
 AcDbLine
  10
-111.875
+77.875
  20
 112.0
  30
 0.0
  11
-103.625
+69.625
  21
 112.0
  31
@@ -8833,9 +8479,9 @@ AcDbLine
   0
 LINE
   5
-1D1
+1D9
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8843,13 +8489,13 @@ AcDbEntity
 100
 AcDbLine
  10
-111.875
+77.875
  20
 113.0
  30
 0.0
  11
-103.625
+69.625
  21
 113.0
  31
@@ -8857,9 +8503,9 @@ AcDbLine
   0
 INSERT
   5
-1D2
+1DA
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8869,7 +8515,7 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-104.0
+70.0
  20
 112.0
  30
@@ -8883,9 +8529,9 @@ _ARCHTICK
   0
 INSERT
   5
-1D4
+1DC
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8895,7 +8541,7 @@ AcDbBlockReference
   2
 _ARCHTICK
  10
-104.0
+70.0
  20
 113.0
  30
@@ -8909,9 +8555,9 @@ _ARCHTICK
   0
 LINE
   5
-1D6
+1DE
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8919,13 +8565,13 @@ AcDbEntity
 100
 AcDbLine
  10
-104.0
+70.0
  20
 112.0
  30
 0.0
  11
-104.0
+70.0
  21
 113.0
  31
@@ -8933,9 +8579,9 @@ AcDbLine
   0
 MTEXT
   5
-1D7
+1DF
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8943,7 +8589,7 @@ COTES
 100
 AcDbMText
  10
-103.775
+69.775
  20
 112.5
  30
@@ -8961,9 +8607,9 @@ OpenSansCondensed-Light
   0
 POINT
   5
-1D8
+1E0
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8971,7 +8617,7 @@ Defpoints
 100
 AcDbPoint
  10
-104.0
+70.0
  20
 112.0
  30
@@ -8979,9 +8625,9 @@ AcDbPoint
   0
 POINT
   5
-1D9
+1E1
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -8989,7 +8635,7 @@ Defpoints
 100
 AcDbPoint
  10
-112.0
+78.0
  20
 112.0
  30
@@ -8997,9 +8643,9 @@ AcDbPoint
   0
 POINT
   5
-1DA
+1E2
 330
-1CD
+1D5
 100
 AcDbEntity
   8
@@ -9007,7 +8653,7 @@ Defpoints
 100
 AcDbPoint
  10
-112.0
+78.0
  20
 113.0
  30
@@ -9015,393 +8661,9 @@ AcDbPoint
   0
 ENDBLK
   5
-1CF
+1D7
 330
-1CD
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-1DD
-330
-1DC
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D17
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D17
-  1
-
-  0
-LINE
-  5
-1DF
-330
-1DC
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-112.0
- 20
-111.875
- 30
-0.0
- 11
-112.0
- 21
-98.70000000000002
- 31
-0.0
-  0
-LINE
-  5
-1E0
-330
-1DC
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-112.0
- 20
-98.70000000000002
- 30
-0.0
- 11
-112.0
- 21
-98.35000000000001
- 31
-0.0
-  0
-LINE
-  5
-1E1
-330
-1DC
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-112.0
- 20
-98.35000000000001
- 30
-0.0
- 11
-112.0
- 21
-97.75000000000001
- 31
-0.0
-  0
-MTEXT
-  5
-1E2
-330
-1DC
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
-111.775
- 20
-97.87500000000001
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-0
-  7
-OpenSansCondensed-Light
- 50
-90.0
-  0
-POINT
-  5
-1E3
-330
-1DC
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-112.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
-  5
-1E4
-330
-1DC
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-112.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
-  5
-1E5
-330
-1DC
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-112.0
- 20
-98.00000000000001
- 30
-0.0
-  0
-ENDBLK
-  5
-1DE
-330
-1DC
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-1E8
-330
-1E7
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-*D18
- 70
-1
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-*D18
-  1
-
-  0
-LINE
-  5
-1EA
-330
-1E7
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-179.0
- 20
-111.875
- 30
-0.0
- 11
-179.0
- 21
-98.7
- 31
-0.0
-  0
-LINE
-  5
-1EB
-330
-1E7
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-179.0
- 20
-98.7
- 30
-0.0
- 11
-179.0
- 21
-98.35
- 31
-0.0
-  0
-LINE
-  5
-1EC
-330
-1E7
-100
-AcDbEntity
-  8
-0
-100
-AcDbLine
- 10
-179.0
- 20
-98.35
- 30
-0.0
- 11
-179.0
- 21
-97.0
- 31
-0.0
-  0
-MTEXT
-  5
-1ED
-330
-1E7
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbMText
- 10
-178.775
- 20
-97.5
- 30
-0.0
- 40
-0.25
- 71
-5
-  1
-6700
-  7
-OpenSansCondensed-Light
- 50
-90.0
-  0
-POINT
-  5
-1EE
-330
-1E7
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-112.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
-  5
-1EF
-330
-1E7
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-179.0
- 20
-112.0
- 30
-0.0
-  0
-POINT
-  5
-1F0
-330
-1E7
-100
-AcDbEntity
-  8
-Defpoints
-100
-AcDbPoint
- 10
-179.0
- 20
-98.0
- 30
-0.0
-  0
-ENDBLK
-  5
-1E9
-330
-1E7
+1D5
 100
 AcDbEntity
   8
@@ -9415,182 +8677,6 @@ SECTION
   2
 ENTITIES
   0
-LWPOLYLINE
-  5
-8E
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbPolyline
- 90
-40
- 70
-0
- 10
-0.0
- 20
-112.0
- 10
-1.717948717948719
- 20
-112.0
- 10
-3.435897435897436
- 20
-112.0
- 10
-5.153846153846156
- 20
-112.0
- 10
-6.871794871794875
- 20
-112.0
- 10
-8.589743589743593
- 20
-112.0
- 10
-10.307692307692314
- 20
-112.0
- 10
-12.025641025641033
- 20
-112.0
- 10
-13.743589743589734
- 20
-112.0
- 10
-15.46153846153846
- 20
-112.0
- 10
-17.179487179487186
- 20
-112.0
- 10
-18.897435897435887
- 20
-112.0
- 10
-20.615384615384606
- 20
-112.0
- 10
-22.333333333333343
- 20
-112.0
- 10
-24.05128205128205
- 20
-112.0
- 10
-25.769230769230784
- 20
-112.0
- 10
-27.487179487179482
- 20
-112.0
- 10
-29.2051282051282
- 20
-112.0
- 10
-30.923076923076923
- 20
-112.0
- 10
-32.64102564102565
- 20
-112.0
- 10
-34.35897435897437
- 20
-112.0
- 10
-36.076923076923066
- 20
-112.0
- 10
-37.79487179487179
- 20
-112.0
- 10
-39.51282051282051
- 20
-112.0
- 10
-41.23076923076923
- 20
-112.0
- 10
-42.94871794871794
- 20
-112.0
- 10
-44.66666666666668
- 20
-112.0
- 10
-46.38461538461539
- 20
-112.0
- 10
-48.1025641025641
- 20
-112.0
- 10
-49.82051282051283
- 20
-112.0
- 10
-51.538461538461554
- 20
-112.0
- 10
-53.256410256410255
- 20
-112.0
- 10
-54.97435897435898
- 20
-112.0
- 10
-56.69230769230769
- 20
-112.0
- 10
-58.410256410256416
- 20
-112.0
- 10
-60.12820512820514
- 20
-112.0
- 10
-61.846153846153854
- 20
-112.0
- 10
-63.56410256410256
- 20
-112.0
- 10
-65.28205128205127
- 20
-112.0
- 10
-67.0
- 20
-112.0
-  0
 LINE
   5
 8F
@@ -9603,19 +8689,19 @@ VISIBLE
 100
 AcDbLine
  10
-67.0
+-2.0
  20
 112.0
  30
 0.0
  11
-67.0
+65.0
  21
-113.0
+112.0
  31
 0.0
   0
-LWPOLYLINE
+LINE
   5
 90
 330
@@ -9625,171 +8711,19 @@ AcDbEntity
   8
 VISIBLE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
+65.0
+ 20
+112.0
+ 30
 0.0
- 20
+ 11
+65.0
+ 21
 113.0
- 10
-1.717948717948719
- 20
-113.0
- 10
-3.435897435897436
- 20
-113.0
- 10
-5.153846153846156
- 20
-113.0
- 10
-6.871794871794875
- 20
-113.0
- 10
-8.589743589743593
- 20
-113.0
- 10
-10.307692307692314
- 20
-113.0
- 10
-12.025641025641033
- 20
-113.0
- 10
-13.743589743589734
- 20
-113.0
- 10
-15.46153846153846
- 20
-113.0
- 10
-17.179487179487186
- 20
-113.0
- 10
-18.897435897435887
- 20
-113.0
- 10
-20.615384615384606
- 20
-113.0
- 10
-22.333333333333343
- 20
-113.0
- 10
-24.05128205128205
- 20
-113.0
- 10
-25.769230769230784
- 20
-113.0
- 10
-27.487179487179482
- 20
-113.0
- 10
-29.2051282051282
- 20
-113.0
- 10
-30.923076923076923
- 20
-113.0
- 10
-32.64102564102565
- 20
-113.0
- 10
-34.35897435897437
- 20
-113.0
- 10
-36.076923076923066
- 20
-113.0
- 10
-37.79487179487179
- 20
-113.0
- 10
-39.51282051282051
- 20
-113.0
- 10
-41.23076923076923
- 20
-113.0
- 10
-42.94871794871794
- 20
-113.0
- 10
-44.66666666666668
- 20
-113.0
- 10
-46.38461538461539
- 20
-113.0
- 10
-48.1025641025641
- 20
-113.0
- 10
-49.82051282051283
- 20
-113.0
- 10
-51.538461538461554
- 20
-113.0
- 10
-53.256410256410255
- 20
-113.0
- 10
-54.97435897435898
- 20
-113.0
- 10
-56.69230769230769
- 20
-113.0
- 10
-58.410256410256416
- 20
-113.0
- 10
-60.12820512820514
- 20
-113.0
- 10
-61.846153846153854
- 20
-113.0
- 10
-63.56410256410256
- 20
-113.0
- 10
-65.28205128205127
- 20
-113.0
- 10
-67.0
- 20
-113.0
+ 31
+0.0
   0
 LINE
   5
@@ -9803,19 +8737,19 @@ VISIBLE
 100
 AcDbLine
  10
-0.0
+-2.0
  20
 113.0
  30
 0.0
  11
-0.0
+65.0
  21
-112.0
+113.0
  31
 0.0
   0
-LWPOLYLINE
+LINE
   5
 92
 330
@@ -9823,175 +8757,23 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-CACHE
+VISIBLE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-67.0
+-2.0
  20
-112.0
- 10
-65.28205128205128
- 20
-112.0
- 10
-63.56410256410256
- 20
-112.0
- 10
-61.84615384615385
- 20
-112.0
- 10
-60.12820512820513
- 20
-112.0
- 10
-58.41025641025641
- 20
-112.0
- 10
-56.69230769230769
- 20
-112.0
- 10
-54.97435897435897
- 20
-112.0
- 10
-53.256410256410255
- 20
-112.0
- 10
-51.53846153846154
- 20
-112.0
- 10
-49.82051282051282
- 20
-112.0
- 10
-48.102564102564095
- 20
-112.0
- 10
-46.38461538461539
- 20
-112.0
- 10
-44.66666666666667
- 20
-112.0
- 10
-42.94871794871794
- 20
-112.0
- 10
-41.230769230769226
- 20
-112.0
- 10
-39.51282051282051
- 20
-112.0
- 10
-37.794871794871796
- 20
-112.0
- 10
-36.07692307692308
- 20
-112.0
- 10
-34.35897435897435
- 20
-112.0
- 10
-32.64102564102564
- 20
-112.0
- 10
-30.923076923076927
- 20
-112.0
- 10
-29.205128205128197
- 20
-112.0
- 10
-27.487179487179475
- 20
-112.0
- 10
-25.76923076923076
- 20
-112.0
- 10
-24.051282051282044
- 20
-112.0
- 10
-22.33333333333333
- 20
-112.0
- 10
-20.615384615384606
- 20
-112.0
- 10
-18.897435897435884
- 20
-112.0
- 10
-17.179487179487168
- 20
-112.0
- 10
-15.461538461538455
- 20
-112.0
- 10
-13.743589743589741
- 20
-112.0
- 10
-12.025641025641018
- 20
-112.0
- 10
-10.307692307692296
- 20
-112.0
- 10
-8.589743589743577
- 20
-112.0
- 10
-6.8717948717948625
- 20
-112.0
- 10
-5.153846153846151
- 20
-112.0
- 10
-3.4358974358974237
- 20
-112.0
- 10
-1.7179487179487005
- 20
-112.0
- 10
+113.0
+ 30
 0.0
- 20
+ 11
+-2.0
+ 21
 112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 93
 330
@@ -10001,173 +8783,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-67.0
+-2.0
  20
-113.0
- 10
-65.28205128205128
- 20
-113.0
- 10
-63.56410256410256
- 20
-113.0
- 10
-61.84615384615385
- 20
-113.0
- 10
-60.12820512820513
- 20
-113.0
- 10
-58.41025641025641
- 20
-113.0
- 10
-56.69230769230769
- 20
-113.0
- 10
-54.97435897435897
- 20
-113.0
- 10
-53.256410256410255
- 20
-113.0
- 10
-51.53846153846154
- 20
-113.0
- 10
-49.82051282051282
- 20
-113.0
- 10
-48.102564102564095
- 20
-113.0
- 10
-46.38461538461539
- 20
-113.0
- 10
-44.66666666666667
- 20
-113.0
- 10
-42.94871794871794
- 20
-113.0
- 10
-41.230769230769226
- 20
-113.0
- 10
-39.51282051282051
- 20
-113.0
- 10
-37.794871794871796
- 20
-113.0
- 10
-36.07692307692308
- 20
-113.0
- 10
-34.35897435897435
- 20
-113.0
- 10
-32.64102564102564
- 20
-113.0
- 10
-30.923076923076927
- 20
-113.0
- 10
-29.205128205128197
- 20
-113.0
- 10
-27.487179487179475
- 20
-113.0
- 10
-25.76923076923076
- 20
-113.0
- 10
-24.051282051282044
- 20
-113.0
- 10
-22.33333333333333
- 20
-113.0
- 10
-20.615384615384606
- 20
-113.0
- 10
-18.897435897435884
- 20
-113.0
- 10
-17.179487179487168
- 20
-113.0
- 10
-15.461538461538455
- 20
-113.0
- 10
-13.743589743589741
- 20
-113.0
- 10
-12.025641025641018
- 20
-113.0
- 10
-10.307692307692296
- 20
-113.0
- 10
-8.589743589743577
- 20
-113.0
- 10
-6.8717948717948625
- 20
-113.0
- 10
-5.153846153846151
- 20
-113.0
- 10
-3.4358974358974237
- 20
-113.0
- 10
-1.7179487179487005
- 20
-113.0
- 10
+112.0
+ 30
 0.0
- 20
-113.0
+ 11
+65.0
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 94
 330
@@ -10177,173 +8807,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-20.95
+-2.0
  20
-112.0
- 10
-20.862820512820512
- 20
-112.0
- 10
-20.775641025641026
- 20
-112.0
- 10
-20.68846153846154
- 20
-112.0
- 10
-20.601282051282052
- 20
-112.0
- 10
-20.514102564102565
- 20
-112.0
- 10
-20.426923076923078
- 20
-112.0
- 10
-20.339743589743588
- 20
-112.0
- 10
-20.2525641025641
- 20
-112.0
- 10
-20.165384615384614
- 20
-112.0
- 10
-20.078205128205127
- 20
-112.0
- 10
-19.99102564102564
- 20
-112.0
- 10
-19.903846153846153
- 20
-112.0
- 10
-19.816666666666666
- 20
-112.0
- 10
-19.72948717948718
- 20
-112.0
- 10
-19.642307692307693
- 20
-112.0
- 10
-19.555128205128206
- 20
-112.0
- 10
-19.46794871794872
- 20
-112.0
- 10
-19.380769230769232
- 20
-112.0
- 10
-19.293589743589745
- 20
-112.0
- 10
-19.206410256410255
- 20
-112.0
- 10
-19.119230769230768
- 20
-112.0
- 10
-19.03205128205128
- 20
-112.0
- 10
-18.944871794871794
- 20
-112.0
- 10
-18.857692307692307
- 20
-112.0
- 10
-18.77051282051282
- 20
-112.0
- 10
-18.683333333333334
- 20
-112.0
- 10
-18.596153846153847
- 20
-112.0
- 10
-18.50897435897436
- 20
-112.0
- 10
-18.421794871794873
- 20
-112.0
- 10
-18.334615384615386
- 20
-112.0
- 10
-18.2474358974359
- 20
-112.0
- 10
-18.160256410256412
- 20
-112.0
- 10
-18.073076923076922
- 20
-112.0
- 10
-17.985897435897435
- 20
-112.0
- 10
-17.898717948717948
- 20
-112.0
- 10
-17.81153846153846
- 20
-112.0
- 10
-17.724358974358974
- 20
-112.0
- 10
-17.637179487179488
- 20
-112.0
- 10
-17.55
- 20
-112.0
+113.0
+ 30
+0.0
+ 11
+65.0
+ 21
+113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 95
 330
@@ -10353,173 +8831,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-17.55
+15.55
  20
 112.0
- 10
-17.637179487179488
- 20
+ 30
+0.0
+ 11
+18.95
+ 21
 112.0
- 10
-17.724358974358974
- 20
-112.0
- 10
-17.81153846153846
- 20
-112.0
- 10
-17.898717948717948
- 20
-112.0
- 10
-17.985897435897435
- 20
-112.0
- 10
-18.073076923076922
- 20
-112.0
- 10
-18.160256410256412
- 20
-112.0
- 10
-18.2474358974359
- 20
-112.0
- 10
-18.334615384615386
- 20
-112.0
- 10
-18.421794871794873
- 20
-112.0
- 10
-18.50897435897436
- 20
-112.0
- 10
-18.596153846153847
- 20
-112.0
- 10
-18.683333333333334
- 20
-112.0
- 10
-18.77051282051282
- 20
-112.0
- 10
-18.857692307692307
- 20
-112.0
- 10
-18.944871794871794
- 20
-112.0
- 10
-19.03205128205128
- 20
-112.0
- 10
-19.119230769230768
- 20
-112.0
- 10
-19.206410256410255
- 20
-112.0
- 10
-19.293589743589745
- 20
-112.0
- 10
-19.380769230769232
- 20
-112.0
- 10
-19.46794871794872
- 20
-112.0
- 10
-19.555128205128206
- 20
-112.0
- 10
-19.642307692307693
- 20
-112.0
- 10
-19.72948717948718
- 20
-112.0
- 10
-19.816666666666666
- 20
-112.0
- 10
-19.903846153846153
- 20
-112.0
- 10
-19.99102564102564
- 20
-112.0
- 10
-20.078205128205127
- 20
-112.0
- 10
-20.165384615384614
- 20
-112.0
- 10
-20.2525641025641
- 20
-112.0
- 10
-20.339743589743588
- 20
-112.0
- 10
-20.426923076923075
- 20
-112.0
- 10
-20.514102564102565
- 20
-112.0
- 10
-20.601282051282052
- 20
-112.0
- 10
-20.68846153846154
- 20
-112.0
- 10
-20.775641025641026
- 20
-112.0
- 10
-20.862820512820512
- 20
-112.0
- 10
-20.95
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 96
 330
@@ -10529,173 +8855,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-49.45
+15.55
  20
 112.0
- 10
-49.36282051282051
- 20
+ 30
+0.0
+ 11
+18.95
+ 21
 112.0
- 10
-49.27564102564103
- 20
-112.0
- 10
-49.18846153846154
- 20
-112.0
- 10
-49.101282051282055
- 20
-112.0
- 10
-49.014102564102565
- 20
-112.0
- 10
-48.92692307692308
- 20
-112.0
- 10
-48.83974358974359
- 20
-112.0
- 10
-48.75256410256411
- 20
-112.0
- 10
-48.66538461538462
- 20
-112.0
- 10
-48.57820512820513
- 20
-112.0
- 10
-48.491025641025644
- 20
-112.0
- 10
-48.40384615384615
- 20
-112.0
- 10
-48.31666666666667
- 20
-112.0
- 10
-48.22948717948718
- 20
-112.0
- 10
-48.142307692307696
- 20
-112.0
- 10
-48.055128205128206
- 20
-112.0
- 10
-47.967948717948715
- 20
-112.0
- 10
-47.88076923076923
- 20
-112.0
- 10
-47.79358974358974
- 20
-112.0
- 10
-47.70641025641026
- 20
-112.0
- 10
-47.61923076923077
- 20
-112.0
- 10
-47.532051282051285
- 20
-112.0
- 10
-47.444871794871794
- 20
-112.0
- 10
-47.357692307692304
- 20
-112.0
- 10
-47.27051282051282
- 20
-112.0
- 10
-47.18333333333333
- 20
-112.0
- 10
-47.09615384615385
- 20
-112.0
- 10
-47.008974358974356
- 20
-112.0
- 10
-46.92179487179487
- 20
-112.0
- 10
-46.83461538461538
- 20
-112.0
- 10
-46.7474358974359
- 20
-112.0
- 10
-46.66025641025641
- 20
-112.0
- 10
-46.57307692307692
- 20
-112.0
- 10
-46.485897435897435
- 20
-112.0
- 10
-46.398717948717945
- 20
-112.0
- 10
-46.31153846153846
- 20
-112.0
- 10
-46.22435897435897
- 20
-112.0
- 10
-46.13717948717949
- 20
-112.0
- 10
-46.05
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 97
 330
@@ -10705,173 +8879,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-46.05
+44.05
  20
 112.0
- 10
-46.13717948717949
- 20
+ 30
+0.0
+ 11
+47.45
+ 21
 112.0
- 10
-46.22435897435897
- 20
-112.0
- 10
-46.31153846153846
- 20
-112.0
- 10
-46.398717948717945
- 20
-112.0
- 10
-46.485897435897435
- 20
-112.0
- 10
-46.57307692307692
- 20
-112.0
- 10
-46.66025641025641
- 20
-112.0
- 10
-46.7474358974359
- 20
-112.0
- 10
-46.83461538461538
- 20
-112.0
- 10
-46.92179487179487
- 20
-112.0
- 10
-47.008974358974356
- 20
-112.0
- 10
-47.09615384615385
- 20
-112.0
- 10
-47.18333333333333
- 20
-112.0
- 10
-47.27051282051282
- 20
-112.0
- 10
-47.357692307692304
- 20
-112.0
- 10
-47.444871794871794
- 20
-112.0
- 10
-47.532051282051285
- 20
-112.0
- 10
-47.61923076923077
- 20
-112.0
- 10
-47.70641025641026
- 20
-112.0
- 10
-47.79358974358974
- 20
-112.0
- 10
-47.88076923076923
- 20
-112.0
- 10
-47.967948717948715
- 20
-112.0
- 10
-48.055128205128206
- 20
-112.0
- 10
-48.142307692307696
- 20
-112.0
- 10
-48.22948717948718
- 20
-112.0
- 10
-48.31666666666667
- 20
-112.0
- 10
-48.40384615384615
- 20
-112.0
- 10
-48.491025641025644
- 20
-112.0
- 10
-48.57820512820513
- 20
-112.0
- 10
-48.66538461538462
- 20
-112.0
- 10
-48.7525641025641
- 20
-112.0
- 10
-48.83974358974359
- 20
-112.0
- 10
-48.92692307692308
- 20
-112.0
- 10
-49.014102564102565
- 20
-112.0
- 10
-49.101282051282055
- 20
-112.0
- 10
-49.18846153846154
- 20
-112.0
- 10
-49.27564102564103
- 20
-112.0
- 10
-49.36282051282051
- 20
-112.0
- 10
-49.45
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 98
 330
@@ -10881,173 +8903,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-6.7
+44.05
  20
 112.0
- 10
-6.612820512820513
- 20
+ 30
+0.0
+ 11
+47.45
+ 21
 112.0
- 10
-6.5256410256410255
- 20
-112.0
- 10
-6.438461538461539
- 20
-112.0
- 10
-6.351282051282052
- 20
-112.0
- 10
-6.264102564102564
- 20
-112.0
- 10
-6.176923076923077
- 20
-112.0
- 10
-6.089743589743589
- 20
-112.0
- 10
-6.0025641025641026
- 20
-112.0
- 10
-5.915384615384616
- 20
-112.0
- 10
-5.828205128205128
- 20
-112.0
- 10
-5.741025641025641
- 20
-112.0
- 10
-5.653846153846154
- 20
-112.0
- 10
-5.566666666666667
- 20
-112.0
- 10
-5.47948717948718
- 20
-112.0
- 10
-5.392307692307693
- 20
-112.0
- 10
-5.305128205128205
- 20
-112.0
- 10
-5.217948717948718
- 20
-112.0
- 10
-5.130769230769231
- 20
-112.0
- 10
-5.043589743589743
- 20
-112.0
- 10
-4.956410256410257
- 20
-112.0
- 10
-4.86923076923077
- 20
-112.0
- 10
-4.782051282051282
- 20
-112.0
- 10
-4.694871794871794
- 20
-112.0
- 10
-4.607692307692308
- 20
-112.0
- 10
-4.52051282051282
- 20
-112.0
- 10
-4.433333333333334
- 20
-112.0
- 10
-4.346153846153846
- 20
-112.0
- 10
-4.258974358974359
- 20
-112.0
- 10
-4.171794871794872
- 20
-112.0
- 10
-4.084615384615385
- 20
-112.0
- 10
-3.9974358974358974
- 20
-112.0
- 10
-3.9102564102564097
- 20
-112.0
- 10
-3.823076923076923
- 20
-112.0
- 10
-3.735897435897436
- 20
-112.0
- 10
-3.6487179487179486
- 20
-112.0
- 10
-3.5615384615384618
- 20
-112.0
- 10
-3.4743589743589745
- 20
-112.0
- 10
-3.387179487179487
- 20
-112.0
- 10
-3.3
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 99
 330
@@ -11057,173 +8927,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-3.3
+1.2999999999999998
  20
 112.0
- 10
-3.387179487179487
- 20
+ 30
+0.0
+ 11
+4.7
+ 21
 112.0
- 10
-3.474358974358974
- 20
-112.0
- 10
-3.5615384615384613
- 20
-112.0
- 10
-3.6487179487179486
- 20
-112.0
- 10
-3.7358974358974355
- 20
-112.0
- 10
-3.823076923076923
- 20
-112.0
- 10
-3.9102564102564097
- 20
-112.0
- 10
-3.9974358974358974
- 20
-112.0
- 10
-4.084615384615385
- 20
-112.0
- 10
-4.171794871794871
- 20
-112.0
- 10
-4.258974358974359
- 20
-112.0
- 10
-4.346153846153846
- 20
-112.0
- 10
-4.433333333333334
- 20
-112.0
- 10
-4.52051282051282
- 20
-112.0
- 10
-4.607692307692308
- 20
-112.0
- 10
-4.694871794871794
- 20
-112.0
- 10
-4.782051282051283
- 20
-112.0
- 10
-4.869230769230769
- 20
-112.0
- 10
-4.956410256410256
- 20
-112.0
- 10
-5.043589743589743
- 20
-112.0
- 10
-5.13076923076923
- 20
-112.0
- 10
-5.217948717948717
- 20
-112.0
- 10
-5.305128205128206
- 20
-112.0
- 10
-5.392307692307692
- 20
-112.0
- 10
-5.479487179487179
- 20
-112.0
- 10
-5.566666666666666
- 20
-112.0
- 10
-5.653846153846153
- 20
-112.0
- 10
-5.741025641025641
- 20
-112.0
- 10
-5.828205128205129
- 20
-112.0
- 10
-5.915384615384616
- 20
-112.0
- 10
-6.0025641025641026
- 20
-112.0
- 10
-6.089743589743589
- 20
-112.0
- 10
-6.176923076923077
- 20
-112.0
- 10
-6.264102564102564
- 20
-112.0
- 10
-6.351282051282052
- 20
-112.0
- 10
-6.438461538461539
- 20
-112.0
- 10
-6.5256410256410255
- 20
-112.0
- 10
-6.612820512820513
- 20
-112.0
- 10
-6.7
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 9A
 330
@@ -11233,173 +8951,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-20.95
+1.2999999999999998
  20
 112.0
- 10
-20.862820512820512
- 20
+ 30
+0.0
+ 11
+4.7
+ 21
 112.0
- 10
-20.775641025641026
- 20
-112.0
- 10
-20.68846153846154
- 20
-112.0
- 10
-20.601282051282052
- 20
-112.0
- 10
-20.514102564102565
- 20
-112.0
- 10
-20.426923076923078
- 20
-112.0
- 10
-20.339743589743588
- 20
-112.0
- 10
-20.2525641025641
- 20
-112.0
- 10
-20.165384615384614
- 20
-112.0
- 10
-20.078205128205127
- 20
-112.0
- 10
-19.99102564102564
- 20
-112.0
- 10
-19.903846153846153
- 20
-112.0
- 10
-19.816666666666666
- 20
-112.0
- 10
-19.72948717948718
- 20
-112.0
- 10
-19.642307692307693
- 20
-112.0
- 10
-19.555128205128206
- 20
-112.0
- 10
-19.46794871794872
- 20
-112.0
- 10
-19.380769230769232
- 20
-112.0
- 10
-19.293589743589745
- 20
-112.0
- 10
-19.206410256410255
- 20
-112.0
- 10
-19.119230769230768
- 20
-112.0
- 10
-19.03205128205128
- 20
-112.0
- 10
-18.944871794871794
- 20
-112.0
- 10
-18.857692307692307
- 20
-112.0
- 10
-18.77051282051282
- 20
-112.0
- 10
-18.683333333333334
- 20
-112.0
- 10
-18.596153846153847
- 20
-112.0
- 10
-18.50897435897436
- 20
-112.0
- 10
-18.421794871794873
- 20
-112.0
- 10
-18.334615384615386
- 20
-112.0
- 10
-18.2474358974359
- 20
-112.0
- 10
-18.160256410256412
- 20
-112.0
- 10
-18.073076923076922
- 20
-112.0
- 10
-17.985897435897435
- 20
-112.0
- 10
-17.898717948717948
- 20
-112.0
- 10
-17.81153846153846
- 20
-112.0
- 10
-17.724358974358974
- 20
-112.0
- 10
-17.637179487179488
- 20
-112.0
- 10
-17.55
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 9B
 330
@@ -11409,173 +8975,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-17.55
+15.55
  20
 112.0
- 10
-17.637179487179488
- 20
+ 30
+0.0
+ 11
+18.95
+ 21
 112.0
- 10
-17.724358974358974
- 20
-112.0
- 10
-17.81153846153846
- 20
-112.0
- 10
-17.898717948717948
- 20
-112.0
- 10
-17.985897435897435
- 20
-112.0
- 10
-18.073076923076922
- 20
-112.0
- 10
-18.160256410256412
- 20
-112.0
- 10
-18.2474358974359
- 20
-112.0
- 10
-18.334615384615386
- 20
-112.0
- 10
-18.421794871794873
- 20
-112.0
- 10
-18.50897435897436
- 20
-112.0
- 10
-18.596153846153847
- 20
-112.0
- 10
-18.683333333333334
- 20
-112.0
- 10
-18.77051282051282
- 20
-112.0
- 10
-18.857692307692307
- 20
-112.0
- 10
-18.944871794871794
- 20
-112.0
- 10
-19.03205128205128
- 20
-112.0
- 10
-19.119230769230768
- 20
-112.0
- 10
-19.206410256410255
- 20
-112.0
- 10
-19.293589743589745
- 20
-112.0
- 10
-19.380769230769232
- 20
-112.0
- 10
-19.46794871794872
- 20
-112.0
- 10
-19.555128205128206
- 20
-112.0
- 10
-19.642307692307693
- 20
-112.0
- 10
-19.72948717948718
- 20
-112.0
- 10
-19.816666666666666
- 20
-112.0
- 10
-19.903846153846153
- 20
-112.0
- 10
-19.99102564102564
- 20
-112.0
- 10
-20.078205128205127
- 20
-112.0
- 10
-20.165384615384614
- 20
-112.0
- 10
-20.2525641025641
- 20
-112.0
- 10
-20.339743589743588
- 20
-112.0
- 10
-20.426923076923075
- 20
-112.0
- 10
-20.514102564102565
- 20
-112.0
- 10
-20.601282051282052
- 20
-112.0
- 10
-20.68846153846154
- 20
-112.0
- 10
-20.775641025641026
- 20
-112.0
- 10
-20.862820512820512
- 20
-112.0
- 10
-20.95
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 9C
 330
@@ -11585,173 +8999,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-54.5
+15.55
  20
 112.0
- 10
-53.42307692307692
- 20
+ 30
+0.0
+ 11
+18.95
+ 21
 112.0
- 10
-52.34615384615385
- 20
-112.0
- 10
-51.269230769230774
- 20
-112.0
- 10
-50.19230769230769
- 20
-112.0
- 10
-49.11538461538461
- 20
-112.0
- 10
-48.03846153846154
- 20
-112.0
- 10
-46.96153846153846
- 20
-112.0
- 10
-45.88461538461539
- 20
-112.0
- 10
-44.80769230769231
- 20
-112.0
- 10
-43.73076923076923
- 20
-112.0
- 10
-42.65384615384615
- 20
-112.0
- 10
-41.57692307692308
- 20
-112.0
- 10
-40.5
- 20
-112.0
- 10
-39.42307692307693
- 20
-112.0
- 10
-38.34615384615385
- 20
-112.0
- 10
-37.269230769230774
- 20
-112.0
- 10
-36.19230769230769
- 20
-112.0
- 10
-35.11538461538461
- 20
-112.0
- 10
-34.03846153846154
- 20
-112.0
- 10
-32.96153846153847
- 20
-112.0
- 10
-31.884615384615387
- 20
-112.0
- 10
-30.807692307692307
- 20
-112.0
- 10
-29.730769230769234
- 20
-112.0
- 10
-28.653846153846157
- 20
-112.0
- 10
-27.57692307692308
- 20
-112.0
- 10
-26.5
- 20
-112.0
- 10
-25.423076923076923
- 20
-112.0
- 10
-24.346153846153843
- 20
-112.0
- 10
-23.269230769230763
- 20
-112.0
- 10
-22.192307692307693
- 20
-112.0
- 10
-21.11538461538462
- 20
-112.0
- 10
-20.038461538461537
- 20
-112.0
- 10
-18.96153846153846
- 20
-112.0
- 10
-17.884615384615387
- 20
-112.0
- 10
-16.807692307692314
- 20
-112.0
- 10
-15.730769230769234
- 20
-112.0
- 10
-14.653846153846155
- 20
-112.0
- 10
-13.576923076923078
- 20
-112.0
- 10
-12.5
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 9D
 330
@@ -11761,173 +9023,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-12.5
+10.5
  20
 112.0
- 10
-13.576923076923077
- 20
+ 30
+0.0
+ 11
+52.5
+ 21
 112.0
- 10
-14.653846153846155
- 20
-112.0
- 10
-15.730769230769232
- 20
-112.0
- 10
-16.807692307692307
- 20
-112.0
- 10
-17.884615384615383
- 20
-112.0
- 10
-18.96153846153846
- 20
-112.0
- 10
-20.038461538461533
- 20
-112.0
- 10
-21.11538461538461
- 20
-112.0
- 10
-22.192307692307693
- 20
-112.0
- 10
-23.26923076923076
- 20
-112.0
- 10
-24.346153846153847
- 20
-112.0
- 10
-25.42307692307692
- 20
-112.0
- 10
-26.5
- 20
-112.0
- 10
-27.576923076923077
- 20
-112.0
- 10
-28.653846153846153
- 20
-112.0
- 10
-29.730769230769223
- 20
-112.0
- 10
-30.80769230769231
- 20
-112.0
- 10
-31.88461538461538
- 20
-112.0
- 10
-32.96153846153845
- 20
-112.0
- 10
-34.03846153846153
- 20
-112.0
- 10
-35.115384615384606
- 20
-112.0
- 10
-36.192307692307686
- 20
-112.0
- 10
-37.26923076923078
- 20
-112.0
- 10
-38.346153846153854
- 20
-112.0
- 10
-39.42307692307692
- 20
-112.0
- 10
-40.5
- 20
-112.0
- 10
-41.57692307692307
- 20
-112.0
- 10
-42.65384615384615
- 20
-112.0
- 10
-43.73076923076924
- 20
-112.0
- 10
-44.80769230769231
- 20
-112.0
- 10
-45.88461538461538
- 20
-112.0
- 10
-46.96153846153847
- 20
-112.0
- 10
-48.03846153846154
- 20
-112.0
- 10
-49.115384615384606
- 20
-112.0
- 10
-50.192307692307686
- 20
-112.0
- 10
-51.26923076923077
- 20
-112.0
- 10
-52.34615384615384
- 20
-112.0
- 10
-53.42307692307691
- 20
-112.0
- 10
-54.5
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 9E
 330
@@ -11937,173 +9047,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-63.7
+10.5
  20
 112.0
- 10
-63.61282051282051
- 20
+ 30
+0.0
+ 11
+52.5
+ 21
 112.0
- 10
-63.52564102564103
- 20
-112.0
- 10
-63.43846153846154
- 20
-112.0
- 10
-63.351282051282055
- 20
-112.0
- 10
-63.264102564102565
- 20
-112.0
- 10
-63.17692307692308
- 20
-112.0
- 10
-63.08974358974359
- 20
-112.0
- 10
-63.00256410256411
- 20
-112.0
- 10
-62.91538461538462
- 20
-112.0
- 10
-62.82820512820513
- 20
-112.0
- 10
-62.741025641025644
- 20
-112.0
- 10
-62.65384615384615
- 20
-112.0
- 10
-62.56666666666667
- 20
-112.0
- 10
-62.47948717948718
- 20
-112.0
- 10
-62.392307692307696
- 20
-112.0
- 10
-62.305128205128206
- 20
-112.0
- 10
-62.217948717948715
- 20
-112.0
- 10
-62.13076923076923
- 20
-112.0
- 10
-62.04358974358974
- 20
-112.0
- 10
-61.95641025641026
- 20
-112.0
- 10
-61.86923076923077
- 20
-112.0
- 10
-61.782051282051285
- 20
-112.0
- 10
-61.694871794871794
- 20
-112.0
- 10
-61.607692307692304
- 20
-112.0
- 10
-61.52051282051282
- 20
-112.0
- 10
-61.43333333333333
- 20
-112.0
- 10
-61.34615384615385
- 20
-112.0
- 10
-61.258974358974356
- 20
-112.0
- 10
-61.17179487179487
- 20
-112.0
- 10
-61.08461538461538
- 20
-112.0
- 10
-60.9974358974359
- 20
-112.0
- 10
-60.91025641025641
- 20
-112.0
- 10
-60.82307692307692
- 20
-112.0
- 10
-60.735897435897435
- 20
-112.0
- 10
-60.648717948717945
- 20
-112.0
- 10
-60.56153846153846
- 20
-112.0
- 10
-60.47435897435897
- 20
-112.0
- 10
-60.38717948717949
- 20
-112.0
- 10
-60.3
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 9F
 330
@@ -12113,173 +9071,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-60.3
+58.3
  20
 112.0
- 10
-60.38717948717949
- 20
+ 30
+0.0
+ 11
+61.7
+ 21
 112.0
- 10
-60.47435897435897
- 20
-112.0
- 10
-60.56153846153846
- 20
-112.0
- 10
-60.648717948717945
- 20
-112.0
- 10
-60.735897435897435
- 20
-112.0
- 10
-60.82307692307692
- 20
-112.0
- 10
-60.91025641025641
- 20
-112.0
- 10
-60.9974358974359
- 20
-112.0
- 10
-61.08461538461538
- 20
-112.0
- 10
-61.17179487179487
- 20
-112.0
- 10
-61.258974358974356
- 20
-112.0
- 10
-61.34615384615385
- 20
-112.0
- 10
-61.43333333333333
- 20
-112.0
- 10
-61.52051282051282
- 20
-112.0
- 10
-61.607692307692304
- 20
-112.0
- 10
-61.694871794871794
- 20
-112.0
- 10
-61.782051282051285
- 20
-112.0
- 10
-61.86923076923077
- 20
-112.0
- 10
-61.95641025641026
- 20
-112.0
- 10
-62.04358974358974
- 20
-112.0
- 10
-62.13076923076923
- 20
-112.0
- 10
-62.217948717948715
- 20
-112.0
- 10
-62.305128205128206
- 20
-112.0
- 10
-62.392307692307696
- 20
-112.0
- 10
-62.47948717948718
- 20
-112.0
- 10
-62.56666666666667
- 20
-112.0
- 10
-62.65384615384615
- 20
-112.0
- 10
-62.741025641025644
- 20
-112.0
- 10
-62.82820512820513
- 20
-112.0
- 10
-62.91538461538462
- 20
-112.0
- 10
-63.0025641025641
- 20
-112.0
- 10
-63.08974358974359
- 20
-112.0
- 10
-63.17692307692308
- 20
-112.0
- 10
-63.264102564102565
- 20
-112.0
- 10
-63.351282051282055
- 20
-112.0
- 10
-63.43846153846154
- 20
-112.0
- 10
-63.52564102564103
- 20
-112.0
- 10
-63.61282051282051
- 20
-112.0
- 10
-63.7
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A0
 330
@@ -12289,173 +9095,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-49.45
+58.3
  20
 112.0
- 10
-49.36282051282051
- 20
+ 30
+0.0
+ 11
+61.7
+ 21
 112.0
- 10
-49.27564102564103
- 20
-112.0
- 10
-49.18846153846154
- 20
-112.0
- 10
-49.101282051282055
- 20
-112.0
- 10
-49.014102564102565
- 20
-112.0
- 10
-48.92692307692308
- 20
-112.0
- 10
-48.83974358974359
- 20
-112.0
- 10
-48.75256410256411
- 20
-112.0
- 10
-48.66538461538462
- 20
-112.0
- 10
-48.57820512820513
- 20
-112.0
- 10
-48.491025641025644
- 20
-112.0
- 10
-48.40384615384615
- 20
-112.0
- 10
-48.31666666666667
- 20
-112.0
- 10
-48.22948717948718
- 20
-112.0
- 10
-48.142307692307696
- 20
-112.0
- 10
-48.055128205128206
- 20
-112.0
- 10
-47.967948717948715
- 20
-112.0
- 10
-47.88076923076923
- 20
-112.0
- 10
-47.79358974358974
- 20
-112.0
- 10
-47.70641025641026
- 20
-112.0
- 10
-47.61923076923077
- 20
-112.0
- 10
-47.532051282051285
- 20
-112.0
- 10
-47.444871794871794
- 20
-112.0
- 10
-47.357692307692304
- 20
-112.0
- 10
-47.27051282051282
- 20
-112.0
- 10
-47.18333333333333
- 20
-112.0
- 10
-47.09615384615385
- 20
-112.0
- 10
-47.008974358974356
- 20
-112.0
- 10
-46.92179487179487
- 20
-112.0
- 10
-46.83461538461538
- 20
-112.0
- 10
-46.7474358974359
- 20
-112.0
- 10
-46.66025641025641
- 20
-112.0
- 10
-46.57307692307692
- 20
-112.0
- 10
-46.485897435897435
- 20
-112.0
- 10
-46.398717948717945
- 20
-112.0
- 10
-46.31153846153846
- 20
-112.0
- 10
-46.22435897435897
- 20
-112.0
- 10
-46.13717948717949
- 20
-112.0
- 10
-46.05
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A1
 330
@@ -12465,173 +9119,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-46.05
+44.05
  20
 112.0
- 10
-46.13717948717949
- 20
+ 30
+0.0
+ 11
+47.45
+ 21
 112.0
- 10
-46.22435897435897
- 20
-112.0
- 10
-46.31153846153846
- 20
-112.0
- 10
-46.398717948717945
- 20
-112.0
- 10
-46.485897435897435
- 20
-112.0
- 10
-46.57307692307692
- 20
-112.0
- 10
-46.66025641025641
- 20
-112.0
- 10
-46.7474358974359
- 20
-112.0
- 10
-46.83461538461538
- 20
-112.0
- 10
-46.92179487179487
- 20
-112.0
- 10
-47.008974358974356
- 20
-112.0
- 10
-47.09615384615385
- 20
-112.0
- 10
-47.18333333333333
- 20
-112.0
- 10
-47.27051282051282
- 20
-112.0
- 10
-47.357692307692304
- 20
-112.0
- 10
-47.444871794871794
- 20
-112.0
- 10
-47.532051282051285
- 20
-112.0
- 10
-47.61923076923077
- 20
-112.0
- 10
-47.70641025641026
- 20
-112.0
- 10
-47.79358974358974
- 20
-112.0
- 10
-47.88076923076923
- 20
-112.0
- 10
-47.967948717948715
- 20
-112.0
- 10
-48.055128205128206
- 20
-112.0
- 10
-48.142307692307696
- 20
-112.0
- 10
-48.22948717948718
- 20
-112.0
- 10
-48.31666666666667
- 20
-112.0
- 10
-48.40384615384615
- 20
-112.0
- 10
-48.491025641025644
- 20
-112.0
- 10
-48.57820512820513
- 20
-112.0
- 10
-48.66538461538462
- 20
-112.0
- 10
-48.7525641025641
- 20
-112.0
- 10
-48.83974358974359
- 20
-112.0
- 10
-48.92692307692308
- 20
-112.0
- 10
-49.014102564102565
- 20
-112.0
- 10
-49.101282051282055
- 20
-112.0
- 10
-49.18846153846154
- 20
-112.0
- 10
-49.27564102564103
- 20
-112.0
- 10
-49.36282051282051
- 20
-112.0
- 10
-49.45
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A2
 330
@@ -12641,173 +9143,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-20.95
+44.05
  20
-113.0
- 10
-20.862820512820512
- 20
-113.0
- 10
-20.775641025641026
- 20
-113.0
- 10
-20.68846153846154
- 20
-113.0
- 10
-20.601282051282052
- 20
-113.0
- 10
-20.514102564102565
- 20
-113.0
- 10
-20.426923076923078
- 20
-113.0
- 10
-20.339743589743588
- 20
-113.0
- 10
-20.2525641025641
- 20
-113.0
- 10
-20.165384615384614
- 20
-113.0
- 10
-20.078205128205127
- 20
-113.0
- 10
-19.99102564102564
- 20
-113.0
- 10
-19.903846153846153
- 20
-113.0
- 10
-19.816666666666666
- 20
-113.0
- 10
-19.72948717948718
- 20
-113.0
- 10
-19.642307692307693
- 20
-113.0
- 10
-19.555128205128206
- 20
-113.0
- 10
-19.46794871794872
- 20
-113.0
- 10
-19.380769230769232
- 20
-113.0
- 10
-19.293589743589745
- 20
-113.0
- 10
-19.206410256410255
- 20
-113.0
- 10
-19.119230769230768
- 20
-113.0
- 10
-19.03205128205128
- 20
-113.0
- 10
-18.944871794871794
- 20
-113.0
- 10
-18.857692307692307
- 20
-113.0
- 10
-18.77051282051282
- 20
-113.0
- 10
-18.683333333333334
- 20
-113.0
- 10
-18.596153846153847
- 20
-113.0
- 10
-18.50897435897436
- 20
-113.0
- 10
-18.421794871794873
- 20
-113.0
- 10
-18.334615384615386
- 20
-113.0
- 10
-18.2474358974359
- 20
-113.0
- 10
-18.160256410256412
- 20
-113.0
- 10
-18.073076923076922
- 20
-113.0
- 10
-17.985897435897435
- 20
-113.0
- 10
-17.898717948717948
- 20
-113.0
- 10
-17.81153846153846
- 20
-113.0
- 10
-17.724358974358974
- 20
-113.0
- 10
-17.637179487179488
- 20
-113.0
- 10
-17.55
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+47.45
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A3
 330
@@ -12817,173 +9167,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-17.55
+15.55
  20
 113.0
- 10
-17.637179487179488
- 20
+ 30
+0.0
+ 11
+18.95
+ 21
 113.0
- 10
-17.724358974358974
- 20
-113.0
- 10
-17.81153846153846
- 20
-113.0
- 10
-17.898717948717948
- 20
-113.0
- 10
-17.985897435897435
- 20
-113.0
- 10
-18.073076923076922
- 20
-113.0
- 10
-18.160256410256412
- 20
-113.0
- 10
-18.2474358974359
- 20
-113.0
- 10
-18.334615384615386
- 20
-113.0
- 10
-18.421794871794873
- 20
-113.0
- 10
-18.50897435897436
- 20
-113.0
- 10
-18.596153846153847
- 20
-113.0
- 10
-18.683333333333334
- 20
-113.0
- 10
-18.77051282051282
- 20
-113.0
- 10
-18.857692307692307
- 20
-113.0
- 10
-18.944871794871794
- 20
-113.0
- 10
-19.03205128205128
- 20
-113.0
- 10
-19.119230769230768
- 20
-113.0
- 10
-19.206410256410255
- 20
-113.0
- 10
-19.293589743589745
- 20
-113.0
- 10
-19.380769230769232
- 20
-113.0
- 10
-19.46794871794872
- 20
-113.0
- 10
-19.555128205128206
- 20
-113.0
- 10
-19.642307692307693
- 20
-113.0
- 10
-19.72948717948718
- 20
-113.0
- 10
-19.816666666666666
- 20
-113.0
- 10
-19.903846153846153
- 20
-113.0
- 10
-19.99102564102564
- 20
-113.0
- 10
-20.078205128205127
- 20
-113.0
- 10
-20.165384615384614
- 20
-113.0
- 10
-20.2525641025641
- 20
-113.0
- 10
-20.339743589743588
- 20
-113.0
- 10
-20.426923076923075
- 20
-113.0
- 10
-20.514102564102565
- 20
-113.0
- 10
-20.601282051282052
- 20
-113.0
- 10
-20.68846153846154
- 20
-113.0
- 10
-20.775641025641026
- 20
-113.0
- 10
-20.862820512820512
- 20
-113.0
- 10
-20.95
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A4
 330
@@ -12993,173 +9191,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-49.45
+15.55
  20
 113.0
- 10
-49.36282051282051
- 20
+ 30
+0.0
+ 11
+18.95
+ 21
 113.0
- 10
-49.27564102564103
- 20
-113.0
- 10
-49.18846153846154
- 20
-113.0
- 10
-49.101282051282055
- 20
-113.0
- 10
-49.014102564102565
- 20
-113.0
- 10
-48.92692307692308
- 20
-113.0
- 10
-48.83974358974359
- 20
-113.0
- 10
-48.75256410256411
- 20
-113.0
- 10
-48.66538461538462
- 20
-113.0
- 10
-48.57820512820513
- 20
-113.0
- 10
-48.491025641025644
- 20
-113.0
- 10
-48.40384615384615
- 20
-113.0
- 10
-48.31666666666667
- 20
-113.0
- 10
-48.22948717948718
- 20
-113.0
- 10
-48.142307692307696
- 20
-113.0
- 10
-48.055128205128206
- 20
-113.0
- 10
-47.967948717948715
- 20
-113.0
- 10
-47.88076923076923
- 20
-113.0
- 10
-47.79358974358974
- 20
-113.0
- 10
-47.70641025641026
- 20
-113.0
- 10
-47.61923076923077
- 20
-113.0
- 10
-47.532051282051285
- 20
-113.0
- 10
-47.444871794871794
- 20
-113.0
- 10
-47.357692307692304
- 20
-113.0
- 10
-47.27051282051282
- 20
-113.0
- 10
-47.18333333333333
- 20
-113.0
- 10
-47.09615384615385
- 20
-113.0
- 10
-47.008974358974356
- 20
-113.0
- 10
-46.92179487179487
- 20
-113.0
- 10
-46.83461538461538
- 20
-113.0
- 10
-46.7474358974359
- 20
-113.0
- 10
-46.66025641025641
- 20
-113.0
- 10
-46.57307692307692
- 20
-113.0
- 10
-46.485897435897435
- 20
-113.0
- 10
-46.398717948717945
- 20
-113.0
- 10
-46.31153846153846
- 20
-113.0
- 10
-46.22435897435897
- 20
-113.0
- 10
-46.13717948717949
- 20
-113.0
- 10
-46.05
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A5
 330
@@ -13169,173 +9215,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-46.05
+44.05
  20
 113.0
- 10
-46.13717948717949
- 20
+ 30
+0.0
+ 11
+47.45
+ 21
 113.0
- 10
-46.22435897435897
- 20
-113.0
- 10
-46.31153846153846
- 20
-113.0
- 10
-46.398717948717945
- 20
-113.0
- 10
-46.485897435897435
- 20
-113.0
- 10
-46.57307692307692
- 20
-113.0
- 10
-46.66025641025641
- 20
-113.0
- 10
-46.7474358974359
- 20
-113.0
- 10
-46.83461538461538
- 20
-113.0
- 10
-46.92179487179487
- 20
-113.0
- 10
-47.008974358974356
- 20
-113.0
- 10
-47.09615384615385
- 20
-113.0
- 10
-47.18333333333333
- 20
-113.0
- 10
-47.27051282051282
- 20
-113.0
- 10
-47.357692307692304
- 20
-113.0
- 10
-47.444871794871794
- 20
-113.0
- 10
-47.532051282051285
- 20
-113.0
- 10
-47.61923076923077
- 20
-113.0
- 10
-47.70641025641026
- 20
-113.0
- 10
-47.79358974358974
- 20
-113.0
- 10
-47.88076923076923
- 20
-113.0
- 10
-47.967948717948715
- 20
-113.0
- 10
-48.055128205128206
- 20
-113.0
- 10
-48.142307692307696
- 20
-113.0
- 10
-48.22948717948718
- 20
-113.0
- 10
-48.31666666666667
- 20
-113.0
- 10
-48.40384615384615
- 20
-113.0
- 10
-48.491025641025644
- 20
-113.0
- 10
-48.57820512820513
- 20
-113.0
- 10
-48.66538461538462
- 20
-113.0
- 10
-48.7525641025641
- 20
-113.0
- 10
-48.83974358974359
- 20
-113.0
- 10
-48.92692307692308
- 20
-113.0
- 10
-49.014102564102565
- 20
-113.0
- 10
-49.101282051282055
- 20
-113.0
- 10
-49.18846153846154
- 20
-113.0
- 10
-49.27564102564103
- 20
-113.0
- 10
-49.36282051282051
- 20
-113.0
- 10
-49.45
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A6
 330
@@ -13345,173 +9239,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-6.7
+44.05
  20
 113.0
- 10
-6.612820512820513
- 20
+ 30
+0.0
+ 11
+47.45
+ 21
 113.0
- 10
-6.5256410256410255
- 20
-113.0
- 10
-6.438461538461539
- 20
-113.0
- 10
-6.351282051282052
- 20
-113.0
- 10
-6.264102564102564
- 20
-113.0
- 10
-6.176923076923077
- 20
-113.0
- 10
-6.089743589743589
- 20
-113.0
- 10
-6.0025641025641026
- 20
-113.0
- 10
-5.915384615384616
- 20
-113.0
- 10
-5.828205128205128
- 20
-113.0
- 10
-5.741025641025641
- 20
-113.0
- 10
-5.653846153846154
- 20
-113.0
- 10
-5.566666666666667
- 20
-113.0
- 10
-5.47948717948718
- 20
-113.0
- 10
-5.392307692307693
- 20
-113.0
- 10
-5.305128205128205
- 20
-113.0
- 10
-5.217948717948718
- 20
-113.0
- 10
-5.130769230769231
- 20
-113.0
- 10
-5.043589743589743
- 20
-113.0
- 10
-4.956410256410257
- 20
-113.0
- 10
-4.86923076923077
- 20
-113.0
- 10
-4.782051282051282
- 20
-113.0
- 10
-4.694871794871794
- 20
-113.0
- 10
-4.607692307692308
- 20
-113.0
- 10
-4.52051282051282
- 20
-113.0
- 10
-4.433333333333334
- 20
-113.0
- 10
-4.346153846153846
- 20
-113.0
- 10
-4.258974358974359
- 20
-113.0
- 10
-4.171794871794872
- 20
-113.0
- 10
-4.084615384615385
- 20
-113.0
- 10
-3.9974358974358974
- 20
-113.0
- 10
-3.9102564102564097
- 20
-113.0
- 10
-3.823076923076923
- 20
-113.0
- 10
-3.735897435897436
- 20
-113.0
- 10
-3.6487179487179486
- 20
-113.0
- 10
-3.5615384615384618
- 20
-113.0
- 10
-3.4743589743589745
- 20
-113.0
- 10
-3.387179487179487
- 20
-113.0
- 10
-3.3
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A7
 330
@@ -13521,173 +9263,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-3.3
+1.2999999999999998
  20
 113.0
- 10
-3.387179487179487
- 20
+ 30
+0.0
+ 11
+4.7
+ 21
 113.0
- 10
-3.474358974358974
- 20
-113.0
- 10
-3.5615384615384613
- 20
-113.0
- 10
-3.6487179487179486
- 20
-113.0
- 10
-3.7358974358974355
- 20
-113.0
- 10
-3.823076923076923
- 20
-113.0
- 10
-3.9102564102564097
- 20
-113.0
- 10
-3.9974358974358974
- 20
-113.0
- 10
-4.084615384615385
- 20
-113.0
- 10
-4.171794871794871
- 20
-113.0
- 10
-4.258974358974359
- 20
-113.0
- 10
-4.346153846153846
- 20
-113.0
- 10
-4.433333333333334
- 20
-113.0
- 10
-4.52051282051282
- 20
-113.0
- 10
-4.607692307692308
- 20
-113.0
- 10
-4.694871794871794
- 20
-113.0
- 10
-4.782051282051283
- 20
-113.0
- 10
-4.869230769230769
- 20
-113.0
- 10
-4.956410256410256
- 20
-113.0
- 10
-5.043589743589743
- 20
-113.0
- 10
-5.13076923076923
- 20
-113.0
- 10
-5.217948717948717
- 20
-113.0
- 10
-5.305128205128206
- 20
-113.0
- 10
-5.392307692307692
- 20
-113.0
- 10
-5.479487179487179
- 20
-113.0
- 10
-5.566666666666666
- 20
-113.0
- 10
-5.653846153846153
- 20
-113.0
- 10
-5.741025641025641
- 20
-113.0
- 10
-5.828205128205129
- 20
-113.0
- 10
-5.915384615384616
- 20
-113.0
- 10
-6.0025641025641026
- 20
-113.0
- 10
-6.089743589743589
- 20
-113.0
- 10
-6.176923076923077
- 20
-113.0
- 10
-6.264102564102564
- 20
-113.0
- 10
-6.351282051282052
- 20
-113.0
- 10
-6.438461538461539
- 20
-113.0
- 10
-6.5256410256410255
- 20
-113.0
- 10
-6.612820512820513
- 20
-113.0
- 10
-6.7
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A8
 330
@@ -13697,173 +9287,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-20.95
+1.2999999999999998
  20
 113.0
- 10
-20.862820512820512
- 20
+ 30
+0.0
+ 11
+4.7
+ 21
 113.0
- 10
-20.775641025641026
- 20
-113.0
- 10
-20.68846153846154
- 20
-113.0
- 10
-20.601282051282052
- 20
-113.0
- 10
-20.514102564102565
- 20
-113.0
- 10
-20.426923076923078
- 20
-113.0
- 10
-20.339743589743588
- 20
-113.0
- 10
-20.2525641025641
- 20
-113.0
- 10
-20.165384615384614
- 20
-113.0
- 10
-20.078205128205127
- 20
-113.0
- 10
-19.99102564102564
- 20
-113.0
- 10
-19.903846153846153
- 20
-113.0
- 10
-19.816666666666666
- 20
-113.0
- 10
-19.72948717948718
- 20
-113.0
- 10
-19.642307692307693
- 20
-113.0
- 10
-19.555128205128206
- 20
-113.0
- 10
-19.46794871794872
- 20
-113.0
- 10
-19.380769230769232
- 20
-113.0
- 10
-19.293589743589745
- 20
-113.0
- 10
-19.206410256410255
- 20
-113.0
- 10
-19.119230769230768
- 20
-113.0
- 10
-19.03205128205128
- 20
-113.0
- 10
-18.944871794871794
- 20
-113.0
- 10
-18.857692307692307
- 20
-113.0
- 10
-18.77051282051282
- 20
-113.0
- 10
-18.683333333333334
- 20
-113.0
- 10
-18.596153846153847
- 20
-113.0
- 10
-18.50897435897436
- 20
-113.0
- 10
-18.421794871794873
- 20
-113.0
- 10
-18.334615384615386
- 20
-113.0
- 10
-18.2474358974359
- 20
-113.0
- 10
-18.160256410256412
- 20
-113.0
- 10
-18.073076923076922
- 20
-113.0
- 10
-17.985897435897435
- 20
-113.0
- 10
-17.898717948717948
- 20
-113.0
- 10
-17.81153846153846
- 20
-113.0
- 10
-17.724358974358974
- 20
-113.0
- 10
-17.637179487179488
- 20
-113.0
- 10
-17.55
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 A9
 330
@@ -13873,173 +9311,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-17.55
+15.55
  20
 113.0
- 10
-17.637179487179488
- 20
+ 30
+0.0
+ 11
+18.95
+ 21
 113.0
- 10
-17.724358974358974
- 20
-113.0
- 10
-17.81153846153846
- 20
-113.0
- 10
-17.898717948717948
- 20
-113.0
- 10
-17.985897435897435
- 20
-113.0
- 10
-18.073076923076922
- 20
-113.0
- 10
-18.160256410256412
- 20
-113.0
- 10
-18.2474358974359
- 20
-113.0
- 10
-18.334615384615386
- 20
-113.0
- 10
-18.421794871794873
- 20
-113.0
- 10
-18.50897435897436
- 20
-113.0
- 10
-18.596153846153847
- 20
-113.0
- 10
-18.683333333333334
- 20
-113.0
- 10
-18.77051282051282
- 20
-113.0
- 10
-18.857692307692307
- 20
-113.0
- 10
-18.944871794871794
- 20
-113.0
- 10
-19.03205128205128
- 20
-113.0
- 10
-19.119230769230768
- 20
-113.0
- 10
-19.206410256410255
- 20
-113.0
- 10
-19.293589743589745
- 20
-113.0
- 10
-19.380769230769232
- 20
-113.0
- 10
-19.46794871794872
- 20
-113.0
- 10
-19.555128205128206
- 20
-113.0
- 10
-19.642307692307693
- 20
-113.0
- 10
-19.72948717948718
- 20
-113.0
- 10
-19.816666666666666
- 20
-113.0
- 10
-19.903846153846153
- 20
-113.0
- 10
-19.99102564102564
- 20
-113.0
- 10
-20.078205128205127
- 20
-113.0
- 10
-20.165384615384614
- 20
-113.0
- 10
-20.2525641025641
- 20
-113.0
- 10
-20.339743589743588
- 20
-113.0
- 10
-20.426923076923075
- 20
-113.0
- 10
-20.514102564102565
- 20
-113.0
- 10
-20.601282051282052
- 20
-113.0
- 10
-20.68846153846154
- 20
-113.0
- 10
-20.775641025641026
- 20
-113.0
- 10
-20.862820512820512
- 20
-113.0
- 10
-20.95
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 AA
 330
@@ -14049,173 +9335,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-54.5
+15.55
  20
 113.0
- 10
-53.42307692307692
- 20
+ 30
+0.0
+ 11
+18.95
+ 21
 113.0
- 10
-52.34615384615385
- 20
-113.0
- 10
-51.269230769230774
- 20
-113.0
- 10
-50.19230769230769
- 20
-113.0
- 10
-49.11538461538461
- 20
-113.0
- 10
-48.03846153846154
- 20
-113.0
- 10
-46.96153846153846
- 20
-113.0
- 10
-45.88461538461539
- 20
-113.0
- 10
-44.80769230769231
- 20
-113.0
- 10
-43.73076923076923
- 20
-113.0
- 10
-42.65384615384615
- 20
-113.0
- 10
-41.57692307692308
- 20
-113.0
- 10
-40.5
- 20
-113.0
- 10
-39.42307692307693
- 20
-113.0
- 10
-38.34615384615385
- 20
-113.0
- 10
-37.269230769230774
- 20
-113.0
- 10
-36.19230769230769
- 20
-113.0
- 10
-35.11538461538461
- 20
-113.0
- 10
-34.03846153846154
- 20
-113.0
- 10
-32.96153846153847
- 20
-113.0
- 10
-31.884615384615387
- 20
-113.0
- 10
-30.807692307692307
- 20
-113.0
- 10
-29.730769230769234
- 20
-113.0
- 10
-28.653846153846157
- 20
-113.0
- 10
-27.57692307692308
- 20
-113.0
- 10
-26.5
- 20
-113.0
- 10
-25.423076923076923
- 20
-113.0
- 10
-24.346153846153843
- 20
-113.0
- 10
-23.269230769230763
- 20
-113.0
- 10
-22.192307692307693
- 20
-113.0
- 10
-21.11538461538462
- 20
-113.0
- 10
-20.038461538461537
- 20
-113.0
- 10
-18.96153846153846
- 20
-113.0
- 10
-17.884615384615387
- 20
-113.0
- 10
-16.807692307692314
- 20
-113.0
- 10
-15.730769230769234
- 20
-113.0
- 10
-14.653846153846155
- 20
-113.0
- 10
-13.576923076923078
- 20
-113.0
- 10
-12.5
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 AB
 330
@@ -14225,173 +9359,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-12.5
+10.5
  20
 113.0
- 10
-13.576923076923077
- 20
+ 30
+0.0
+ 11
+52.5
+ 21
 113.0
- 10
-14.653846153846155
- 20
-113.0
- 10
-15.730769230769232
- 20
-113.0
- 10
-16.807692307692307
- 20
-113.0
- 10
-17.884615384615383
- 20
-113.0
- 10
-18.96153846153846
- 20
-113.0
- 10
-20.038461538461533
- 20
-113.0
- 10
-21.11538461538461
- 20
-113.0
- 10
-22.192307692307693
- 20
-113.0
- 10
-23.26923076923076
- 20
-113.0
- 10
-24.346153846153847
- 20
-113.0
- 10
-25.42307692307692
- 20
-113.0
- 10
-26.5
- 20
-113.0
- 10
-27.576923076923077
- 20
-113.0
- 10
-28.653846153846153
- 20
-113.0
- 10
-29.730769230769223
- 20
-113.0
- 10
-30.80769230769231
- 20
-113.0
- 10
-31.88461538461538
- 20
-113.0
- 10
-32.96153846153845
- 20
-113.0
- 10
-34.03846153846153
- 20
-113.0
- 10
-35.115384615384606
- 20
-113.0
- 10
-36.192307692307686
- 20
-113.0
- 10
-37.26923076923078
- 20
-113.0
- 10
-38.346153846153854
- 20
-113.0
- 10
-39.42307692307692
- 20
-113.0
- 10
-40.5
- 20
-113.0
- 10
-41.57692307692307
- 20
-113.0
- 10
-42.65384615384615
- 20
-113.0
- 10
-43.73076923076924
- 20
-113.0
- 10
-44.80769230769231
- 20
-113.0
- 10
-45.88461538461538
- 20
-113.0
- 10
-46.96153846153847
- 20
-113.0
- 10
-48.03846153846154
- 20
-113.0
- 10
-49.115384615384606
- 20
-113.0
- 10
-50.192307692307686
- 20
-113.0
- 10
-51.26923076923077
- 20
-113.0
- 10
-52.34615384615384
- 20
-113.0
- 10
-53.42307692307691
- 20
-113.0
- 10
-54.5
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 AC
 330
@@ -14401,173 +9383,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-63.7
+10.5
  20
 113.0
- 10
-63.61282051282051
- 20
+ 30
+0.0
+ 11
+52.5
+ 21
 113.0
- 10
-63.52564102564103
- 20
-113.0
- 10
-63.43846153846154
- 20
-113.0
- 10
-63.351282051282055
- 20
-113.0
- 10
-63.264102564102565
- 20
-113.0
- 10
-63.17692307692308
- 20
-113.0
- 10
-63.08974358974359
- 20
-113.0
- 10
-63.00256410256411
- 20
-113.0
- 10
-62.91538461538462
- 20
-113.0
- 10
-62.82820512820513
- 20
-113.0
- 10
-62.741025641025644
- 20
-113.0
- 10
-62.65384615384615
- 20
-113.0
- 10
-62.56666666666667
- 20
-113.0
- 10
-62.47948717948718
- 20
-113.0
- 10
-62.392307692307696
- 20
-113.0
- 10
-62.305128205128206
- 20
-113.0
- 10
-62.217948717948715
- 20
-113.0
- 10
-62.13076923076923
- 20
-113.0
- 10
-62.04358974358974
- 20
-113.0
- 10
-61.95641025641026
- 20
-113.0
- 10
-61.86923076923077
- 20
-113.0
- 10
-61.782051282051285
- 20
-113.0
- 10
-61.694871794871794
- 20
-113.0
- 10
-61.607692307692304
- 20
-113.0
- 10
-61.52051282051282
- 20
-113.0
- 10
-61.43333333333333
- 20
-113.0
- 10
-61.34615384615385
- 20
-113.0
- 10
-61.258974358974356
- 20
-113.0
- 10
-61.17179487179487
- 20
-113.0
- 10
-61.08461538461538
- 20
-113.0
- 10
-60.9974358974359
- 20
-113.0
- 10
-60.91025641025641
- 20
-113.0
- 10
-60.82307692307692
- 20
-113.0
- 10
-60.735897435897435
- 20
-113.0
- 10
-60.648717948717945
- 20
-113.0
- 10
-60.56153846153846
- 20
-113.0
- 10
-60.47435897435897
- 20
-113.0
- 10
-60.38717948717949
- 20
-113.0
- 10
-60.3
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 AD
 330
@@ -14577,173 +9407,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-60.3
+58.3
  20
 113.0
- 10
-60.38717948717949
- 20
+ 30
+0.0
+ 11
+61.7
+ 21
 113.0
- 10
-60.47435897435897
- 20
-113.0
- 10
-60.56153846153846
- 20
-113.0
- 10
-60.648717948717945
- 20
-113.0
- 10
-60.735897435897435
- 20
-113.0
- 10
-60.82307692307692
- 20
-113.0
- 10
-60.91025641025641
- 20
-113.0
- 10
-60.9974358974359
- 20
-113.0
- 10
-61.08461538461538
- 20
-113.0
- 10
-61.17179487179487
- 20
-113.0
- 10
-61.258974358974356
- 20
-113.0
- 10
-61.34615384615385
- 20
-113.0
- 10
-61.43333333333333
- 20
-113.0
- 10
-61.52051282051282
- 20
-113.0
- 10
-61.607692307692304
- 20
-113.0
- 10
-61.694871794871794
- 20
-113.0
- 10
-61.782051282051285
- 20
-113.0
- 10
-61.86923076923077
- 20
-113.0
- 10
-61.95641025641026
- 20
-113.0
- 10
-62.04358974358974
- 20
-113.0
- 10
-62.13076923076923
- 20
-113.0
- 10
-62.217948717948715
- 20
-113.0
- 10
-62.305128205128206
- 20
-113.0
- 10
-62.392307692307696
- 20
-113.0
- 10
-62.47948717948718
- 20
-113.0
- 10
-62.56666666666667
- 20
-113.0
- 10
-62.65384615384615
- 20
-113.0
- 10
-62.741025641025644
- 20
-113.0
- 10
-62.82820512820513
- 20
-113.0
- 10
-62.91538461538462
- 20
-113.0
- 10
-63.0025641025641
- 20
-113.0
- 10
-63.08974358974359
- 20
-113.0
- 10
-63.17692307692308
- 20
-113.0
- 10
-63.264102564102565
- 20
-113.0
- 10
-63.351282051282055
- 20
-113.0
- 10
-63.43846153846154
- 20
-113.0
- 10
-63.52564102564103
- 20
-113.0
- 10
-63.61282051282051
- 20
-113.0
- 10
-63.7
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 AE
 330
@@ -14753,173 +9431,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-49.45
+58.3
  20
 113.0
- 10
-49.36282051282051
- 20
+ 30
+0.0
+ 11
+61.7
+ 21
 113.0
- 10
-49.27564102564103
- 20
-113.0
- 10
-49.18846153846154
- 20
-113.0
- 10
-49.101282051282055
- 20
-113.0
- 10
-49.014102564102565
- 20
-113.0
- 10
-48.92692307692308
- 20
-113.0
- 10
-48.83974358974359
- 20
-113.0
- 10
-48.75256410256411
- 20
-113.0
- 10
-48.66538461538462
- 20
-113.0
- 10
-48.57820512820513
- 20
-113.0
- 10
-48.491025641025644
- 20
-113.0
- 10
-48.40384615384615
- 20
-113.0
- 10
-48.31666666666667
- 20
-113.0
- 10
-48.22948717948718
- 20
-113.0
- 10
-48.142307692307696
- 20
-113.0
- 10
-48.055128205128206
- 20
-113.0
- 10
-47.967948717948715
- 20
-113.0
- 10
-47.88076923076923
- 20
-113.0
- 10
-47.79358974358974
- 20
-113.0
- 10
-47.70641025641026
- 20
-113.0
- 10
-47.61923076923077
- 20
-113.0
- 10
-47.532051282051285
- 20
-113.0
- 10
-47.444871794871794
- 20
-113.0
- 10
-47.357692307692304
- 20
-113.0
- 10
-47.27051282051282
- 20
-113.0
- 10
-47.18333333333333
- 20
-113.0
- 10
-47.09615384615385
- 20
-113.0
- 10
-47.008974358974356
- 20
-113.0
- 10
-46.92179487179487
- 20
-113.0
- 10
-46.83461538461538
- 20
-113.0
- 10
-46.7474358974359
- 20
-113.0
- 10
-46.66025641025641
- 20
-113.0
- 10
-46.57307692307692
- 20
-113.0
- 10
-46.485897435897435
- 20
-113.0
- 10
-46.398717948717945
- 20
-113.0
- 10
-46.31153846153846
- 20
-113.0
- 10
-46.22435897435897
- 20
-113.0
- 10
-46.13717948717949
- 20
-113.0
- 10
-46.05
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 AF
 330
@@ -14929,171 +9455,19 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-46.05
+44.05
  20
 113.0
- 10
-46.13717948717949
- 20
+ 30
+0.0
+ 11
+47.45
+ 21
 113.0
- 10
-46.22435897435897
- 20
-113.0
- 10
-46.31153846153846
- 20
-113.0
- 10
-46.398717948717945
- 20
-113.0
- 10
-46.485897435897435
- 20
-113.0
- 10
-46.57307692307692
- 20
-113.0
- 10
-46.66025641025641
- 20
-113.0
- 10
-46.7474358974359
- 20
-113.0
- 10
-46.83461538461538
- 20
-113.0
- 10
-46.92179487179487
- 20
-113.0
- 10
-47.008974358974356
- 20
-113.0
- 10
-47.09615384615385
- 20
-113.0
- 10
-47.18333333333333
- 20
-113.0
- 10
-47.27051282051282
- 20
-113.0
- 10
-47.357692307692304
- 20
-113.0
- 10
-47.444871794871794
- 20
-113.0
- 10
-47.532051282051285
- 20
-113.0
- 10
-47.61923076923077
- 20
-113.0
- 10
-47.70641025641026
- 20
-113.0
- 10
-47.79358974358974
- 20
-113.0
- 10
-47.88076923076923
- 20
-113.0
- 10
-47.967948717948715
- 20
-113.0
- 10
-48.055128205128206
- 20
-113.0
- 10
-48.142307692307696
- 20
-113.0
- 10
-48.22948717948718
- 20
-113.0
- 10
-48.31666666666667
- 20
-113.0
- 10
-48.40384615384615
- 20
-113.0
- 10
-48.491025641025644
- 20
-113.0
- 10
-48.57820512820513
- 20
-113.0
- 10
-48.66538461538462
- 20
-113.0
- 10
-48.7525641025641
- 20
-113.0
- 10
-48.83974358974359
- 20
-113.0
- 10
-48.92692307692308
- 20
-113.0
- 10
-49.014102564102565
- 20
-113.0
- 10
-49.101282051282055
- 20
-113.0
- 10
-49.18846153846154
- 20
-113.0
- 10
-49.27564102564103
- 20
-113.0
- 10
-49.36282051282051
- 20
-113.0
- 10
-49.45
- 20
-113.0
+ 31
+0.0
   0
 LINE
   5
@@ -15107,13 +9481,13 @@ CACHE
 100
 AcDbLine
  10
-20.95
+44.05
  20
-112.0
+113.0
  30
 0.0
  11
-20.95
+47.45
  21
 113.0
  31
@@ -15131,13 +9505,13 @@ CACHE
 100
 AcDbLine
  10
-49.45
+18.95
  20
 112.0
  30
 0.0
  11
-49.45
+18.95
  21
 113.0
  31
@@ -15155,13 +9529,13 @@ CACHE
 100
 AcDbLine
  10
-6.699999999999999
+47.45
  20
 112.0
  30
 0.0
  11
-6.699999999999999
+47.45
  21
 113.0
  31
@@ -15179,13 +9553,13 @@ CACHE
 100
 AcDbLine
  10
-20.95
+4.699999999999999
  20
 112.0
  30
 0.0
  11
-20.95
+4.699999999999999
  21
 113.0
  31
@@ -15203,13 +9577,13 @@ CACHE
 100
 AcDbLine
  10
-54.5
+18.95
  20
 112.0
  30
 0.0
  11
-54.5
+18.95
  21
 113.0
  31
@@ -15227,13 +9601,13 @@ CACHE
 100
 AcDbLine
  10
-63.7
+52.5
  20
 112.0
  30
 0.0
  11
-63.7
+52.5
  21
 113.0
  31
@@ -15251,13 +9625,13 @@ CACHE
 100
 AcDbLine
  10
-49.45
+61.7
  20
 112.0
  30
 0.0
  11
-49.45
+61.7
  21
 113.0
  31
@@ -15275,15 +9649,15 @@ CACHE
 100
 AcDbLine
  10
-17.55
+47.45
  20
-113.0
+112.0
  30
 0.0
  11
-17.55
+47.45
  21
-112.0
+113.0
  31
 0.0
   0
@@ -15299,13 +9673,13 @@ CACHE
 100
 AcDbLine
  10
-46.05
+15.55
  20
 113.0
  30
 0.0
  11
-46.05
+15.55
  21
 112.0
  31
@@ -15323,13 +9697,13 @@ CACHE
 100
 AcDbLine
  10
-3.3
+44.05
  20
 113.0
  30
 0.0
  11
-3.3
+44.05
  21
 112.0
  31
@@ -15347,13 +9721,13 @@ CACHE
 100
 AcDbLine
  10
-17.55
+1.2999999999999998
  20
 113.0
  30
 0.0
  11
-17.55
+1.2999999999999998
  21
 112.0
  31
@@ -15371,13 +9745,13 @@ CACHE
 100
 AcDbLine
  10
-12.5
+15.55
  20
 113.0
  30
 0.0
  11
-12.5
+15.55
  21
 112.0
  31
@@ -15395,13 +9769,13 @@ CACHE
 100
 AcDbLine
  10
-60.3
+10.5
  20
 113.0
  30
 0.0
  11
-60.3
+10.5
  21
 112.0
  31
@@ -15419,13 +9793,37 @@ CACHE
 100
 AcDbLine
  10
-46.05
+58.3
  20
 113.0
  30
 0.0
  11
-46.05
+58.3
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+BE
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+44.05
+ 20
+113.0
+ 30
+0.0
+ 11
+44.05
  21
 112.0
  31
@@ -15433,7 +9831,7 @@ AcDbLine
   0
 DIMENSION
   5
-BE
+BF
 330
 17
 100
@@ -15449,15 +9847,15 @@ AcDbDimension
   3
 EZDXF
  10
-0.0
+-2.0
  20
-104.0
+121.0
  30
 0.0
  11
-33.5
+31.5
  21
-104.225
+121.225
  31
 0.0
  70
@@ -15469,15 +9867,15 @@ EZDXF
 100
 AcDbAlignedDimension
  13
-0.0
+-2.0
  23
-112.0
+113.0
  33
 0.0
  14
-67.0
+65.0
  24
-112.0
+113.0
  34
 0.0
  50
@@ -15487,7 +9885,7 @@ AcDbRotatedDimension
   0
 DIMENSION
   5
-CD
+CE
 330
 17
 100
@@ -15503,13 +9901,13 @@ AcDbDimension
   3
 EZDXF
  10
--8.0
+-10.0
  20
 112.0
  30
 0.0
  11
--8.225
+-10.225
  21
 112.5
  31
@@ -15523,13 +9921,13 @@ EZDXF
 100
 AcDbAlignedDimension
  13
-0.0
+-2.0
  23
 112.0
  33
 0.0
  14
-0.0
+-2.0
  24
 113.0
  34
@@ -15539,9 +9937,359 @@ AcDbAlignedDimension
 100
 AcDbRotatedDimension
   0
+TEXT
+  5
+DD
+330
+17
+100
+AcDbEntity
+  8
+TEXTE
+100
+AcDbText
+ 10
+-2.0
+ 20
+127.0
+ 30
+0.0
+ 40
+3.0
+  1
+VUE DE FACE
+ 11
+-2.0
+ 21
+127.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+DE
+330
+17
+100
+AcDbEntity
+  8
+VISIBLE
+100
+AcDbCircle
+ 10
+31.5
+ 20
+65.5
+ 30
+0.0
+ 40
+33.5
+  0
+CIRCLE
+  5
+DF
+330
+17
+100
+AcDbEntity
+  8
+VISIBLE
+100
+AcDbCircle
+ 10
+17.25
+ 20
+40.81827599215
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+E0
+330
+17
+100
+AcDbEntity
+  8
+VISIBLE
+100
+AcDbCircle
+ 10
+45.75
+ 20
+40.81827599215
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+E1
+330
+17
+100
+AcDbEntity
+  8
+VISIBLE
+100
+AcDbCircle
+ 10
+3.0
+ 20
+65.5
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+E2
+330
+17
+100
+AcDbEntity
+  8
+VISIBLE
+100
+AcDbCircle
+ 10
+17.25
+ 20
+90.181724007857
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+E3
+330
+17
+100
+AcDbEntity
+  8
+VISIBLE
+100
+AcDbCircle
+ 10
+31.5
+ 20
+65.5
+ 30
+0.0
+ 40
+21.0
+  0
+CIRCLE
+  5
+E4
+330
+17
+100
+AcDbEntity
+  8
+VISIBLE
+100
+AcDbCircle
+ 10
+60.0
+ 20
+65.5
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+E5
+330
+17
+100
+AcDbEntity
+  8
+VISIBLE
+100
+AcDbCircle
+ 10
+45.75
+ 20
+90.181724007856
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+E6
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbCircle
+ 10
+31.5
+ 20
+65.5
+ 30
+0.0
+ 40
+33.5
+  0
+CIRCLE
+  5
+E7
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbCircle
+ 10
+17.25
+ 20
+40.81827599215
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+E8
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbCircle
+ 10
+45.75
+ 20
+40.81827599215
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+E9
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbCircle
+ 10
+3.0
+ 20
+65.5
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+EA
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbCircle
+ 10
+17.25
+ 20
+90.181724007857
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+EB
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbCircle
+ 10
+31.5
+ 20
+65.5
+ 30
+0.0
+ 40
+21.0
+  0
+CIRCLE
+  5
+EC
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbCircle
+ 10
+60.0
+ 20
+65.5
+ 30
+0.0
+ 40
+1.7
+  0
+CIRCLE
+  5
+ED
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbCircle
+ 10
+45.75
+ 20
+90.181724007856
+ 30
+0.0
+ 40
+1.7
+  0
 DIMENSION
   5
-DC
+EE
 330
 17
 100
@@ -15557,41 +10305,45 @@ AcDbDimension
   3
 EZDXF
  10
-0.0
+-2.0
  20
-112.0
+107.0
  30
 0.0
  11
--0.224999999999994
+31.5
  21
-97.875
+107.225
  31
 0.0
  70
-102
+32
  71
 5
   1
 <>
 100
-AcDbOrdinateDimension
+AcDbAlignedDimension
  13
-0.0
+-2.0
  23
-112.0
+99.0
  33
 0.0
  14
-6.000769315822031e-15
+65.0
  24
-98.0
+99.0
  34
 0.0
+ 50
+0.0
+100
+AcDbRotatedDimension
   0
 DIMENSION
   5
-E7
+FD
 330
 17
 100
@@ -15607,391 +10359,93 @@ AcDbDimension
   3
 EZDXF
  10
-0.0
+-10.0
  20
-112.0
+32.0
  30
 0.0
  11
-66.775
+-10.225
  21
-97.5
+65.5
  31
 0.0
  70
-102
+32
  71
 5
   1
 <>
 100
-AcDbOrdinateDimension
+AcDbAlignedDimension
  13
-67.0
+-2.0
  23
-112.0
+32.0
  33
 0.0
  14
-67.0
+-2.0
  24
-98.0
+99.0
  34
 0.0
+ 50
+90.0
+100
+AcDbRotatedDimension
   0
-TEXT
+LINE
   5
-F2
+10C
 330
 17
 100
 AcDbEntity
   8
-TEXTE
+AXES
 100
-AcDbText
+AcDbLine
  10
-0.0
+-3.5
  20
-117.0
+65.5
  30
 0.0
- 40
-3.0
-  1
-Vue de face
  11
-0.0
+66.5
  21
-117.0
+65.5
  31
 0.0
-100
-AcDbText
   0
-CIRCLE
+LINE
   5
-F3
+10D
 330
 17
 100
 AcDbEntity
   8
-VISIBLE
+AXES
 100
-AcDbCircle
+AcDbLine
  10
-33.5
+31.5
  20
-33.5
+30.5
  30
 0.0
- 40
-33.5
-  0
-CIRCLE
-  5
-F4
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbCircle
- 10
-19.25
- 20
-8.81827599215
- 30
+ 11
+31.5
+ 21
+100.5
+ 31
 0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-F5
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbCircle
- 10
-47.75
- 20
-8.81827599215
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-F6
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbCircle
- 10
-5.0
- 20
-33.5
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-F7
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbCircle
- 10
-19.25
- 20
-58.181724007857
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-F8
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbCircle
- 10
-33.5
- 20
-33.5
- 30
-0.0
- 40
-21.0
-  0
-CIRCLE
-  5
-F9
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbCircle
- 10
-62.0
- 20
-33.5
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-FA
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbCircle
- 10
-47.75
- 20
-58.181724007856005
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-FB
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbCircle
- 10
-33.5
- 20
-33.5
- 30
-0.0
- 40
-33.5
-  0
-CIRCLE
-  5
-FC
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbCircle
- 10
-19.25
- 20
-8.81827599215
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-FD
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbCircle
- 10
-47.75
- 20
-8.81827599215
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-FE
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbCircle
- 10
-5.0
- 20
-33.5
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-FF
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbCircle
- 10
-19.25
- 20
-58.181724007857
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-100
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbCircle
- 10
-33.5
- 20
-33.5
- 30
-0.0
- 40
-21.0
-  0
-CIRCLE
-  5
-101
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbCircle
- 10
-62.0
- 20
-33.5
- 30
-0.0
- 40
-1.7
-  0
-CIRCLE
-  5
-102
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbCircle
- 10
-47.75
- 20
-58.181724007856005
- 30
-0.0
- 40
-1.7
   0
 DIMENSION
   5
-103
+10E
 330
 17
 100
@@ -16007,45 +10461,83 @@ AcDbDimension
   3
 EZDXF
  10
-0.0
+55.18807716974935
  20
--8.0
+89.18807716974933
  30
 0.0
  11
-33.5
+7.016427701415789
  21
--7.775
+41.334625752949734
  31
 0.0
  70
-32
+35
  71
 5
   1
 <>
 100
-AcDbAlignedDimension
- 13
+AcDbDiametricDimension
+ 15
+7.811922830250655
+ 25
+41.81192283025066
+ 35
 0.0
- 23
-0.0
- 33
-0.0
- 14
-67.0
- 24
-0.0
- 34
-0.0
- 50
-0.0
+  0
+LINE
+  5
+11B
+330
+17
 100
-AcDbRotatedDimension
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+14.05
+ 20
+40.81827599215
+ 30
+0.0
+ 11
+20.45
+ 21
+40.81827599215
+ 31
+0.0
+  0
+LINE
+  5
+11C
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+17.25
+ 20
+37.61827599215
+ 30
+0.0
+ 11
+17.25
+ 21
+44.01827599215
+ 31
+0.0
   0
 DIMENSION
   5
-112
+11D
 330
 17
 100
@@ -16061,90 +10553,78 @@ AcDbDimension
   3
 EZDXF
  10
--8.0
+18.452081528017132
  20
-0.0
+42.02035752016713
  30
 0.0
  11
--8.225
+15.34081169079632
  21
-33.5
+39.22728573448026
  31
 0.0
  70
-32
+35
  71
 5
   1
 <>
 100
-AcDbAlignedDimension
- 13
+AcDbDiametricDimension
+ 15
+16.047918471982868
+ 25
+39.61619446413287
+ 35
 0.0
- 23
-0.0
- 33
-0.0
- 14
-0.0
- 24
-67.0
- 34
-0.0
- 50
-90.0
-100
-AcDbRotatedDimension
   0
-DIMENSION
+LINE
   5
-121
+12A
 330
 17
 100
 AcDbEntity
   8
-COTES
+AXES
 100
-AcDbDimension
-280
-0
-  2
-*D7
-  3
-EZDXF
+AcDbLine
  10
-0.0
+42.55
  20
-0.0
+40.81827599215
  30
 0.0
  11
-4.775000000000001
+48.95
  21
--14.375
+40.81827599215
  31
 0.0
- 70
-102
- 71
-5
-  1
-<>
+  0
+LINE
+  5
+12B
+330
+17
 100
-AcDbOrdinateDimension
- 13
-5.0
- 23
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+45.75
+ 20
+37.61827599215
+ 30
 0.0
- 33
-0.0
- 14
-5.000000000000001
- 24
--14.0
- 34
+ 11
+45.75
+ 21
+44.01827599215
+ 31
 0.0
   0
 DIMENSION
@@ -16161,45 +10641,179 @@ AcDbDimension
 280
 0
   2
-*D8
+*D7
   3
 EZDXF
  10
-0.0
+46.95208152801713
  20
-0.0
+42.02035752016713
  30
 0.0
  11
-19.025
+43.84081169079632
  21
--14.5
+39.22728573448026
  31
 0.0
  70
-102
+35
  71
 5
   1
 <>
 100
-AcDbOrdinateDimension
- 13
-19.25
- 23
+AcDbDiametricDimension
+ 15
+44.54791847198287
+ 25
+39.61619446413287
+ 35
 0.0
- 33
+  0
+LINE
+  5
+139
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+-0.19999999999999996
+ 20
+65.5
+ 30
 0.0
- 14
-19.25
- 24
--14.0
- 34
+ 11
+6.2
+ 21
+65.5
+ 31
+0.0
+  0
+LINE
+  5
+13A
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+3.0
+ 20
+62.3
+ 30
+0.0
+ 11
+3.0
+ 21
+68.7
+ 31
 0.0
   0
 DIMENSION
   5
-137
+13B
+330
+17
+100
+AcDbEntity
+  8
+COTES
+100
+AcDbDimension
+280
+0
+  2
+*D8
+  3
+EZDXF
+ 10
+4.202081528017131
+ 20
+66.70208152801713
+ 30
+0.0
+ 11
+1.0908116907963217
+ 21
+63.90900974233026
+ 31
+0.0
+ 70
+35
+ 71
+5
+  1
+<>
+100
+AcDbDiametricDimension
+ 15
+1.7979184719828691
+ 25
+64.29791847198287
+ 35
+0.0
+  0
+LINE
+  5
+148
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+14.05
+ 20
+90.181724007857
+ 30
+0.0
+ 11
+20.45
+ 21
+90.181724007857
+ 31
+0.0
+  0
+LINE
+  5
+149
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+17.25
+ 20
+86.981724007857
+ 30
+0.0
+ 11
+17.25
+ 21
+93.381724007857
+ 31
+0.0
+  0
+DIMENSION
+  5
+14A
 330
 17
 100
@@ -16215,41 +10829,83 @@ AcDbDimension
   3
 EZDXF
  10
-0.0
+18.452081528017132
  20
-0.0
+91.38380553587413
  30
 0.0
  11
-33.275
+15.34081169079632
  21
--14.500000000000002
+88.59073375018727
  31
 0.0
  70
-102
+35
  71
 5
   1
 <>
 100
-AcDbOrdinateDimension
- 13
-33.5
- 23
+AcDbDiametricDimension
+ 15
+16.047918471982868
+ 25
+88.97964247983987
+ 35
 0.0
- 33
+  0
+LINE
+  5
+157
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+9.0
+ 20
+65.5
+ 30
 0.0
- 14
-33.5
- 24
--14.000000000000002
- 34
+ 11
+54.0
+ 21
+65.5
+ 31
+0.0
+  0
+LINE
+  5
+158
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+31.5
+ 20
+43.0
+ 30
+0.0
+ 11
+31.5
+ 21
+88.0
+ 31
 0.0
   0
 DIMENSION
   5
-142
+159
 330
 17
 100
@@ -16265,41 +10921,83 @@ AcDbDimension
   3
 EZDXF
  10
-0.0
+46.3492424049175
  20
-0.0
+80.3492424049175
  30
 0.0
  11
-47.525
+15.855262466247638
  21
--14.5
+50.17346051778158
  31
 0.0
  70
-102
+35
  71
 5
   1
 <>
 100
-AcDbOrdinateDimension
- 13
-47.75
- 23
+AcDbDiametricDimension
+ 15
+16.650757595082503
+ 25
+50.6507575950825
+ 35
 0.0
- 33
+  0
+LINE
+  5
+166
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+56.8
+ 20
+65.5
+ 30
 0.0
- 14
-47.75
- 24
--14.0
- 34
+ 11
+63.2
+ 21
+65.5
+ 31
+0.0
+  0
+LINE
+  5
+167
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+60.0
+ 20
+62.3
+ 30
+0.0
+ 11
+60.0
+ 21
+68.7
+ 31
 0.0
   0
 DIMENSION
   5
-14D
+168
 330
 17
 100
@@ -16315,41 +11013,83 @@ AcDbDimension
   3
 EZDXF
  10
-0.0
+61.20208152801713
  20
-0.0
+66.70208152801713
  30
 0.0
  11
-61.775000000000006
+58.09081169079632
  21
--14.5
+63.90900974233026
  31
 0.0
  70
-102
+35
  71
 5
   1
 <>
 100
-AcDbOrdinateDimension
- 13
-62.0
- 23
+AcDbDiametricDimension
+ 15
+58.79791847198287
+ 25
+64.29791847198287
+ 35
 0.0
- 33
+  0
+LINE
+  5
+175
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+42.55
+ 20
+90.181724007856
+ 30
 0.0
- 14
-62.00000000000001
- 24
--14.0
- 34
+ 11
+48.95
+ 21
+90.181724007856
+ 31
+0.0
+  0
+LINE
+  5
+176
+330
+17
+100
+AcDbEntity
+  8
+AXES
+100
+AcDbLine
+ 10
+45.75
+ 20
+86.981724007856
+ 30
+0.0
+ 11
+45.75
+ 21
+93.38172400785601
+ 31
 0.0
   0
 DIMENSION
   5
-158
+177
 330
 17
 100
@@ -16365,231 +11105,35 @@ AcDbDimension
   3
 EZDXF
  10
-0.0
+46.95208152801713
  20
-0.0
+91.38380553587314
  30
 0.0
  11
--14.749999999999996
+43.84081169079632
  21
-9.04327599215
+88.59073375018627
  31
 0.0
  70
-38
+35
  71
 5
   1
 <>
 100
-AcDbOrdinateDimension
- 13
-5.399636733892224e-16
- 23
-8.81827599215
- 33
-0.0
- 14
--13.999999999999996
- 24
-8.818275992150001
- 34
-0.0
-  0
-DIMENSION
-  5
-163
-330
-17
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbDimension
-280
-0
-  2
-*D13
-  3
-EZDXF
- 10
-0.0
- 20
-0.0
- 30
-0.0
- 11
--14.499999999999998
- 21
-33.72500000000001
- 31
-0.0
- 70
-38
- 71
-5
-  1
-<>
-100
-AcDbOrdinateDimension
- 13
-2.0512833885718165e-15
- 23
-33.5
- 33
-0.0
- 14
--13.999999999999998
- 24
-33.50000000000001
- 34
-0.0
-  0
-DIMENSION
-  5
-16E
-330
-17
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbDimension
-280
-0
-  2
-*D14
-  3
-EZDXF
- 10
-0.0
- 20
-0.0
- 30
-0.0
- 11
--14.875
- 21
-58.406724007856006
- 31
-0.0
- 70
-38
- 71
-5
-  1
-<>
-100
-AcDbOrdinateDimension
- 13
-3.5626031037547785e-15
- 23
-58.181724007856005
- 33
-0.0
- 14
--14.0
- 24
-58.181724007856005
- 34
+AcDbDiametricDimension
+ 15
+44.54791847198287
+ 25
+88.97964247983887
+ 35
 0.0
   0
 TEXT
   5
-179
-330
-17
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbText
- 10
-58.625
- 20
-58.625
- 30
-0.0
- 40
-2.0
-  1
-%%c67
- 11
-58.625
- 21
-58.625
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-17A
-330
-17
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbText
- 10
-20.525
- 20
-10.09327599215
- 30
-0.0
- 40
-2.0
-  1
-6x %%c3.4
- 11
-20.525
- 21
-10.09327599215
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-17B
-330
-17
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbText
- 10
-49.25
- 20
-49.25
- 30
-0.0
- 40
-2.0
-  1
-%%c42
- 11
-49.25
- 21
-49.25
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
-17C
+184
 330
 17
 100
@@ -16599,1129 +11143,25 @@ TEXTE
 100
 AcDbText
  10
-0.0
+-2.0
  20
-71.0
+113.0
  30
 0.0
  40
 3.0
   1
-Vue de dessus
+VUE DE DESSUS
  11
-0.0
+-2.0
  21
-71.0
+113.0
  31
 0.0
 100
 AcDbText
   0
-LWPOLYLINE
-  5
-17D
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbPolyline
- 90
-40
- 70
-0
- 10
-145.5
- 20
-112.0
- 10
-146.35897435897436
- 20
-112.0
- 10
-147.21794871794873
- 20
-112.0
- 10
-148.0769230769231
- 20
-112.0
- 10
-148.93589743589743
- 20
-112.0
- 10
-149.7948717948718
- 20
-112.0
- 10
-150.65384615384616
- 20
-112.0
- 10
-151.5128205128205
- 20
-112.0
- 10
-152.37179487179486
- 20
-112.0
- 10
-153.23076923076923
- 20
-112.0
- 10
-154.0897435897436
- 20
-112.0
- 10
-154.94871794871796
- 20
-112.0
- 10
-155.80769230769232
- 20
-112.0
- 10
-156.66666666666666
- 20
-112.0
- 10
-157.52564102564102
- 20
-112.0
- 10
-158.3846153846154
- 20
-112.0
- 10
-159.24358974358975
- 20
-112.0
- 10
-160.1025641025641
- 20
-112.0
- 10
-160.96153846153845
- 20
-112.0
- 10
-161.82051282051282
- 20
-112.0
- 10
-162.67948717948718
- 20
-112.0
- 10
-163.53846153846155
- 20
-112.0
- 10
-164.3974358974359
- 20
-112.0
- 10
-165.25641025641028
- 20
-112.0
- 10
-166.1153846153846
- 20
-112.0
- 10
-166.97435897435898
- 20
-112.0
- 10
-167.83333333333334
- 20
-112.0
- 10
-168.69230769230768
- 20
-112.0
- 10
-169.55128205128204
- 20
-112.0
- 10
-170.4102564102564
- 20
-112.0
- 10
-171.26923076923077
- 20
-112.0
- 10
-172.12820512820514
- 20
-112.0
- 10
-172.98717948717947
- 20
-112.0
- 10
-173.84615384615384
- 20
-112.0
- 10
-174.7051282051282
- 20
-112.0
- 10
-175.56410256410257
- 20
-112.0
- 10
-176.4230769230769
- 20
-112.0
- 10
-177.28205128205127
- 20
-112.0
- 10
-178.14102564102564
- 20
-112.0
- 10
-179.0
- 20
-112.0
-  0
-LWPOLYLINE
-  5
-17E
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbPolyline
- 90
-40
- 70
-0
- 10
-112.0
- 20
-112.0
- 10
-112.85897435897436
- 20
-112.0
- 10
-113.71794871794872
- 20
-112.0
- 10
-114.57692307692308
- 20
-112.0
- 10
-115.43589743589743
- 20
-112.0
- 10
-116.2948717948718
- 20
-112.0
- 10
-117.15384615384616
- 20
-112.0
- 10
-118.01282051282051
- 20
-112.0
- 10
-118.87179487179488
- 20
-112.0
- 10
-119.73076923076923
- 20
-112.0
- 10
-120.58974358974359
- 20
-112.0
- 10
-121.44871794871794
- 20
-112.0
- 10
-122.3076923076923
- 20
-112.0
- 10
-123.16666666666666
- 20
-112.0
- 10
-124.02564102564102
- 20
-112.0
- 10
-124.88461538461539
- 20
-112.0
- 10
-125.74358974358975
- 20
-112.0
- 10
-126.60256410256412
- 20
-112.0
- 10
-127.46153846153847
- 20
-112.0
- 10
-128.32051282051282
- 20
-112.0
- 10
-129.17948717948718
- 20
-112.0
- 10
-130.03846153846152
- 20
-112.0
- 10
-130.8974358974359
- 20
-112.0
- 10
-131.75641025641028
- 20
-112.0
- 10
-132.6153846153846
- 20
-112.0
- 10
-133.47435897435898
- 20
-112.0
- 10
-134.33333333333331
- 20
-112.0
- 10
-135.19230769230768
- 20
-112.0
- 10
-136.05128205128204
- 20
-112.0
- 10
-136.9102564102564
- 20
-112.0
- 10
-137.76923076923075
- 20
-112.0
- 10
-138.62820512820514
- 20
-112.0
- 10
-139.4871794871795
- 20
-112.0
- 10
-140.34615384615384
- 20
-112.0
- 10
-141.2051282051282
- 20
-112.0
- 10
-142.06410256410257
- 20
-112.0
- 10
-142.92307692307693
- 20
-112.0
- 10
-143.7820512820513
- 20
-112.0
- 10
-144.64102564102564
- 20
-112.0
- 10
-145.5
- 20
-112.0
-  0
-LWPOLYLINE
-  5
-17F
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbPolyline
- 90
-40
- 70
-0
- 10
-145.5
- 20
-113.0
- 10
-146.35897435897436
- 20
-113.0
- 10
-147.21794871794873
- 20
-113.0
- 10
-148.0769230769231
- 20
-113.0
- 10
-148.93589743589743
- 20
-113.0
- 10
-149.7948717948718
- 20
-113.0
- 10
-150.65384615384616
- 20
-113.0
- 10
-151.5128205128205
- 20
-113.0
- 10
-152.37179487179486
- 20
-113.0
- 10
-153.23076923076923
- 20
-113.0
- 10
-154.0897435897436
- 20
-113.0
- 10
-154.94871794871796
- 20
-113.0
- 10
-155.80769230769232
- 20
-113.0
- 10
-156.66666666666666
- 20
-113.0
- 10
-157.52564102564102
- 20
-113.0
- 10
-158.3846153846154
- 20
-113.0
- 10
-159.24358974358975
- 20
-113.0
- 10
-160.1025641025641
- 20
-113.0
- 10
-160.96153846153845
- 20
-113.0
- 10
-161.82051282051282
- 20
-113.0
- 10
-162.67948717948718
- 20
-113.0
- 10
-163.53846153846155
- 20
-113.0
- 10
-164.3974358974359
- 20
-113.0
- 10
-165.25641025641028
- 20
-113.0
- 10
-166.1153846153846
- 20
-113.0
- 10
-166.97435897435898
- 20
-113.0
- 10
-167.83333333333334
- 20
-113.0
- 10
-168.69230769230768
- 20
-113.0
- 10
-169.55128205128204
- 20
-113.0
- 10
-170.4102564102564
- 20
-113.0
- 10
-171.26923076923077
- 20
-113.0
- 10
-172.12820512820514
- 20
-113.0
- 10
-172.98717948717947
- 20
-113.0
- 10
-173.84615384615384
- 20
-113.0
- 10
-174.7051282051282
- 20
-113.0
- 10
-175.56410256410257
- 20
-113.0
- 10
-176.4230769230769
- 20
-113.0
- 10
-177.28205128205127
- 20
-113.0
- 10
-178.14102564102564
- 20
-113.0
- 10
-179.0
- 20
-113.0
-  0
-LWPOLYLINE
-  5
-180
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbPolyline
- 90
-40
- 70
-0
- 10
-112.0
- 20
-113.0
- 10
-112.85897435897436
- 20
-113.0
- 10
-113.71794871794872
- 20
-113.0
- 10
-114.57692307692308
- 20
-113.0
- 10
-115.43589743589743
- 20
-113.0
- 10
-116.2948717948718
- 20
-113.0
- 10
-117.15384615384616
- 20
-113.0
- 10
-118.01282051282051
- 20
-113.0
- 10
-118.87179487179488
- 20
-113.0
- 10
-119.73076923076923
- 20
-113.0
- 10
-120.58974358974359
- 20
-113.0
- 10
-121.44871794871794
- 20
-113.0
- 10
-122.3076923076923
- 20
-113.0
- 10
-123.16666666666666
- 20
-113.0
- 10
-124.02564102564102
- 20
-113.0
- 10
-124.88461538461539
- 20
-113.0
- 10
-125.74358974358975
- 20
-113.0
- 10
-126.60256410256412
- 20
-113.0
- 10
-127.46153846153847
- 20
-113.0
- 10
-128.32051282051282
- 20
-113.0
- 10
-129.17948717948718
- 20
-113.0
- 10
-130.03846153846152
- 20
-113.0
- 10
-130.8974358974359
- 20
-113.0
- 10
-131.75641025641028
- 20
-113.0
- 10
-132.6153846153846
- 20
-113.0
- 10
-133.47435897435898
- 20
-113.0
- 10
-134.33333333333331
- 20
-113.0
- 10
-135.19230769230768
- 20
-113.0
- 10
-136.05128205128204
- 20
-113.0
- 10
-136.9102564102564
- 20
-113.0
- 10
-137.76923076923075
- 20
-113.0
- 10
-138.62820512820514
- 20
-113.0
- 10
-139.4871794871795
- 20
-113.0
- 10
-140.34615384615384
- 20
-113.0
- 10
-141.2051282051282
- 20
-113.0
- 10
-142.06410256410257
- 20
-113.0
- 10
-142.92307692307693
- 20
-113.0
- 10
-143.7820512820513
- 20
-113.0
- 10
-144.64102564102564
- 20
-113.0
- 10
-145.5
- 20
-113.0
-  0
 LINE
-  5
-181
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbLine
- 10
-112.0
- 20
-113.0
- 30
-0.0
- 11
-112.0
- 21
-112.0
- 31
-0.0
-  0
-LINE
-  5
-182
-330
-17
-100
-AcDbEntity
-  8
-VISIBLE
-100
-AcDbLine
- 10
-179.0
- 20
-113.0
- 30
-0.0
- 11
-179.0
- 21
-112.0
- 31
-0.0
-  0
-LWPOLYLINE
-  5
-183
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbPolyline
- 90
-40
- 70
-0
- 10
-179.0
- 20
-112.0
- 10
-177.28205128205127
- 20
-112.0
- 10
-175.56410256410257
- 20
-112.0
- 10
-173.84615384615384
- 20
-112.0
- 10
-172.12820512820514
- 20
-112.0
- 10
-170.4102564102564
- 20
-112.0
- 10
-168.69230769230768
- 20
-112.0
- 10
-166.97435897435898
- 20
-112.0
- 10
-165.25641025641028
- 20
-112.0
- 10
-163.53846153846155
- 20
-112.0
- 10
-161.82051282051282
- 20
-112.0
- 10
-160.1025641025641
- 20
-112.0
- 10
-158.3846153846154
- 20
-112.0
- 10
-156.66666666666669
- 20
-112.0
- 10
-154.94871794871796
- 20
-112.0
- 10
-153.23076923076923
- 20
-112.0
- 10
-151.5128205128205
- 20
-112.0
- 10
-149.7948717948718
- 20
-112.0
- 10
-148.07692307692307
- 20
-112.0
- 10
-146.35897435897436
- 20
-112.0
- 10
-144.64102564102564
- 20
-112.0
- 10
-142.92307692307693
- 20
-112.0
- 10
-141.2051282051282
- 20
-112.0
- 10
-139.48717948717947
- 20
-112.0
- 10
-137.76923076923077
- 20
-112.0
- 10
-136.05128205128204
- 20
-112.0
- 10
-134.33333333333331
- 20
-112.0
- 10
-132.6153846153846
- 20
-112.0
- 10
-130.89743589743588
- 20
-112.0
- 10
-129.17948717948718
- 20
-112.0
- 10
-127.46153846153845
- 20
-112.0
- 10
-125.74358974358974
- 20
-112.0
- 10
-124.02564102564102
- 20
-112.0
- 10
-122.3076923076923
- 20
-112.0
- 10
-120.58974358974358
- 20
-112.0
- 10
-118.87179487179486
- 20
-112.0
- 10
-117.15384615384615
- 20
-112.0
- 10
-115.43589743589743
- 20
-112.0
- 10
-113.7179487179487
- 20
-112.0
- 10
-112.0
- 20
-112.0
-  0
-LWPOLYLINE
-  5
-184
-330
-17
-100
-AcDbEntity
-  8
-CACHE
-100
-AcDbPolyline
- 90
-40
- 70
-0
- 10
-179.0
- 20
-113.0
- 10
-177.28205128205127
- 20
-113.0
- 10
-175.56410256410257
- 20
-113.0
- 10
-173.84615384615384
- 20
-113.0
- 10
-172.12820512820514
- 20
-113.0
- 10
-170.4102564102564
- 20
-113.0
- 10
-168.69230769230768
- 20
-113.0
- 10
-166.97435897435898
- 20
-113.0
- 10
-165.25641025641028
- 20
-113.0
- 10
-163.53846153846155
- 20
-113.0
- 10
-161.82051282051282
- 20
-113.0
- 10
-160.1025641025641
- 20
-113.0
- 10
-158.3846153846154
- 20
-113.0
- 10
-156.66666666666669
- 20
-113.0
- 10
-154.94871794871796
- 20
-113.0
- 10
-153.23076923076923
- 20
-113.0
- 10
-151.5128205128205
- 20
-113.0
- 10
-149.7948717948718
- 20
-113.0
- 10
-148.07692307692307
- 20
-113.0
- 10
-146.35897435897436
- 20
-113.0
- 10
-144.64102564102564
- 20
-113.0
- 10
-142.92307692307693
- 20
-113.0
- 10
-141.2051282051282
- 20
-113.0
- 10
-139.48717948717947
- 20
-113.0
- 10
-137.76923076923077
- 20
-113.0
- 10
-136.05128205128204
- 20
-113.0
- 10
-134.33333333333331
- 20
-113.0
- 10
-132.6153846153846
- 20
-113.0
- 10
-130.89743589743588
- 20
-113.0
- 10
-129.17948717948718
- 20
-113.0
- 10
-127.46153846153845
- 20
-113.0
- 10
-125.74358974358974
- 20
-113.0
- 10
-124.02564102564102
- 20
-113.0
- 10
-122.3076923076923
- 20
-113.0
- 10
-120.58974358974358
- 20
-113.0
- 10
-118.87179487179486
- 20
-113.0
- 10
-117.15384615384615
- 20
-113.0
- 10
-115.43589743589743
- 20
-113.0
- 10
-113.7179487179487
- 20
-113.0
- 10
-112.0
- 20
-113.0
-  0
-LWPOLYLINE
   5
 185
 330
@@ -17729,175 +11169,23 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-CACHE
+VISIBLE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-120.81827599215
+78.0
  20
 112.0
- 10
-120.77468624856026
- 20
+ 30
+0.0
+ 11
+145.0
+ 21
 112.0
- 10
-120.73109650497051
- 20
-112.0
- 10
-120.68750676138077
- 20
-112.0
- 10
-120.64391701779103
- 20
-112.0
- 10
-120.60032727420128
- 20
-112.0
- 10
-120.55673753061154
- 20
-112.0
- 10
-120.5131477870218
- 20
-112.0
- 10
-120.46955804343204
- 20
-112.0
- 10
-120.42596829984231
- 20
-112.0
- 10
-120.38237855625256
- 20
-112.0
- 10
-120.33878881266281
- 20
-112.0
- 10
-120.29519906907308
- 20
-112.0
- 10
-120.25160932548333
- 20
-112.0
- 10
-120.2080195818936
- 20
-112.0
- 10
-120.16442983830385
- 20
-112.0
- 10
-120.1208400947141
- 20
-112.0
- 10
-120.07725035112436
- 20
-112.0
- 10
-120.03366060753461
- 20
-112.0
- 10
-119.99007086394487
- 20
-112.0
- 10
-119.94648112035513
- 20
-112.0
- 10
-119.90289137676538
- 20
-112.0
- 10
-119.85930163317565
- 20
-112.0
- 10
-119.8157118895859
- 20
-112.0
- 10
-119.77212214599615
- 20
-112.0
- 10
-119.72853240240642
- 20
-112.0
- 10
-119.68494265881667
- 20
-112.0
- 10
-119.64135291522692
- 20
-112.0
- 10
-119.59776317163718
- 20
-112.0
- 10
-119.55417342804743
- 20
-112.0
- 10
-119.51058368445769
- 20
-112.0
- 10
-119.46699394086795
- 20
-112.0
- 10
-119.4234041972782
- 20
-112.0
- 10
-119.37981445368845
- 20
-112.0
- 10
-119.33622471009872
- 20
-112.0
- 10
-119.29263496650897
- 20
-112.0
- 10
-119.24904522291924
- 20
-112.0
- 10
-119.20545547932949
- 20
-112.0
- 10
-119.16186573573974
- 20
-112.0
- 10
-119.11827599215
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 186
 330
@@ -17905,175 +11193,23 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-CACHE
+VISIBLE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-119.11827599215
+78.0
  20
-112.0
- 10
-119.20545547932949
- 20
-112.0
- 10
-119.29263496650897
- 20
-112.0
- 10
-119.37981445368845
- 20
-112.0
- 10
-119.46699394086795
- 20
-112.0
- 10
-119.55417342804743
- 20
-112.0
- 10
-119.64135291522692
- 20
-112.0
- 10
-119.72853240240642
- 20
-112.0
- 10
-119.8157118895859
- 20
-112.0
- 10
-119.90289137676538
- 20
-112.0
- 10
-119.99007086394487
- 20
-112.0
- 10
-120.07725035112436
- 20
-112.0
- 10
-120.16442983830385
- 20
-112.0
- 10
-120.25160932548333
- 20
-112.0
- 10
-120.33878881266281
- 20
-112.0
- 10
-120.42596829984231
- 20
-112.0
- 10
-120.5131477870218
- 20
-112.0
- 10
-120.60032727420128
- 20
-112.0
- 10
-120.68750676138077
- 20
-112.0
- 10
-120.77468624856026
- 20
-112.0
- 10
-120.86186573573974
- 20
-112.0
- 10
-120.94904522291922
- 20
-112.0
- 10
-121.03622471009872
- 20
-112.0
- 10
-121.1234041972782
- 20
-112.0
- 10
-121.21058368445769
- 20
-112.0
- 10
-121.29776317163717
- 20
-112.0
- 10
-121.38494265881667
- 20
-112.0
- 10
-121.47212214599615
- 20
-112.0
- 10
-121.55930163317564
- 20
-112.0
- 10
-121.64648112035513
- 20
-112.0
- 10
-121.73366060753462
- 20
-112.0
- 10
-121.8208400947141
- 20
-112.0
- 10
-121.90801958189358
- 20
-112.0
- 10
-121.99519906907308
- 20
-112.0
- 10
-122.08237855625256
- 20
-112.0
- 10
-122.16955804343205
- 20
-112.0
- 10
-122.25673753061153
- 20
-112.0
- 10
-122.34391701779103
- 20
-112.0
- 10
-122.43109650497051
- 20
-112.0
- 10
-122.51827599215
- 20
-112.0
+113.0
+ 30
+0.0
+ 11
+145.0
+ 21
+113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 187
 330
@@ -18081,175 +11217,23 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-CACHE
+VISIBLE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-122.51827599215
+78.0
  20
+113.0
+ 30
+0.0
+ 11
+78.0
+ 21
 112.0
- 10
-122.47468624856026
- 20
-112.0
- 10
-122.43109650497051
- 20
-112.0
- 10
-122.38750676138076
- 20
-112.0
- 10
-122.34391701779103
- 20
-112.0
- 10
-122.30032727420128
- 20
-112.0
- 10
-122.25673753061153
- 20
-112.0
- 10
-122.2131477870218
- 20
-112.0
- 10
-122.16955804343205
- 20
-112.0
- 10
-122.1259682998423
- 20
-112.0
- 10
-122.08237855625256
- 20
-112.0
- 10
-122.03878881266282
- 20
-112.0
- 10
-121.99519906907308
- 20
-112.0
- 10
-121.95160932548333
- 20
-112.0
- 10
-121.90801958189358
- 20
-112.0
- 10
-121.86442983830385
- 20
-112.0
- 10
-121.8208400947141
- 20
-112.0
- 10
-121.77725035112435
- 20
-112.0
- 10
-121.73366060753462
- 20
-112.0
- 10
-121.69007086394487
- 20
-112.0
- 10
-121.64648112035513
- 20
-112.0
- 10
-121.60289137676538
- 20
-112.0
- 10
-121.55930163317564
- 20
-112.0
- 10
-121.5157118895859
- 20
-112.0
- 10
-121.47212214599615
- 20
-112.0
- 10
-121.4285324024064
- 20
-112.0
- 10
-121.38494265881667
- 20
-112.0
- 10
-121.34135291522692
- 20
-112.0
- 10
-121.29776317163717
- 20
-112.0
- 10
-121.25417342804744
- 20
-112.0
- 10
-121.21058368445769
- 20
-112.0
- 10
-121.16699394086794
- 20
-112.0
- 10
-121.1234041972782
- 20
-112.0
- 10
-121.07981445368846
- 20
-112.0
- 10
-121.03622471009872
- 20
-112.0
- 10
-120.99263496650897
- 20
-112.0
- 10
-120.94904522291922
- 20
-112.0
- 10
-120.90545547932949
- 20
-112.0
- 10
-120.86186573573974
- 20
-112.0
- 10
-120.81827599215
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 188
 330
@@ -18257,175 +11241,23 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-CACHE
+VISIBLE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-120.81827599215
+145.0
  20
+113.0
+ 30
+0.0
+ 11
+145.0
+ 21
 112.0
- 10
-120.77468624856026
- 20
-112.0
- 10
-120.73109650497051
- 20
-112.0
- 10
-120.68750676138077
- 20
-112.0
- 10
-120.64391701779103
- 20
-112.0
- 10
-120.60032727420128
- 20
-112.0
- 10
-120.55673753061154
- 20
-112.0
- 10
-120.5131477870218
- 20
-112.0
- 10
-120.46955804343204
- 20
-112.0
- 10
-120.42596829984231
- 20
-112.0
- 10
-120.38237855625256
- 20
-112.0
- 10
-120.33878881266281
- 20
-112.0
- 10
-120.29519906907308
- 20
-112.0
- 10
-120.25160932548333
- 20
-112.0
- 10
-120.2080195818936
- 20
-112.0
- 10
-120.16442983830385
- 20
-112.0
- 10
-120.1208400947141
- 20
-112.0
- 10
-120.07725035112436
- 20
-112.0
- 10
-120.03366060753461
- 20
-112.0
- 10
-119.99007086394487
- 20
-112.0
- 10
-119.94648112035513
- 20
-112.0
- 10
-119.90289137676538
- 20
-112.0
- 10
-119.85930163317565
- 20
-112.0
- 10
-119.8157118895859
- 20
-112.0
- 10
-119.77212214599615
- 20
-112.0
- 10
-119.72853240240642
- 20
-112.0
- 10
-119.68494265881667
- 20
-112.0
- 10
-119.64135291522692
- 20
-112.0
- 10
-119.59776317163718
- 20
-112.0
- 10
-119.55417342804743
- 20
-112.0
- 10
-119.51058368445769
- 20
-112.0
- 10
-119.46699394086795
- 20
-112.0
- 10
-119.4234041972782
- 20
-112.0
- 10
-119.37981445368845
- 20
-112.0
- 10
-119.33622471009872
- 20
-112.0
- 10
-119.29263496650897
- 20
-112.0
- 10
-119.24904522291924
- 20
-112.0
- 10
-119.20545547932949
- 20
-112.0
- 10
-119.16186573573974
- 20
-112.0
- 10
-119.11827599215
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 189
 330
@@ -18435,173 +11267,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-119.11827599215
+78.0
  20
 112.0
- 10
-119.20545547932949
- 20
+ 30
+0.0
+ 11
+111.5
+ 21
 112.0
- 10
-119.29263496650897
- 20
-112.0
- 10
-119.37981445368845
- 20
-112.0
- 10
-119.46699394086795
- 20
-112.0
- 10
-119.55417342804743
- 20
-112.0
- 10
-119.64135291522692
- 20
-112.0
- 10
-119.72853240240642
- 20
-112.0
- 10
-119.8157118895859
- 20
-112.0
- 10
-119.90289137676538
- 20
-112.0
- 10
-119.99007086394487
- 20
-112.0
- 10
-120.07725035112436
- 20
-112.0
- 10
-120.16442983830385
- 20
-112.0
- 10
-120.25160932548333
- 20
-112.0
- 10
-120.33878881266281
- 20
-112.0
- 10
-120.42596829984231
- 20
-112.0
- 10
-120.5131477870218
- 20
-112.0
- 10
-120.60032727420128
- 20
-112.0
- 10
-120.68750676138077
- 20
-112.0
- 10
-120.77468624856026
- 20
-112.0
- 10
-120.86186573573974
- 20
-112.0
- 10
-120.94904522291922
- 20
-112.0
- 10
-121.03622471009872
- 20
-112.0
- 10
-121.1234041972782
- 20
-112.0
- 10
-121.21058368445769
- 20
-112.0
- 10
-121.29776317163717
- 20
-112.0
- 10
-121.38494265881667
- 20
-112.0
- 10
-121.47212214599615
- 20
-112.0
- 10
-121.55930163317564
- 20
-112.0
- 10
-121.64648112035513
- 20
-112.0
- 10
-121.73366060753462
- 20
-112.0
- 10
-121.8208400947141
- 20
-112.0
- 10
-121.90801958189358
- 20
-112.0
- 10
-121.99519906907308
- 20
-112.0
- 10
-122.08237855625256
- 20
-112.0
- 10
-122.16955804343205
- 20
-112.0
- 10
-122.25673753061153
- 20
-112.0
- 10
-122.34391701779103
- 20
-112.0
- 10
-122.43109650497051
- 20
-112.0
- 10
-122.51827599215
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 18A
 330
@@ -18611,173 +11291,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-122.51827599215
+111.5
  20
 112.0
- 10
-122.47468624856026
- 20
+ 30
+0.0
+ 11
+145.0
+ 21
 112.0
- 10
-122.43109650497051
- 20
-112.0
- 10
-122.38750676138076
- 20
-112.0
- 10
-122.34391701779103
- 20
-112.0
- 10
-122.30032727420128
- 20
-112.0
- 10
-122.25673753061153
- 20
-112.0
- 10
-122.2131477870218
- 20
-112.0
- 10
-122.16955804343205
- 20
-112.0
- 10
-122.1259682998423
- 20
-112.0
- 10
-122.08237855625256
- 20
-112.0
- 10
-122.03878881266282
- 20
-112.0
- 10
-121.99519906907308
- 20
-112.0
- 10
-121.95160932548333
- 20
-112.0
- 10
-121.90801958189358
- 20
-112.0
- 10
-121.86442983830385
- 20
-112.0
- 10
-121.8208400947141
- 20
-112.0
- 10
-121.77725035112435
- 20
-112.0
- 10
-121.73366060753462
- 20
-112.0
- 10
-121.69007086394487
- 20
-112.0
- 10
-121.64648112035513
- 20
-112.0
- 10
-121.60289137676538
- 20
-112.0
- 10
-121.55930163317564
- 20
-112.0
- 10
-121.5157118895859
- 20
-112.0
- 10
-121.47212214599615
- 20
-112.0
- 10
-121.4285324024064
- 20
-112.0
- 10
-121.38494265881667
- 20
-112.0
- 10
-121.34135291522692
- 20
-112.0
- 10
-121.29776317163717
- 20
-112.0
- 10
-121.25417342804744
- 20
-112.0
- 10
-121.21058368445769
- 20
-112.0
- 10
-121.16699394086794
- 20
-112.0
- 10
-121.1234041972782
- 20
-112.0
- 10
-121.07981445368846
- 20
-112.0
- 10
-121.03622471009872
- 20
-112.0
- 10
-120.99263496650897
- 20
-112.0
- 10
-120.94904522291922
- 20
-112.0
- 10
-120.90545547932949
- 20
-112.0
- 10
-120.86186573573974
- 20
-112.0
- 10
-120.81827599215
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 18B
 330
@@ -18787,173 +11315,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-145.5
+78.0
  20
-112.0
- 10
-145.45641025641027
- 20
-112.0
- 10
-145.4128205128205
- 20
-112.0
- 10
-145.36923076923077
- 20
-112.0
- 10
-145.32564102564103
- 20
-112.0
- 10
-145.28205128205127
- 20
-112.0
- 10
-145.23846153846154
- 20
-112.0
- 10
-145.1948717948718
- 20
-112.0
- 10
-145.15128205128207
- 20
-112.0
- 10
-145.1076923076923
- 20
-112.0
- 10
-145.06410256410257
- 20
-112.0
- 10
-145.0205128205128
- 20
-112.0
- 10
-144.97692307692307
- 20
-112.0
- 10
-144.93333333333334
- 20
-112.0
- 10
-144.8897435897436
- 20
-112.0
- 10
-144.84615384615384
- 20
-112.0
- 10
-144.8025641025641
- 20
-112.0
- 10
-144.75897435897434
- 20
-112.0
- 10
-144.7153846153846
- 20
-112.0
- 10
-144.67179487179487
- 20
-112.0
- 10
-144.62820512820514
- 20
-112.0
- 10
-144.58461538461538
- 20
-112.0
- 10
-144.54102564102564
- 20
-112.0
- 10
-144.4974358974359
- 20
-112.0
- 10
-144.45384615384614
- 20
-112.0
- 10
-144.4102564102564
- 20
-112.0
- 10
-144.36666666666667
- 20
-112.0
- 10
-144.32307692307694
- 20
-112.0
- 10
-144.27948717948718
- 20
-112.0
- 10
-144.23589743589744
- 20
-112.0
- 10
-144.19230769230768
- 20
-112.0
- 10
-144.14871794871794
- 20
-112.0
- 10
-144.1051282051282
- 20
-112.0
- 10
-144.06153846153848
- 20
-112.0
- 10
-144.0179487179487
- 20
-112.0
- 10
-143.97435897435898
- 20
-112.0
- 10
-143.93076923076924
- 20
-112.0
- 10
-143.88717948717948
- 20
-112.0
- 10
-143.84358974358975
- 20
-112.0
- 10
-143.8
- 20
-112.0
+113.0
+ 30
+0.0
+ 11
+111.5
+ 21
+113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 18C
 330
@@ -18963,173 +11339,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-143.8
+111.5
  20
-112.0
- 10
-143.88717948717948
- 20
-112.0
- 10
-143.97435897435898
- 20
-112.0
- 10
-144.06153846153848
- 20
-112.0
- 10
-144.14871794871794
- 20
-112.0
- 10
-144.23589743589744
- 20
-112.0
- 10
-144.32307692307694
- 20
-112.0
- 10
-144.4102564102564
- 20
-112.0
- 10
-144.4974358974359
- 20
-112.0
- 10
-144.58461538461538
- 20
-112.0
- 10
-144.67179487179487
- 20
-112.0
- 10
-144.75897435897437
- 20
-112.0
- 10
-144.84615384615384
- 20
-112.0
- 10
-144.93333333333334
- 20
-112.0
- 10
-145.0205128205128
- 20
-112.0
- 10
-145.1076923076923
- 20
-112.0
- 10
-145.1948717948718
- 20
-112.0
- 10
-145.28205128205127
- 20
-112.0
- 10
-145.36923076923077
- 20
-112.0
- 10
-145.45641025641027
- 20
-112.0
- 10
-145.54358974358973
- 20
-112.0
- 10
-145.63076923076923
- 20
-112.0
- 10
-145.71794871794873
- 20
-112.0
- 10
-145.8051282051282
- 20
-112.0
- 10
-145.8923076923077
- 20
-112.0
- 10
-145.9794871794872
- 20
-112.0
- 10
-146.06666666666666
- 20
-112.0
- 10
-146.15384615384616
- 20
-112.0
- 10
-146.24102564102566
- 20
-112.0
- 10
-146.32820512820513
- 20
-112.0
- 10
-146.41538461538462
- 20
-112.0
- 10
-146.50256410256412
- 20
-112.0
- 10
-146.5897435897436
- 20
-112.0
- 10
-146.6769230769231
- 20
-112.0
- 10
-146.76410256410256
- 20
-112.0
- 10
-146.85128205128206
- 20
-112.0
- 10
-146.93846153846152
- 20
-112.0
- 10
-147.02564102564102
- 20
-112.0
- 10
-147.11282051282052
- 20
-112.0
- 10
-147.2
- 20
-112.0
+113.0
+ 30
+0.0
+ 11
+145.0
+ 21
+113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 18D
 330
@@ -19139,173 +11363,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-147.2
+136.18172400785
  20
 112.0
- 10
-147.15641025641025
- 20
+ 30
+0.0
+ 11
+137.88172400785
+ 21
 112.0
- 10
-147.11282051282052
- 20
-112.0
- 10
-147.06923076923078
- 20
-112.0
- 10
-147.02564102564102
- 20
-112.0
- 10
-146.9820512820513
- 20
-112.0
- 10
-146.93846153846152
- 20
-112.0
- 10
-146.8948717948718
- 20
-112.0
- 10
-146.85128205128206
- 20
-112.0
- 10
-146.80769230769232
- 20
-112.0
- 10
-146.76410256410256
- 20
-112.0
- 10
-146.72051282051282
- 20
-112.0
- 10
-146.6769230769231
- 20
-112.0
- 10
-146.63333333333333
- 20
-112.0
- 10
-146.5897435897436
- 20
-112.0
- 10
-146.54615384615386
- 20
-112.0
- 10
-146.50256410256412
- 20
-112.0
- 10
-146.45897435897436
- 20
-112.0
- 10
-146.41538461538462
- 20
-112.0
- 10
-146.37179487179486
- 20
-112.0
- 10
-146.32820512820513
- 20
-112.0
- 10
-146.2846153846154
- 20
-112.0
- 10
-146.24102564102566
- 20
-112.0
- 10
-146.1974358974359
- 20
-112.0
- 10
-146.15384615384616
- 20
-112.0
- 10
-146.1102564102564
- 20
-112.0
- 10
-146.06666666666666
- 20
-112.0
- 10
-146.02307692307693
- 20
-112.0
- 10
-145.9794871794872
- 20
-112.0
- 10
-145.93589743589743
- 20
-112.0
- 10
-145.8923076923077
- 20
-112.0
- 10
-145.84871794871793
- 20
-112.0
- 10
-145.8051282051282
- 20
-112.0
- 10
-145.76153846153846
- 20
-112.0
- 10
-145.71794871794873
- 20
-112.0
- 10
-145.67435897435897
- 20
-112.0
- 10
-145.63076923076923
- 20
-112.0
- 10
-145.5871794871795
- 20
-112.0
- 10
-145.54358974358973
- 20
-112.0
- 10
-145.5
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 18E
 330
@@ -19315,173 +11387,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-170.18172400785699
+134.48172400785
  20
 112.0
- 10
-170.13813426426725
- 20
+ 30
+0.0
+ 11
+137.88172400785
+ 21
 112.0
- 10
-170.09454452067752
- 20
-112.0
- 10
-170.05095477708778
- 20
-112.0
- 10
-170.00736503349802
- 20
-112.0
- 10
-169.96377528990828
- 20
-112.0
- 10
-169.92018554631852
- 20
-112.0
- 10
-169.8765958027288
- 20
-112.0
- 10
-169.83300605913905
- 20
-112.0
- 10
-169.78941631554932
- 20
-112.0
- 10
-169.74582657195955
- 20
-112.0
- 10
-169.70223682836982
- 20
-112.0
- 10
-169.65864708478009
- 20
-112.0
- 10
-169.61505734119032
- 20
-112.0
- 10
-169.5714675976006
- 20
-112.0
- 10
-169.52787785401085
- 20
-112.0
- 10
-169.48428811042112
- 20
-112.0
- 10
-169.44069836683136
- 20
-112.0
- 10
-169.39710862324162
- 20
-112.0
- 10
-169.35351887965186
- 20
-112.0
- 10
-169.30992913606212
- 20
-112.0
- 10
-169.2663393924724
- 20
-112.0
- 10
-169.22274964888265
- 20
-112.0
- 10
-169.1791599052929
- 20
-112.0
- 10
-169.13557016170316
- 20
-112.0
- 10
-169.0919804181134
- 20
-112.0
- 10
-169.04839067452366
- 20
-112.0
- 10
-169.00480093093392
- 20
-112.0
- 10
-168.9612111873442
- 20
-112.0
- 10
-168.91762144375443
- 20
-112.0
- 10
-168.8740317001647
- 20
-112.0
- 10
-168.83044195657493
- 20
-112.0
- 10
-168.7868522129852
- 20
-112.0
- 10
-168.74326246939546
- 20
-112.0
- 10
-168.69967272580573
- 20
-112.0
- 10
-168.65608298221596
- 20
-112.0
- 10
-168.61249323862623
- 20
-112.0
- 10
-168.5689034950365
- 20
-112.0
- 10
-168.52531375144673
- 20
-112.0
- 10
-168.481724007857
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 18F
 330
@@ -19491,173 +11411,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-168.481724007857
+134.48172400785
  20
 112.0
- 10
-168.5689034950365
- 20
+ 30
+0.0
+ 11
+136.18172400785
+ 21
 112.0
- 10
-168.65608298221596
- 20
-112.0
- 10
-168.74326246939546
- 20
-112.0
- 10
-168.83044195657493
- 20
-112.0
- 10
-168.91762144375443
- 20
-112.0
- 10
-169.00480093093392
- 20
-112.0
- 10
-169.0919804181134
- 20
-112.0
- 10
-169.1791599052929
- 20
-112.0
- 10
-169.2663393924724
- 20
-112.0
- 10
-169.35351887965186
- 20
-112.0
- 10
-169.44069836683136
- 20
-112.0
- 10
-169.52787785401085
- 20
-112.0
- 10
-169.61505734119032
- 20
-112.0
- 10
-169.70223682836982
- 20
-112.0
- 10
-169.78941631554932
- 20
-112.0
- 10
-169.8765958027288
- 20
-112.0
- 10
-169.96377528990828
- 20
-112.0
- 10
-170.05095477708778
- 20
-112.0
- 10
-170.13813426426725
- 20
-112.0
- 10
-170.22531375144675
- 20
-112.0
- 10
-170.31249323862625
- 20
-112.0
- 10
-170.39967272580571
- 20
-112.0
- 10
-170.4868522129852
- 20
-112.0
- 10
-170.5740317001647
- 20
-112.0
- 10
-170.66121118734418
- 20
-112.0
- 10
-170.74839067452368
- 20
-112.0
- 10
-170.83557016170315
- 20
-112.0
- 10
-170.92274964888264
- 20
-112.0
- 10
-171.0099291360621
- 20
-112.0
- 10
-171.0971086232416
- 20
-112.0
- 10
-171.1842881104211
- 20
-112.0
- 10
-171.27146759760058
- 20
-112.0
- 10
-171.35864708478007
- 20
-112.0
- 10
-171.44582657195957
- 20
-112.0
- 10
-171.53300605913904
- 20
-112.0
- 10
-171.62018554631854
- 20
-112.0
- 10
-171.70736503349804
- 20
-112.0
- 10
-171.7945445206775
- 20
-112.0
- 10
-171.881724007857
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 190
 330
@@ -19667,173 +11435,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-171.881724007857
+136.18172400785
  20
 112.0
- 10
-171.83813426426727
- 20
+ 30
+0.0
+ 11
+137.88172400785
+ 21
 112.0
- 10
-171.7945445206775
- 20
-112.0
- 10
-171.75095477708777
- 20
-112.0
- 10
-171.70736503349804
- 20
-112.0
- 10
-171.6637752899083
- 20
-112.0
- 10
-171.62018554631854
- 20
-112.0
- 10
-171.5765958027288
- 20
-112.0
- 10
-171.53300605913904
- 20
-112.0
- 10
-171.4894163155493
- 20
-112.0
- 10
-171.44582657195957
- 20
-112.0
- 10
-171.40223682836984
- 20
-112.0
- 10
-171.35864708478007
- 20
-112.0
- 10
-171.31505734119034
- 20
-112.0
- 10
-171.27146759760058
- 20
-112.0
- 10
-171.22787785401084
- 20
-112.0
- 10
-171.1842881104211
- 20
-112.0
- 10
-171.14069836683137
- 20
-112.0
- 10
-171.0971086232416
- 20
-112.0
- 10
-171.05351887965188
- 20
-112.0
- 10
-171.0099291360621
- 20
-112.0
- 10
-170.96633939247238
- 20
-112.0
- 10
-170.92274964888264
- 20
-112.0
- 10
-170.8791599052929
- 20
-112.0
- 10
-170.83557016170315
- 20
-112.0
- 10
-170.7919804181134
- 20
-112.0
- 10
-170.74839067452368
- 20
-112.0
- 10
-170.7048009309339
- 20
-112.0
- 10
-170.66121118734418
- 20
-112.0
- 10
-170.61762144375444
- 20
-112.0
- 10
-170.5740317001647
- 20
-112.0
- 10
-170.53044195657495
- 20
-112.0
- 10
-170.4868522129852
- 20
-112.0
- 10
-170.44326246939545
- 20
-112.0
- 10
-170.39967272580571
- 20
-112.0
- 10
-170.35608298221598
- 20
-112.0
- 10
-170.31249323862625
- 20
-112.0
- 10
-170.26890349503648
- 20
-112.0
- 10
-170.22531375144675
- 20
-112.0
- 10
-170.18172400785699
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 191
 330
@@ -19843,173 +11459,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-145.5
+134.48172400785
  20
 112.0
- 10
-144.96153846153845
- 20
+ 30
+0.0
+ 11
+137.88172400785
+ 21
 112.0
- 10
-144.4230769230769
- 20
-112.0
- 10
-143.8846153846154
- 20
-112.0
- 10
-143.34615384615384
- 20
-112.0
- 10
-142.80769230769232
- 20
-112.0
- 10
-142.26923076923077
- 20
-112.0
- 10
-141.73076923076923
- 20
-112.0
- 10
-141.19230769230768
- 20
-112.0
- 10
-140.65384615384616
- 20
-112.0
- 10
-140.1153846153846
- 20
-112.0
- 10
-139.57692307692307
- 20
-112.0
- 10
-139.03846153846155
- 20
-112.0
- 10
-138.5
- 20
-112.0
- 10
-137.96153846153845
- 20
-112.0
- 10
-137.42307692307693
- 20
-112.0
- 10
-136.8846153846154
- 20
-112.0
- 10
-136.34615384615384
- 20
-112.0
- 10
-135.80769230769232
- 20
-112.0
- 10
-135.26923076923077
- 20
-112.0
- 10
-134.73076923076923
- 20
-112.0
- 10
-134.19230769230768
- 20
-112.0
- 10
-133.65384615384616
- 20
-112.0
- 10
-133.1153846153846
- 20
-112.0
- 10
-132.57692307692307
- 20
-112.0
- 10
-132.03846153846155
- 20
-112.0
- 10
-131.5
- 20
-112.0
- 10
-130.96153846153845
- 20
-112.0
- 10
-130.42307692307693
- 20
-112.0
- 10
-129.8846153846154
- 20
-112.0
- 10
-129.34615384615384
- 20
-112.0
- 10
-128.80769230769232
- 20
-112.0
- 10
-128.26923076923077
- 20
-112.0
- 10
-127.73076923076923
- 20
-112.0
- 10
-127.1923076923077
- 20
-112.0
- 10
-126.65384615384616
- 20
-112.0
- 10
-126.11538461538461
- 20
-112.0
- 10
-125.57692307692308
- 20
-112.0
- 10
-125.03846153846155
- 20
-112.0
- 10
-124.5
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 192
 330
@@ -20019,173 +11483,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-124.5
+134.48172400785
  20
 112.0
- 10
-125.57692307692308
- 20
+ 30
+0.0
+ 11
+136.18172400785
+ 21
 112.0
- 10
-126.65384615384616
- 20
-112.0
- 10
-127.73076923076923
- 20
-112.0
- 10
-128.80769230769232
- 20
-112.0
- 10
-129.8846153846154
- 20
-112.0
- 10
-130.96153846153845
- 20
-112.0
- 10
-132.03846153846155
- 20
-112.0
- 10
-133.1153846153846
- 20
-112.0
- 10
-134.19230769230768
- 20
-112.0
- 10
-135.26923076923077
- 20
-112.0
- 10
-136.34615384615384
- 20
-112.0
- 10
-137.42307692307693
- 20
-112.0
- 10
-138.5
- 20
-112.0
- 10
-139.57692307692307
- 20
-112.0
- 10
-140.65384615384616
- 20
-112.0
- 10
-141.73076923076923
- 20
-112.0
- 10
-142.80769230769232
- 20
-112.0
- 10
-143.8846153846154
- 20
-112.0
- 10
-144.96153846153845
- 20
-112.0
- 10
-146.03846153846155
- 20
-112.0
- 10
-147.1153846153846
- 20
-112.0
- 10
-148.1923076923077
- 20
-112.0
- 10
-149.26923076923077
- 20
-112.0
- 10
-150.34615384615384
- 20
-112.0
- 10
-151.42307692307693
- 20
-112.0
- 10
-152.5
- 20
-112.0
- 10
-153.5769230769231
- 20
-112.0
- 10
-154.65384615384616
- 20
-112.0
- 10
-155.73076923076923
- 20
-112.0
- 10
-156.80769230769232
- 20
-112.0
- 10
-157.8846153846154
- 20
-112.0
- 10
-158.96153846153845
- 20
-112.0
- 10
-160.03846153846155
- 20
-112.0
- 10
-161.1153846153846
- 20
-112.0
- 10
-162.19230769230768
- 20
-112.0
- 10
-163.26923076923077
- 20
-112.0
- 10
-164.34615384615384
- 20
-112.0
- 10
-165.4230769230769
- 20
-112.0
- 10
-166.5
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 193
 330
@@ -20195,173 +11507,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-166.5
+111.5
  20
 112.0
- 10
-165.96153846153845
- 20
+ 30
+0.0
+ 11
+113.2
+ 21
 112.0
- 10
-165.42307692307693
- 20
-112.0
- 10
-164.8846153846154
- 20
-112.0
- 10
-164.34615384615384
- 20
-112.0
- 10
-163.80769230769232
- 20
-112.0
- 10
-163.26923076923077
- 20
-112.0
- 10
-162.73076923076923
- 20
-112.0
- 10
-162.1923076923077
- 20
-112.0
- 10
-161.65384615384616
- 20
-112.0
- 10
-161.1153846153846
- 20
-112.0
- 10
-160.5769230769231
- 20
-112.0
- 10
-160.03846153846155
- 20
-112.0
- 10
-159.5
- 20
-112.0
- 10
-158.96153846153845
- 20
-112.0
- 10
-158.4230769230769
- 20
-112.0
- 10
-157.8846153846154
- 20
-112.0
- 10
-157.34615384615387
- 20
-112.0
- 10
-156.80769230769232
- 20
-112.0
- 10
-156.26923076923077
- 20
-112.0
- 10
-155.73076923076923
- 20
-112.0
- 10
-155.1923076923077
- 20
-112.0
- 10
-154.65384615384616
- 20
-112.0
- 10
-154.11538461538464
- 20
-112.0
- 10
-153.5769230769231
- 20
-112.0
- 10
-153.03846153846155
- 20
-112.0
- 10
-152.5
- 20
-112.0
- 10
-151.96153846153848
- 20
-112.0
- 10
-151.42307692307693
- 20
-112.0
- 10
-150.8846153846154
- 20
-112.0
- 10
-150.34615384615387
- 20
-112.0
- 10
-149.80769230769232
- 20
-112.0
- 10
-149.26923076923077
- 20
-112.0
- 10
-148.73076923076923
- 20
-112.0
- 10
-148.19230769230768
- 20
-112.0
- 10
-147.65384615384616
- 20
-112.0
- 10
-147.1153846153846
- 20
-112.0
- 10
-146.57692307692307
- 20
-112.0
- 10
-146.03846153846155
- 20
-112.0
- 10
-145.5
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 194
 330
@@ -20371,173 +11531,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-145.5
+109.8
  20
 112.0
- 10
-145.45641025641027
- 20
+ 30
+0.0
+ 11
+113.2
+ 21
 112.0
- 10
-145.4128205128205
- 20
-112.0
- 10
-145.36923076923077
- 20
-112.0
- 10
-145.32564102564103
- 20
-112.0
- 10
-145.28205128205127
- 20
-112.0
- 10
-145.23846153846154
- 20
-112.0
- 10
-145.1948717948718
- 20
-112.0
- 10
-145.15128205128207
- 20
-112.0
- 10
-145.1076923076923
- 20
-112.0
- 10
-145.06410256410257
- 20
-112.0
- 10
-145.0205128205128
- 20
-112.0
- 10
-144.97692307692307
- 20
-112.0
- 10
-144.93333333333334
- 20
-112.0
- 10
-144.8897435897436
- 20
-112.0
- 10
-144.84615384615384
- 20
-112.0
- 10
-144.8025641025641
- 20
-112.0
- 10
-144.75897435897434
- 20
-112.0
- 10
-144.7153846153846
- 20
-112.0
- 10
-144.67179487179487
- 20
-112.0
- 10
-144.62820512820514
- 20
-112.0
- 10
-144.58461538461538
- 20
-112.0
- 10
-144.54102564102564
- 20
-112.0
- 10
-144.4974358974359
- 20
-112.0
- 10
-144.45384615384614
- 20
-112.0
- 10
-144.4102564102564
- 20
-112.0
- 10
-144.36666666666667
- 20
-112.0
- 10
-144.32307692307694
- 20
-112.0
- 10
-144.27948717948718
- 20
-112.0
- 10
-144.23589743589744
- 20
-112.0
- 10
-144.19230769230768
- 20
-112.0
- 10
-144.14871794871794
- 20
-112.0
- 10
-144.1051282051282
- 20
-112.0
- 10
-144.06153846153848
- 20
-112.0
- 10
-144.0179487179487
- 20
-112.0
- 10
-143.97435897435898
- 20
-112.0
- 10
-143.93076923076924
- 20
-112.0
- 10
-143.88717948717948
- 20
-112.0
- 10
-143.84358974358975
- 20
-112.0
- 10
-143.8
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 195
 330
@@ -20547,173 +11555,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-143.8
+109.8
  20
 112.0
- 10
-143.88717948717948
- 20
+ 30
+0.0
+ 11
+111.5
+ 21
 112.0
- 10
-143.97435897435898
- 20
-112.0
- 10
-144.06153846153848
- 20
-112.0
- 10
-144.14871794871794
- 20
-112.0
- 10
-144.23589743589744
- 20
-112.0
- 10
-144.32307692307694
- 20
-112.0
- 10
-144.4102564102564
- 20
-112.0
- 10
-144.4974358974359
- 20
-112.0
- 10
-144.58461538461538
- 20
-112.0
- 10
-144.67179487179487
- 20
-112.0
- 10
-144.75897435897437
- 20
-112.0
- 10
-144.84615384615384
- 20
-112.0
- 10
-144.93333333333334
- 20
-112.0
- 10
-145.0205128205128
- 20
-112.0
- 10
-145.1076923076923
- 20
-112.0
- 10
-145.1948717948718
- 20
-112.0
- 10
-145.28205128205127
- 20
-112.0
- 10
-145.36923076923077
- 20
-112.0
- 10
-145.45641025641027
- 20
-112.0
- 10
-145.54358974358973
- 20
-112.0
- 10
-145.63076923076923
- 20
-112.0
- 10
-145.71794871794873
- 20
-112.0
- 10
-145.8051282051282
- 20
-112.0
- 10
-145.8923076923077
- 20
-112.0
- 10
-145.9794871794872
- 20
-112.0
- 10
-146.06666666666666
- 20
-112.0
- 10
-146.15384615384616
- 20
-112.0
- 10
-146.24102564102566
- 20
-112.0
- 10
-146.32820512820513
- 20
-112.0
- 10
-146.41538461538462
- 20
-112.0
- 10
-146.50256410256412
- 20
-112.0
- 10
-146.5897435897436
- 20
-112.0
- 10
-146.6769230769231
- 20
-112.0
- 10
-146.76410256410256
- 20
-112.0
- 10
-146.85128205128206
- 20
-112.0
- 10
-146.93846153846152
- 20
-112.0
- 10
-147.02564102564102
- 20
-112.0
- 10
-147.11282051282052
- 20
-112.0
- 10
-147.2
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 196
 330
@@ -20723,173 +11579,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-147.2
+86.818275992143
  20
 112.0
- 10
-147.15641025641025
- 20
+ 30
+0.0
+ 11
+88.518275992143
+ 21
 112.0
- 10
-147.11282051282052
- 20
-112.0
- 10
-147.06923076923078
- 20
-112.0
- 10
-147.02564102564102
- 20
-112.0
- 10
-146.9820512820513
- 20
-112.0
- 10
-146.93846153846152
- 20
-112.0
- 10
-146.8948717948718
- 20
-112.0
- 10
-146.85128205128206
- 20
-112.0
- 10
-146.80769230769232
- 20
-112.0
- 10
-146.76410256410256
- 20
-112.0
- 10
-146.72051282051282
- 20
-112.0
- 10
-146.6769230769231
- 20
-112.0
- 10
-146.63333333333333
- 20
-112.0
- 10
-146.5897435897436
- 20
-112.0
- 10
-146.54615384615386
- 20
-112.0
- 10
-146.50256410256412
- 20
-112.0
- 10
-146.45897435897436
- 20
-112.0
- 10
-146.41538461538462
- 20
-112.0
- 10
-146.37179487179486
- 20
-112.0
- 10
-146.32820512820513
- 20
-112.0
- 10
-146.2846153846154
- 20
-112.0
- 10
-146.24102564102566
- 20
-112.0
- 10
-146.1974358974359
- 20
-112.0
- 10
-146.15384615384616
- 20
-112.0
- 10
-146.1102564102564
- 20
-112.0
- 10
-146.06666666666666
- 20
-112.0
- 10
-146.02307692307693
- 20
-112.0
- 10
-145.9794871794872
- 20
-112.0
- 10
-145.93589743589743
- 20
-112.0
- 10
-145.8923076923077
- 20
-112.0
- 10
-145.84871794871793
- 20
-112.0
- 10
-145.8051282051282
- 20
-112.0
- 10
-145.76153846153846
- 20
-112.0
- 10
-145.71794871794873
- 20
-112.0
- 10
-145.67435897435897
- 20
-112.0
- 10
-145.63076923076923
- 20
-112.0
- 10
-145.5871794871795
- 20
-112.0
- 10
-145.54358974358973
- 20
-112.0
- 10
-145.5
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 197
 330
@@ -20899,173 +11603,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-170.18172400785602
+85.118275992143
  20
 112.0
- 10
-170.13813426426626
- 20
+ 30
+0.0
+ 11
+88.518275992143
+ 21
 112.0
- 10
-170.09454452067652
- 20
-112.0
- 10
-170.05095477708676
- 20
-112.0
- 10
-170.00736503349702
- 20
-112.0
- 10
-169.9637752899073
- 20
-112.0
- 10
-169.92018554631755
- 20
-112.0
- 10
-169.8765958027278
- 20
-112.0
- 10
-169.83300605913806
- 20
-112.0
- 10
-169.7894163155483
- 20
-112.0
- 10
-169.74582657195856
- 20
-112.0
- 10
-169.70223682836883
- 20
-112.0
- 10
-169.6586470847791
- 20
-112.0
- 10
-169.61505734118933
- 20
-112.0
- 10
-169.5714675975996
- 20
-112.0
- 10
-169.52787785400986
- 20
-112.0
- 10
-169.4842881104201
- 20
-112.0
- 10
-169.44069836683036
- 20
-112.0
- 10
-169.39710862324063
- 20
-112.0
- 10
-169.3535188796509
- 20
-112.0
- 10
-169.30992913606113
- 20
-112.0
- 10
-169.2663393924714
- 20
-112.0
- 10
-169.22274964888163
- 20
-112.0
- 10
-169.1791599052919
- 20
-112.0
- 10
-169.13557016170216
- 20
-112.0
- 10
-169.09198041811243
- 20
-112.0
- 10
-169.04839067452266
- 20
-112.0
- 10
-169.00480093093293
- 20
-112.0
- 10
-168.96121118734317
- 20
-112.0
- 10
-168.91762144375343
- 20
-112.0
- 10
-168.8740317001637
- 20
-112.0
- 10
-168.83044195657396
- 20
-112.0
- 10
-168.7868522129842
- 20
-112.0
- 10
-168.74326246939447
- 20
-112.0
- 10
-168.6996727258047
- 20
-112.0
- 10
-168.65608298221497
- 20
-112.0
- 10
-168.61249323862523
- 20
-112.0
- 10
-168.5689034950355
- 20
-112.0
- 10
-168.52531375144574
- 20
-112.0
- 10
-168.481724007856
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 198
 330
@@ -21075,173 +11627,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-168.481724007856
+85.118275992143
  20
 112.0
- 10
-168.5689034950355
- 20
+ 30
+0.0
+ 11
+86.818275992143
+ 21
 112.0
- 10
-168.65608298221497
- 20
-112.0
- 10
-168.74326246939447
- 20
-112.0
- 10
-168.83044195657396
- 20
-112.0
- 10
-168.91762144375343
- 20
-112.0
- 10
-169.00480093093293
- 20
-112.0
- 10
-169.09198041811243
- 20
-112.0
- 10
-169.1791599052919
- 20
-112.0
- 10
-169.2663393924714
- 20
-112.0
- 10
-169.3535188796509
- 20
-112.0
- 10
-169.44069836683036
- 20
-112.0
- 10
-169.52787785400986
- 20
-112.0
- 10
-169.61505734118933
- 20
-112.0
- 10
-169.70223682836883
- 20
-112.0
- 10
-169.7894163155483
- 20
-112.0
- 10
-169.8765958027278
- 20
-112.0
- 10
-169.9637752899073
- 20
-112.0
- 10
-170.05095477708676
- 20
-112.0
- 10
-170.13813426426626
- 20
-112.0
- 10
-170.22531375144575
- 20
-112.0
- 10
-170.31249323862522
- 20
-112.0
- 10
-170.39967272580472
- 20
-112.0
- 10
-170.48685221298422
- 20
-112.0
- 10
-170.5740317001637
- 20
-112.0
- 10
-170.66121118734318
- 20
-112.0
- 10
-170.74839067452268
- 20
-112.0
- 10
-170.83557016170215
- 20
-112.0
- 10
-170.92274964888165
- 20
-112.0
- 10
-171.00992913606115
- 20
-112.0
- 10
-171.09710862324062
- 20
-112.0
- 10
-171.1842881104201
- 20
-112.0
- 10
-171.2714675975996
- 20
-112.0
- 10
-171.35864708477908
- 20
-112.0
- 10
-171.44582657195858
- 20
-112.0
- 10
-171.53300605913807
- 20
-112.0
- 10
-171.62018554631754
- 20
-112.0
- 10
-171.70736503349704
- 20
-112.0
- 10
-171.7945445206765
- 20
-112.0
- 10
-171.881724007856
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 199
 330
@@ -21251,173 +11651,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-171.881724007856
+111.5
  20
 112.0
- 10
-171.83813426426627
- 20
+ 30
+0.0
+ 11
+132.5
+ 21
 112.0
- 10
-171.7945445206765
- 20
-112.0
- 10
-171.75095477708678
- 20
-112.0
- 10
-171.70736503349704
- 20
-112.0
- 10
-171.66377528990728
- 20
-112.0
- 10
-171.62018554631754
- 20
-112.0
- 10
-171.5765958027278
- 20
-112.0
- 10
-171.53300605913807
- 20
-112.0
- 10
-171.4894163155483
- 20
-112.0
- 10
-171.44582657195858
- 20
-112.0
- 10
-171.4022368283688
- 20
-112.0
- 10
-171.35864708477908
- 20
-112.0
- 10
-171.31505734118934
- 20
-112.0
- 10
-171.2714675975996
- 20
-112.0
- 10
-171.22787785400985
- 20
-112.0
- 10
-171.1842881104201
- 20
-112.0
- 10
-171.14069836683035
- 20
-112.0
- 10
-171.09710862324062
- 20
-112.0
- 10
-171.05351887965088
- 20
-112.0
- 10
-171.00992913606115
- 20
-112.0
- 10
-170.96633939247138
- 20
-112.0
- 10
-170.92274964888165
- 20
-112.0
- 10
-170.87915990529189
- 20
-112.0
- 10
-170.83557016170215
- 20
-112.0
- 10
-170.79198041811242
- 20
-112.0
- 10
-170.74839067452268
- 20
-112.0
- 10
-170.70480093093292
- 20
-112.0
- 10
-170.66121118734318
- 20
-112.0
- 10
-170.61762144375345
- 20
-112.0
- 10
-170.5740317001637
- 20
-112.0
- 10
-170.53044195657395
- 20
-112.0
- 10
-170.48685221298422
- 20
-112.0
- 10
-170.44326246939448
- 20
-112.0
- 10
-170.39967272580472
- 20
-112.0
- 10
-170.35608298221499
- 20
-112.0
- 10
-170.31249323862522
- 20
-112.0
- 10
-170.2689034950355
- 20
-112.0
- 10
-170.22531375144575
- 20
-112.0
- 10
-170.18172400785602
- 20
-112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 19A
 330
@@ -21427,173 +11675,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-120.81827599215
+90.5
  20
-113.0
- 10
-120.77468624856026
- 20
-113.0
- 10
-120.73109650497051
- 20
-113.0
- 10
-120.68750676138077
- 20
-113.0
- 10
-120.64391701779103
- 20
-113.0
- 10
-120.60032727420128
- 20
-113.0
- 10
-120.55673753061154
- 20
-113.0
- 10
-120.5131477870218
- 20
-113.0
- 10
-120.46955804343204
- 20
-113.0
- 10
-120.42596829984231
- 20
-113.0
- 10
-120.38237855625256
- 20
-113.0
- 10
-120.33878881266281
- 20
-113.0
- 10
-120.29519906907308
- 20
-113.0
- 10
-120.25160932548333
- 20
-113.0
- 10
-120.2080195818936
- 20
-113.0
- 10
-120.16442983830385
- 20
-113.0
- 10
-120.1208400947141
- 20
-113.0
- 10
-120.07725035112436
- 20
-113.0
- 10
-120.03366060753461
- 20
-113.0
- 10
-119.99007086394487
- 20
-113.0
- 10
-119.94648112035513
- 20
-113.0
- 10
-119.90289137676538
- 20
-113.0
- 10
-119.85930163317565
- 20
-113.0
- 10
-119.8157118895859
- 20
-113.0
- 10
-119.77212214599615
- 20
-113.0
- 10
-119.72853240240642
- 20
-113.0
- 10
-119.68494265881667
- 20
-113.0
- 10
-119.64135291522692
- 20
-113.0
- 10
-119.59776317163718
- 20
-113.0
- 10
-119.55417342804743
- 20
-113.0
- 10
-119.51058368445769
- 20
-113.0
- 10
-119.46699394086795
- 20
-113.0
- 10
-119.4234041972782
- 20
-113.0
- 10
-119.37981445368845
- 20
-113.0
- 10
-119.33622471009872
- 20
-113.0
- 10
-119.29263496650897
- 20
-113.0
- 10
-119.24904522291924
- 20
-113.0
- 10
-119.20545547932949
- 20
-113.0
- 10
-119.16186573573974
- 20
-113.0
- 10
-119.11827599215
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+132.5
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 19B
 330
@@ -21603,173 +11699,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-119.11827599215
+90.5
  20
-113.0
- 10
-119.20545547932949
- 20
-113.0
- 10
-119.29263496650897
- 20
-113.0
- 10
-119.37981445368845
- 20
-113.0
- 10
-119.46699394086795
- 20
-113.0
- 10
-119.55417342804743
- 20
-113.0
- 10
-119.64135291522692
- 20
-113.0
- 10
-119.72853240240642
- 20
-113.0
- 10
-119.8157118895859
- 20
-113.0
- 10
-119.90289137676538
- 20
-113.0
- 10
-119.99007086394487
- 20
-113.0
- 10
-120.07725035112436
- 20
-113.0
- 10
-120.16442983830385
- 20
-113.0
- 10
-120.25160932548333
- 20
-113.0
- 10
-120.33878881266281
- 20
-113.0
- 10
-120.42596829984231
- 20
-113.0
- 10
-120.5131477870218
- 20
-113.0
- 10
-120.60032727420128
- 20
-113.0
- 10
-120.68750676138077
- 20
-113.0
- 10
-120.77468624856026
- 20
-113.0
- 10
-120.86186573573974
- 20
-113.0
- 10
-120.94904522291922
- 20
-113.0
- 10
-121.03622471009872
- 20
-113.0
- 10
-121.1234041972782
- 20
-113.0
- 10
-121.21058368445769
- 20
-113.0
- 10
-121.29776317163717
- 20
-113.0
- 10
-121.38494265881667
- 20
-113.0
- 10
-121.47212214599615
- 20
-113.0
- 10
-121.55930163317564
- 20
-113.0
- 10
-121.64648112035513
- 20
-113.0
- 10
-121.73366060753462
- 20
-113.0
- 10
-121.8208400947141
- 20
-113.0
- 10
-121.90801958189358
- 20
-113.0
- 10
-121.99519906907308
- 20
-113.0
- 10
-122.08237855625256
- 20
-113.0
- 10
-122.16955804343205
- 20
-113.0
- 10
-122.25673753061153
- 20
-113.0
- 10
-122.34391701779103
- 20
-113.0
- 10
-122.43109650497051
- 20
-113.0
- 10
-122.51827599215
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+111.5
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 19C
 330
@@ -21779,173 +11723,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-122.51827599215
+111.5
  20
-113.0
- 10
-122.47468624856026
- 20
-113.0
- 10
-122.43109650497051
- 20
-113.0
- 10
-122.38750676138076
- 20
-113.0
- 10
-122.34391701779103
- 20
-113.0
- 10
-122.30032727420128
- 20
-113.0
- 10
-122.25673753061153
- 20
-113.0
- 10
-122.2131477870218
- 20
-113.0
- 10
-122.16955804343205
- 20
-113.0
- 10
-122.1259682998423
- 20
-113.0
- 10
-122.08237855625256
- 20
-113.0
- 10
-122.03878881266282
- 20
-113.0
- 10
-121.99519906907308
- 20
-113.0
- 10
-121.95160932548333
- 20
-113.0
- 10
-121.90801958189358
- 20
-113.0
- 10
-121.86442983830385
- 20
-113.0
- 10
-121.8208400947141
- 20
-113.0
- 10
-121.77725035112435
- 20
-113.0
- 10
-121.73366060753462
- 20
-113.0
- 10
-121.69007086394487
- 20
-113.0
- 10
-121.64648112035513
- 20
-113.0
- 10
-121.60289137676538
- 20
-113.0
- 10
-121.55930163317564
- 20
-113.0
- 10
-121.5157118895859
- 20
-113.0
- 10
-121.47212214599615
- 20
-113.0
- 10
-121.4285324024064
- 20
-113.0
- 10
-121.38494265881667
- 20
-113.0
- 10
-121.34135291522692
- 20
-113.0
- 10
-121.29776317163717
- 20
-113.0
- 10
-121.25417342804744
- 20
-113.0
- 10
-121.21058368445769
- 20
-113.0
- 10
-121.16699394086794
- 20
-113.0
- 10
-121.1234041972782
- 20
-113.0
- 10
-121.07981445368846
- 20
-113.0
- 10
-121.03622471009872
- 20
-113.0
- 10
-120.99263496650897
- 20
-113.0
- 10
-120.94904522291922
- 20
-113.0
- 10
-120.90545547932949
- 20
-113.0
- 10
-120.86186573573974
- 20
-113.0
- 10
-120.81827599215
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+113.2
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 19D
 330
@@ -21955,173 +11747,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-120.81827599215
+109.8
  20
-113.0
- 10
-120.77468624856026
- 20
-113.0
- 10
-120.73109650497051
- 20
-113.0
- 10
-120.68750676138077
- 20
-113.0
- 10
-120.64391701779103
- 20
-113.0
- 10
-120.60032727420128
- 20
-113.0
- 10
-120.55673753061154
- 20
-113.0
- 10
-120.5131477870218
- 20
-113.0
- 10
-120.46955804343204
- 20
-113.0
- 10
-120.42596829984231
- 20
-113.0
- 10
-120.38237855625256
- 20
-113.0
- 10
-120.33878881266281
- 20
-113.0
- 10
-120.29519906907308
- 20
-113.0
- 10
-120.25160932548333
- 20
-113.0
- 10
-120.2080195818936
- 20
-113.0
- 10
-120.16442983830385
- 20
-113.0
- 10
-120.1208400947141
- 20
-113.0
- 10
-120.07725035112436
- 20
-113.0
- 10
-120.03366060753461
- 20
-113.0
- 10
-119.99007086394487
- 20
-113.0
- 10
-119.94648112035513
- 20
-113.0
- 10
-119.90289137676538
- 20
-113.0
- 10
-119.85930163317565
- 20
-113.0
- 10
-119.8157118895859
- 20
-113.0
- 10
-119.77212214599615
- 20
-113.0
- 10
-119.72853240240642
- 20
-113.0
- 10
-119.68494265881667
- 20
-113.0
- 10
-119.64135291522692
- 20
-113.0
- 10
-119.59776317163718
- 20
-113.0
- 10
-119.55417342804743
- 20
-113.0
- 10
-119.51058368445769
- 20
-113.0
- 10
-119.46699394086795
- 20
-113.0
- 10
-119.4234041972782
- 20
-113.0
- 10
-119.37981445368845
- 20
-113.0
- 10
-119.33622471009872
- 20
-113.0
- 10
-119.29263496650897
- 20
-113.0
- 10
-119.24904522291924
- 20
-113.0
- 10
-119.20545547932949
- 20
-113.0
- 10
-119.16186573573974
- 20
-113.0
- 10
-119.11827599215
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+113.2
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 19E
 330
@@ -22131,173 +11771,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-119.11827599215
+109.8
  20
-113.0
- 10
-119.20545547932949
- 20
-113.0
- 10
-119.29263496650897
- 20
-113.0
- 10
-119.37981445368845
- 20
-113.0
- 10
-119.46699394086795
- 20
-113.0
- 10
-119.55417342804743
- 20
-113.0
- 10
-119.64135291522692
- 20
-113.0
- 10
-119.72853240240642
- 20
-113.0
- 10
-119.8157118895859
- 20
-113.0
- 10
-119.90289137676538
- 20
-113.0
- 10
-119.99007086394487
- 20
-113.0
- 10
-120.07725035112436
- 20
-113.0
- 10
-120.16442983830385
- 20
-113.0
- 10
-120.25160932548333
- 20
-113.0
- 10
-120.33878881266281
- 20
-113.0
- 10
-120.42596829984231
- 20
-113.0
- 10
-120.5131477870218
- 20
-113.0
- 10
-120.60032727420128
- 20
-113.0
- 10
-120.68750676138077
- 20
-113.0
- 10
-120.77468624856026
- 20
-113.0
- 10
-120.86186573573974
- 20
-113.0
- 10
-120.94904522291922
- 20
-113.0
- 10
-121.03622471009872
- 20
-113.0
- 10
-121.1234041972782
- 20
-113.0
- 10
-121.21058368445769
- 20
-113.0
- 10
-121.29776317163717
- 20
-113.0
- 10
-121.38494265881667
- 20
-113.0
- 10
-121.47212214599615
- 20
-113.0
- 10
-121.55930163317564
- 20
-113.0
- 10
-121.64648112035513
- 20
-113.0
- 10
-121.73366060753462
- 20
-113.0
- 10
-121.8208400947141
- 20
-113.0
- 10
-121.90801958189358
- 20
-113.0
- 10
-121.99519906907308
- 20
-113.0
- 10
-122.08237855625256
- 20
-113.0
- 10
-122.16955804343205
- 20
-113.0
- 10
-122.25673753061153
- 20
-113.0
- 10
-122.34391701779103
- 20
-113.0
- 10
-122.43109650497051
- 20
-113.0
- 10
-122.51827599215
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+111.5
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 19F
 330
@@ -22307,173 +11795,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-122.51827599215
+86.818275992144
  20
-113.0
- 10
-122.47468624856026
- 20
-113.0
- 10
-122.43109650497051
- 20
-113.0
- 10
-122.38750676138076
- 20
-113.0
- 10
-122.34391701779103
- 20
-113.0
- 10
-122.30032727420128
- 20
-113.0
- 10
-122.25673753061153
- 20
-113.0
- 10
-122.2131477870218
- 20
-113.0
- 10
-122.16955804343205
- 20
-113.0
- 10
-122.1259682998423
- 20
-113.0
- 10
-122.08237855625256
- 20
-113.0
- 10
-122.03878881266282
- 20
-113.0
- 10
-121.99519906907308
- 20
-113.0
- 10
-121.95160932548333
- 20
-113.0
- 10
-121.90801958189358
- 20
-113.0
- 10
-121.86442983830385
- 20
-113.0
- 10
-121.8208400947141
- 20
-113.0
- 10
-121.77725035112435
- 20
-113.0
- 10
-121.73366060753462
- 20
-113.0
- 10
-121.69007086394487
- 20
-113.0
- 10
-121.64648112035513
- 20
-113.0
- 10
-121.60289137676538
- 20
-113.0
- 10
-121.55930163317564
- 20
-113.0
- 10
-121.5157118895859
- 20
-113.0
- 10
-121.47212214599615
- 20
-113.0
- 10
-121.4285324024064
- 20
-113.0
- 10
-121.38494265881667
- 20
-113.0
- 10
-121.34135291522692
- 20
-113.0
- 10
-121.29776317163717
- 20
-113.0
- 10
-121.25417342804744
- 20
-113.0
- 10
-121.21058368445769
- 20
-113.0
- 10
-121.16699394086794
- 20
-113.0
- 10
-121.1234041972782
- 20
-113.0
- 10
-121.07981445368846
- 20
-113.0
- 10
-121.03622471009872
- 20
-113.0
- 10
-120.99263496650897
- 20
-113.0
- 10
-120.94904522291922
- 20
-113.0
- 10
-120.90545547932949
- 20
-113.0
- 10
-120.86186573573974
- 20
-113.0
- 10
-120.81827599215
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+88.518275992144
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A0
 330
@@ -22483,173 +11819,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-145.5
+85.11827599214399
  20
-113.0
- 10
-145.45641025641027
- 20
-113.0
- 10
-145.4128205128205
- 20
-113.0
- 10
-145.36923076923077
- 20
-113.0
- 10
-145.32564102564103
- 20
-113.0
- 10
-145.28205128205127
- 20
-113.0
- 10
-145.23846153846154
- 20
-113.0
- 10
-145.1948717948718
- 20
-113.0
- 10
-145.15128205128207
- 20
-113.0
- 10
-145.1076923076923
- 20
-113.0
- 10
-145.06410256410257
- 20
-113.0
- 10
-145.0205128205128
- 20
-113.0
- 10
-144.97692307692307
- 20
-113.0
- 10
-144.93333333333334
- 20
-113.0
- 10
-144.8897435897436
- 20
-113.0
- 10
-144.84615384615384
- 20
-113.0
- 10
-144.8025641025641
- 20
-113.0
- 10
-144.75897435897434
- 20
-113.0
- 10
-144.7153846153846
- 20
-113.0
- 10
-144.67179487179487
- 20
-113.0
- 10
-144.62820512820514
- 20
-113.0
- 10
-144.58461538461538
- 20
-113.0
- 10
-144.54102564102564
- 20
-113.0
- 10
-144.4974358974359
- 20
-113.0
- 10
-144.45384615384614
- 20
-113.0
- 10
-144.4102564102564
- 20
-113.0
- 10
-144.36666666666667
- 20
-113.0
- 10
-144.32307692307694
- 20
-113.0
- 10
-144.27948717948718
- 20
-113.0
- 10
-144.23589743589744
- 20
-113.0
- 10
-144.19230769230768
- 20
-113.0
- 10
-144.14871794871794
- 20
-113.0
- 10
-144.1051282051282
- 20
-113.0
- 10
-144.06153846153848
- 20
-113.0
- 10
-144.0179487179487
- 20
-113.0
- 10
-143.97435897435898
- 20
-113.0
- 10
-143.93076923076924
- 20
-113.0
- 10
-143.88717948717948
- 20
-113.0
- 10
-143.84358974358975
- 20
-113.0
- 10
-143.8
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+88.518275992144
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A1
 330
@@ -22659,173 +11843,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-143.8
+85.11827599214399
  20
-113.0
- 10
-143.88717948717948
- 20
-113.0
- 10
-143.97435897435898
- 20
-113.0
- 10
-144.06153846153848
- 20
-113.0
- 10
-144.14871794871794
- 20
-113.0
- 10
-144.23589743589744
- 20
-113.0
- 10
-144.32307692307694
- 20
-113.0
- 10
-144.4102564102564
- 20
-113.0
- 10
-144.4974358974359
- 20
-113.0
- 10
-144.58461538461538
- 20
-113.0
- 10
-144.67179487179487
- 20
-113.0
- 10
-144.75897435897437
- 20
-113.0
- 10
-144.84615384615384
- 20
-113.0
- 10
-144.93333333333334
- 20
-113.0
- 10
-145.0205128205128
- 20
-113.0
- 10
-145.1076923076923
- 20
-113.0
- 10
-145.1948717948718
- 20
-113.0
- 10
-145.28205128205127
- 20
-113.0
- 10
-145.36923076923077
- 20
-113.0
- 10
-145.45641025641027
- 20
-113.0
- 10
-145.54358974358973
- 20
-113.0
- 10
-145.63076923076923
- 20
-113.0
- 10
-145.71794871794873
- 20
-113.0
- 10
-145.8051282051282
- 20
-113.0
- 10
-145.8923076923077
- 20
-113.0
- 10
-145.9794871794872
- 20
-113.0
- 10
-146.06666666666666
- 20
-113.0
- 10
-146.15384615384616
- 20
-113.0
- 10
-146.24102564102566
- 20
-113.0
- 10
-146.32820512820513
- 20
-113.0
- 10
-146.41538461538462
- 20
-113.0
- 10
-146.50256410256412
- 20
-113.0
- 10
-146.5897435897436
- 20
-113.0
- 10
-146.6769230769231
- 20
-113.0
- 10
-146.76410256410256
- 20
-113.0
- 10
-146.85128205128206
- 20
-113.0
- 10
-146.93846153846152
- 20
-113.0
- 10
-147.02564102564102
- 20
-113.0
- 10
-147.11282051282052
- 20
-113.0
- 10
-147.2
- 20
-113.0
+112.0
+ 30
+0.0
+ 11
+86.818275992144
+ 21
+112.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A2
 330
@@ -22835,173 +11867,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-147.2
+136.18172400785
  20
 113.0
- 10
-147.15641025641025
- 20
+ 30
+0.0
+ 11
+137.88172400785
+ 21
 113.0
- 10
-147.11282051282052
- 20
-113.0
- 10
-147.06923076923078
- 20
-113.0
- 10
-147.02564102564102
- 20
-113.0
- 10
-146.9820512820513
- 20
-113.0
- 10
-146.93846153846152
- 20
-113.0
- 10
-146.8948717948718
- 20
-113.0
- 10
-146.85128205128206
- 20
-113.0
- 10
-146.80769230769232
- 20
-113.0
- 10
-146.76410256410256
- 20
-113.0
- 10
-146.72051282051282
- 20
-113.0
- 10
-146.6769230769231
- 20
-113.0
- 10
-146.63333333333333
- 20
-113.0
- 10
-146.5897435897436
- 20
-113.0
- 10
-146.54615384615386
- 20
-113.0
- 10
-146.50256410256412
- 20
-113.0
- 10
-146.45897435897436
- 20
-113.0
- 10
-146.41538461538462
- 20
-113.0
- 10
-146.37179487179486
- 20
-113.0
- 10
-146.32820512820513
- 20
-113.0
- 10
-146.2846153846154
- 20
-113.0
- 10
-146.24102564102566
- 20
-113.0
- 10
-146.1974358974359
- 20
-113.0
- 10
-146.15384615384616
- 20
-113.0
- 10
-146.1102564102564
- 20
-113.0
- 10
-146.06666666666666
- 20
-113.0
- 10
-146.02307692307693
- 20
-113.0
- 10
-145.9794871794872
- 20
-113.0
- 10
-145.93589743589743
- 20
-113.0
- 10
-145.8923076923077
- 20
-113.0
- 10
-145.84871794871793
- 20
-113.0
- 10
-145.8051282051282
- 20
-113.0
- 10
-145.76153846153846
- 20
-113.0
- 10
-145.71794871794873
- 20
-113.0
- 10
-145.67435897435897
- 20
-113.0
- 10
-145.63076923076923
- 20
-113.0
- 10
-145.5871794871795
- 20
-113.0
- 10
-145.54358974358973
- 20
-113.0
- 10
-145.5
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A3
 330
@@ -23011,173 +11891,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-170.18172400785699
+134.48172400785
  20
 113.0
- 10
-170.13813426426725
- 20
+ 30
+0.0
+ 11
+137.88172400785
+ 21
 113.0
- 10
-170.09454452067752
- 20
-113.0
- 10
-170.05095477708778
- 20
-113.0
- 10
-170.00736503349802
- 20
-113.0
- 10
-169.96377528990828
- 20
-113.0
- 10
-169.92018554631852
- 20
-113.0
- 10
-169.8765958027288
- 20
-113.0
- 10
-169.83300605913905
- 20
-113.0
- 10
-169.78941631554932
- 20
-113.0
- 10
-169.74582657195955
- 20
-113.0
- 10
-169.70223682836982
- 20
-113.0
- 10
-169.65864708478009
- 20
-113.0
- 10
-169.61505734119032
- 20
-113.0
- 10
-169.5714675976006
- 20
-113.0
- 10
-169.52787785401085
- 20
-113.0
- 10
-169.48428811042112
- 20
-113.0
- 10
-169.44069836683136
- 20
-113.0
- 10
-169.39710862324162
- 20
-113.0
- 10
-169.35351887965186
- 20
-113.0
- 10
-169.30992913606212
- 20
-113.0
- 10
-169.2663393924724
- 20
-113.0
- 10
-169.22274964888265
- 20
-113.0
- 10
-169.1791599052929
- 20
-113.0
- 10
-169.13557016170316
- 20
-113.0
- 10
-169.0919804181134
- 20
-113.0
- 10
-169.04839067452366
- 20
-113.0
- 10
-169.00480093093392
- 20
-113.0
- 10
-168.9612111873442
- 20
-113.0
- 10
-168.91762144375443
- 20
-113.0
- 10
-168.8740317001647
- 20
-113.0
- 10
-168.83044195657493
- 20
-113.0
- 10
-168.7868522129852
- 20
-113.0
- 10
-168.74326246939546
- 20
-113.0
- 10
-168.69967272580573
- 20
-113.0
- 10
-168.65608298221596
- 20
-113.0
- 10
-168.61249323862623
- 20
-113.0
- 10
-168.5689034950365
- 20
-113.0
- 10
-168.52531375144673
- 20
-113.0
- 10
-168.481724007857
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A4
 330
@@ -23187,173 +11915,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-168.481724007857
+134.48172400785
  20
 113.0
- 10
-168.5689034950365
- 20
+ 30
+0.0
+ 11
+136.18172400785
+ 21
 113.0
- 10
-168.65608298221596
- 20
-113.0
- 10
-168.74326246939546
- 20
-113.0
- 10
-168.83044195657493
- 20
-113.0
- 10
-168.91762144375443
- 20
-113.0
- 10
-169.00480093093392
- 20
-113.0
- 10
-169.0919804181134
- 20
-113.0
- 10
-169.1791599052929
- 20
-113.0
- 10
-169.2663393924724
- 20
-113.0
- 10
-169.35351887965186
- 20
-113.0
- 10
-169.44069836683136
- 20
-113.0
- 10
-169.52787785401085
- 20
-113.0
- 10
-169.61505734119032
- 20
-113.0
- 10
-169.70223682836982
- 20
-113.0
- 10
-169.78941631554932
- 20
-113.0
- 10
-169.8765958027288
- 20
-113.0
- 10
-169.96377528990828
- 20
-113.0
- 10
-170.05095477708778
- 20
-113.0
- 10
-170.13813426426725
- 20
-113.0
- 10
-170.22531375144675
- 20
-113.0
- 10
-170.31249323862625
- 20
-113.0
- 10
-170.39967272580571
- 20
-113.0
- 10
-170.4868522129852
- 20
-113.0
- 10
-170.5740317001647
- 20
-113.0
- 10
-170.66121118734418
- 20
-113.0
- 10
-170.74839067452368
- 20
-113.0
- 10
-170.83557016170315
- 20
-113.0
- 10
-170.92274964888264
- 20
-113.0
- 10
-171.0099291360621
- 20
-113.0
- 10
-171.0971086232416
- 20
-113.0
- 10
-171.1842881104211
- 20
-113.0
- 10
-171.27146759760058
- 20
-113.0
- 10
-171.35864708478007
- 20
-113.0
- 10
-171.44582657195957
- 20
-113.0
- 10
-171.53300605913904
- 20
-113.0
- 10
-171.62018554631854
- 20
-113.0
- 10
-171.70736503349804
- 20
-113.0
- 10
-171.7945445206775
- 20
-113.0
- 10
-171.881724007857
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A5
 330
@@ -23363,173 +11939,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-171.881724007857
+136.18172400785
  20
 113.0
- 10
-171.83813426426727
- 20
+ 30
+0.0
+ 11
+137.88172400785
+ 21
 113.0
- 10
-171.7945445206775
- 20
-113.0
- 10
-171.75095477708777
- 20
-113.0
- 10
-171.70736503349804
- 20
-113.0
- 10
-171.6637752899083
- 20
-113.0
- 10
-171.62018554631854
- 20
-113.0
- 10
-171.5765958027288
- 20
-113.0
- 10
-171.53300605913904
- 20
-113.0
- 10
-171.4894163155493
- 20
-113.0
- 10
-171.44582657195957
- 20
-113.0
- 10
-171.40223682836984
- 20
-113.0
- 10
-171.35864708478007
- 20
-113.0
- 10
-171.31505734119034
- 20
-113.0
- 10
-171.27146759760058
- 20
-113.0
- 10
-171.22787785401084
- 20
-113.0
- 10
-171.1842881104211
- 20
-113.0
- 10
-171.14069836683137
- 20
-113.0
- 10
-171.0971086232416
- 20
-113.0
- 10
-171.05351887965188
- 20
-113.0
- 10
-171.0099291360621
- 20
-113.0
- 10
-170.96633939247238
- 20
-113.0
- 10
-170.92274964888264
- 20
-113.0
- 10
-170.8791599052929
- 20
-113.0
- 10
-170.83557016170315
- 20
-113.0
- 10
-170.7919804181134
- 20
-113.0
- 10
-170.74839067452368
- 20
-113.0
- 10
-170.7048009309339
- 20
-113.0
- 10
-170.66121118734418
- 20
-113.0
- 10
-170.61762144375444
- 20
-113.0
- 10
-170.5740317001647
- 20
-113.0
- 10
-170.53044195657495
- 20
-113.0
- 10
-170.4868522129852
- 20
-113.0
- 10
-170.44326246939545
- 20
-113.0
- 10
-170.39967272580571
- 20
-113.0
- 10
-170.35608298221598
- 20
-113.0
- 10
-170.31249323862625
- 20
-113.0
- 10
-170.26890349503648
- 20
-113.0
- 10
-170.22531375144675
- 20
-113.0
- 10
-170.18172400785699
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A6
 330
@@ -23539,173 +11963,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-145.5
+134.48172400785
  20
 113.0
- 10
-144.96153846153845
- 20
+ 30
+0.0
+ 11
+137.88172400785
+ 21
 113.0
- 10
-144.4230769230769
- 20
-113.0
- 10
-143.8846153846154
- 20
-113.0
- 10
-143.34615384615384
- 20
-113.0
- 10
-142.80769230769232
- 20
-113.0
- 10
-142.26923076923077
- 20
-113.0
- 10
-141.73076923076923
- 20
-113.0
- 10
-141.19230769230768
- 20
-113.0
- 10
-140.65384615384616
- 20
-113.0
- 10
-140.1153846153846
- 20
-113.0
- 10
-139.57692307692307
- 20
-113.0
- 10
-139.03846153846155
- 20
-113.0
- 10
-138.5
- 20
-113.0
- 10
-137.96153846153845
- 20
-113.0
- 10
-137.42307692307693
- 20
-113.0
- 10
-136.8846153846154
- 20
-113.0
- 10
-136.34615384615384
- 20
-113.0
- 10
-135.80769230769232
- 20
-113.0
- 10
-135.26923076923077
- 20
-113.0
- 10
-134.73076923076923
- 20
-113.0
- 10
-134.19230769230768
- 20
-113.0
- 10
-133.65384615384616
- 20
-113.0
- 10
-133.1153846153846
- 20
-113.0
- 10
-132.57692307692307
- 20
-113.0
- 10
-132.03846153846155
- 20
-113.0
- 10
-131.5
- 20
-113.0
- 10
-130.96153846153845
- 20
-113.0
- 10
-130.42307692307693
- 20
-113.0
- 10
-129.8846153846154
- 20
-113.0
- 10
-129.34615384615384
- 20
-113.0
- 10
-128.80769230769232
- 20
-113.0
- 10
-128.26923076923077
- 20
-113.0
- 10
-127.73076923076923
- 20
-113.0
- 10
-127.1923076923077
- 20
-113.0
- 10
-126.65384615384616
- 20
-113.0
- 10
-126.11538461538461
- 20
-113.0
- 10
-125.57692307692308
- 20
-113.0
- 10
-125.03846153846155
- 20
-113.0
- 10
-124.5
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A7
 330
@@ -23715,173 +11987,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-124.5
+134.48172400785
  20
 113.0
- 10
-125.57692307692308
- 20
+ 30
+0.0
+ 11
+136.18172400785
+ 21
 113.0
- 10
-126.65384615384616
- 20
-113.0
- 10
-127.73076923076923
- 20
-113.0
- 10
-128.80769230769232
- 20
-113.0
- 10
-129.8846153846154
- 20
-113.0
- 10
-130.96153846153845
- 20
-113.0
- 10
-132.03846153846155
- 20
-113.0
- 10
-133.1153846153846
- 20
-113.0
- 10
-134.19230769230768
- 20
-113.0
- 10
-135.26923076923077
- 20
-113.0
- 10
-136.34615384615384
- 20
-113.0
- 10
-137.42307692307693
- 20
-113.0
- 10
-138.5
- 20
-113.0
- 10
-139.57692307692307
- 20
-113.0
- 10
-140.65384615384616
- 20
-113.0
- 10
-141.73076923076923
- 20
-113.0
- 10
-142.80769230769232
- 20
-113.0
- 10
-143.8846153846154
- 20
-113.0
- 10
-144.96153846153845
- 20
-113.0
- 10
-146.03846153846155
- 20
-113.0
- 10
-147.1153846153846
- 20
-113.0
- 10
-148.1923076923077
- 20
-113.0
- 10
-149.26923076923077
- 20
-113.0
- 10
-150.34615384615384
- 20
-113.0
- 10
-151.42307692307693
- 20
-113.0
- 10
-152.5
- 20
-113.0
- 10
-153.5769230769231
- 20
-113.0
- 10
-154.65384615384616
- 20
-113.0
- 10
-155.73076923076923
- 20
-113.0
- 10
-156.80769230769232
- 20
-113.0
- 10
-157.8846153846154
- 20
-113.0
- 10
-158.96153846153845
- 20
-113.0
- 10
-160.03846153846155
- 20
-113.0
- 10
-161.1153846153846
- 20
-113.0
- 10
-162.19230769230768
- 20
-113.0
- 10
-163.26923076923077
- 20
-113.0
- 10
-164.34615384615384
- 20
-113.0
- 10
-165.4230769230769
- 20
-113.0
- 10
-166.5
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A8
 330
@@ -23891,173 +12011,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-166.5
+111.5
  20
 113.0
- 10
-165.96153846153845
- 20
+ 30
+0.0
+ 11
+113.2
+ 21
 113.0
- 10
-165.42307692307693
- 20
-113.0
- 10
-164.8846153846154
- 20
-113.0
- 10
-164.34615384615384
- 20
-113.0
- 10
-163.80769230769232
- 20
-113.0
- 10
-163.26923076923077
- 20
-113.0
- 10
-162.73076923076923
- 20
-113.0
- 10
-162.1923076923077
- 20
-113.0
- 10
-161.65384615384616
- 20
-113.0
- 10
-161.1153846153846
- 20
-113.0
- 10
-160.5769230769231
- 20
-113.0
- 10
-160.03846153846155
- 20
-113.0
- 10
-159.5
- 20
-113.0
- 10
-158.96153846153845
- 20
-113.0
- 10
-158.4230769230769
- 20
-113.0
- 10
-157.8846153846154
- 20
-113.0
- 10
-157.34615384615387
- 20
-113.0
- 10
-156.80769230769232
- 20
-113.0
- 10
-156.26923076923077
- 20
-113.0
- 10
-155.73076923076923
- 20
-113.0
- 10
-155.1923076923077
- 20
-113.0
- 10
-154.65384615384616
- 20
-113.0
- 10
-154.11538461538464
- 20
-113.0
- 10
-153.5769230769231
- 20
-113.0
- 10
-153.03846153846155
- 20
-113.0
- 10
-152.5
- 20
-113.0
- 10
-151.96153846153848
- 20
-113.0
- 10
-151.42307692307693
- 20
-113.0
- 10
-150.8846153846154
- 20
-113.0
- 10
-150.34615384615387
- 20
-113.0
- 10
-149.80769230769232
- 20
-113.0
- 10
-149.26923076923077
- 20
-113.0
- 10
-148.73076923076923
- 20
-113.0
- 10
-148.19230769230768
- 20
-113.0
- 10
-147.65384615384616
- 20
-113.0
- 10
-147.1153846153846
- 20
-113.0
- 10
-146.57692307692307
- 20
-113.0
- 10
-146.03846153846155
- 20
-113.0
- 10
-145.5
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1A9
 330
@@ -24067,173 +12035,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-145.5
+109.8
  20
 113.0
- 10
-145.45641025641027
- 20
+ 30
+0.0
+ 11
+113.2
+ 21
 113.0
- 10
-145.4128205128205
- 20
-113.0
- 10
-145.36923076923077
- 20
-113.0
- 10
-145.32564102564103
- 20
-113.0
- 10
-145.28205128205127
- 20
-113.0
- 10
-145.23846153846154
- 20
-113.0
- 10
-145.1948717948718
- 20
-113.0
- 10
-145.15128205128207
- 20
-113.0
- 10
-145.1076923076923
- 20
-113.0
- 10
-145.06410256410257
- 20
-113.0
- 10
-145.0205128205128
- 20
-113.0
- 10
-144.97692307692307
- 20
-113.0
- 10
-144.93333333333334
- 20
-113.0
- 10
-144.8897435897436
- 20
-113.0
- 10
-144.84615384615384
- 20
-113.0
- 10
-144.8025641025641
- 20
-113.0
- 10
-144.75897435897434
- 20
-113.0
- 10
-144.7153846153846
- 20
-113.0
- 10
-144.67179487179487
- 20
-113.0
- 10
-144.62820512820514
- 20
-113.0
- 10
-144.58461538461538
- 20
-113.0
- 10
-144.54102564102564
- 20
-113.0
- 10
-144.4974358974359
- 20
-113.0
- 10
-144.45384615384614
- 20
-113.0
- 10
-144.4102564102564
- 20
-113.0
- 10
-144.36666666666667
- 20
-113.0
- 10
-144.32307692307694
- 20
-113.0
- 10
-144.27948717948718
- 20
-113.0
- 10
-144.23589743589744
- 20
-113.0
- 10
-144.19230769230768
- 20
-113.0
- 10
-144.14871794871794
- 20
-113.0
- 10
-144.1051282051282
- 20
-113.0
- 10
-144.06153846153848
- 20
-113.0
- 10
-144.0179487179487
- 20
-113.0
- 10
-143.97435897435898
- 20
-113.0
- 10
-143.93076923076924
- 20
-113.0
- 10
-143.88717948717948
- 20
-113.0
- 10
-143.84358974358975
- 20
-113.0
- 10
-143.8
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1AA
 330
@@ -24243,173 +12059,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-143.8
+109.8
  20
 113.0
- 10
-143.88717948717948
- 20
+ 30
+0.0
+ 11
+111.5
+ 21
 113.0
- 10
-143.97435897435898
- 20
-113.0
- 10
-144.06153846153848
- 20
-113.0
- 10
-144.14871794871794
- 20
-113.0
- 10
-144.23589743589744
- 20
-113.0
- 10
-144.32307692307694
- 20
-113.0
- 10
-144.4102564102564
- 20
-113.0
- 10
-144.4974358974359
- 20
-113.0
- 10
-144.58461538461538
- 20
-113.0
- 10
-144.67179487179487
- 20
-113.0
- 10
-144.75897435897437
- 20
-113.0
- 10
-144.84615384615384
- 20
-113.0
- 10
-144.93333333333334
- 20
-113.0
- 10
-145.0205128205128
- 20
-113.0
- 10
-145.1076923076923
- 20
-113.0
- 10
-145.1948717948718
- 20
-113.0
- 10
-145.28205128205127
- 20
-113.0
- 10
-145.36923076923077
- 20
-113.0
- 10
-145.45641025641027
- 20
-113.0
- 10
-145.54358974358973
- 20
-113.0
- 10
-145.63076923076923
- 20
-113.0
- 10
-145.71794871794873
- 20
-113.0
- 10
-145.8051282051282
- 20
-113.0
- 10
-145.8923076923077
- 20
-113.0
- 10
-145.9794871794872
- 20
-113.0
- 10
-146.06666666666666
- 20
-113.0
- 10
-146.15384615384616
- 20
-113.0
- 10
-146.24102564102566
- 20
-113.0
- 10
-146.32820512820513
- 20
-113.0
- 10
-146.41538461538462
- 20
-113.0
- 10
-146.50256410256412
- 20
-113.0
- 10
-146.5897435897436
- 20
-113.0
- 10
-146.6769230769231
- 20
-113.0
- 10
-146.76410256410256
- 20
-113.0
- 10
-146.85128205128206
- 20
-113.0
- 10
-146.93846153846152
- 20
-113.0
- 10
-147.02564102564102
- 20
-113.0
- 10
-147.11282051282052
- 20
-113.0
- 10
-147.2
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1AB
 330
@@ -24419,173 +12083,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-147.2
+86.818275992143
  20
 113.0
- 10
-147.15641025641025
- 20
+ 30
+0.0
+ 11
+88.518275992143
+ 21
 113.0
- 10
-147.11282051282052
- 20
-113.0
- 10
-147.06923076923078
- 20
-113.0
- 10
-147.02564102564102
- 20
-113.0
- 10
-146.9820512820513
- 20
-113.0
- 10
-146.93846153846152
- 20
-113.0
- 10
-146.8948717948718
- 20
-113.0
- 10
-146.85128205128206
- 20
-113.0
- 10
-146.80769230769232
- 20
-113.0
- 10
-146.76410256410256
- 20
-113.0
- 10
-146.72051282051282
- 20
-113.0
- 10
-146.6769230769231
- 20
-113.0
- 10
-146.63333333333333
- 20
-113.0
- 10
-146.5897435897436
- 20
-113.0
- 10
-146.54615384615386
- 20
-113.0
- 10
-146.50256410256412
- 20
-113.0
- 10
-146.45897435897436
- 20
-113.0
- 10
-146.41538461538462
- 20
-113.0
- 10
-146.37179487179486
- 20
-113.0
- 10
-146.32820512820513
- 20
-113.0
- 10
-146.2846153846154
- 20
-113.0
- 10
-146.24102564102566
- 20
-113.0
- 10
-146.1974358974359
- 20
-113.0
- 10
-146.15384615384616
- 20
-113.0
- 10
-146.1102564102564
- 20
-113.0
- 10
-146.06666666666666
- 20
-113.0
- 10
-146.02307692307693
- 20
-113.0
- 10
-145.9794871794872
- 20
-113.0
- 10
-145.93589743589743
- 20
-113.0
- 10
-145.8923076923077
- 20
-113.0
- 10
-145.84871794871793
- 20
-113.0
- 10
-145.8051282051282
- 20
-113.0
- 10
-145.76153846153846
- 20
-113.0
- 10
-145.71794871794873
- 20
-113.0
- 10
-145.67435897435897
- 20
-113.0
- 10
-145.63076923076923
- 20
-113.0
- 10
-145.5871794871795
- 20
-113.0
- 10
-145.54358974358973
- 20
-113.0
- 10
-145.5
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1AC
 330
@@ -24595,173 +12107,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-170.18172400785602
+85.118275992143
  20
 113.0
- 10
-170.13813426426626
- 20
+ 30
+0.0
+ 11
+88.518275992143
+ 21
 113.0
- 10
-170.09454452067652
- 20
-113.0
- 10
-170.05095477708676
- 20
-113.0
- 10
-170.00736503349702
- 20
-113.0
- 10
-169.9637752899073
- 20
-113.0
- 10
-169.92018554631755
- 20
-113.0
- 10
-169.8765958027278
- 20
-113.0
- 10
-169.83300605913806
- 20
-113.0
- 10
-169.7894163155483
- 20
-113.0
- 10
-169.74582657195856
- 20
-113.0
- 10
-169.70223682836883
- 20
-113.0
- 10
-169.6586470847791
- 20
-113.0
- 10
-169.61505734118933
- 20
-113.0
- 10
-169.5714675975996
- 20
-113.0
- 10
-169.52787785400986
- 20
-113.0
- 10
-169.4842881104201
- 20
-113.0
- 10
-169.44069836683036
- 20
-113.0
- 10
-169.39710862324063
- 20
-113.0
- 10
-169.3535188796509
- 20
-113.0
- 10
-169.30992913606113
- 20
-113.0
- 10
-169.2663393924714
- 20
-113.0
- 10
-169.22274964888163
- 20
-113.0
- 10
-169.1791599052919
- 20
-113.0
- 10
-169.13557016170216
- 20
-113.0
- 10
-169.09198041811243
- 20
-113.0
- 10
-169.04839067452266
- 20
-113.0
- 10
-169.00480093093293
- 20
-113.0
- 10
-168.96121118734317
- 20
-113.0
- 10
-168.91762144375343
- 20
-113.0
- 10
-168.8740317001637
- 20
-113.0
- 10
-168.83044195657396
- 20
-113.0
- 10
-168.7868522129842
- 20
-113.0
- 10
-168.74326246939447
- 20
-113.0
- 10
-168.6996727258047
- 20
-113.0
- 10
-168.65608298221497
- 20
-113.0
- 10
-168.61249323862523
- 20
-113.0
- 10
-168.5689034950355
- 20
-113.0
- 10
-168.52531375144574
- 20
-113.0
- 10
-168.481724007856
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1AD
 330
@@ -24771,173 +12131,21 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-168.481724007856
+85.118275992143
  20
 113.0
- 10
-168.5689034950355
- 20
+ 30
+0.0
+ 11
+86.818275992143
+ 21
 113.0
- 10
-168.65608298221497
- 20
-113.0
- 10
-168.74326246939447
- 20
-113.0
- 10
-168.83044195657396
- 20
-113.0
- 10
-168.91762144375343
- 20
-113.0
- 10
-169.00480093093293
- 20
-113.0
- 10
-169.09198041811243
- 20
-113.0
- 10
-169.1791599052919
- 20
-113.0
- 10
-169.2663393924714
- 20
-113.0
- 10
-169.3535188796509
- 20
-113.0
- 10
-169.44069836683036
- 20
-113.0
- 10
-169.52787785400986
- 20
-113.0
- 10
-169.61505734118933
- 20
-113.0
- 10
-169.70223682836883
- 20
-113.0
- 10
-169.7894163155483
- 20
-113.0
- 10
-169.8765958027278
- 20
-113.0
- 10
-169.9637752899073
- 20
-113.0
- 10
-170.05095477708676
- 20
-113.0
- 10
-170.13813426426626
- 20
-113.0
- 10
-170.22531375144575
- 20
-113.0
- 10
-170.31249323862522
- 20
-113.0
- 10
-170.39967272580472
- 20
-113.0
- 10
-170.48685221298422
- 20
-113.0
- 10
-170.5740317001637
- 20
-113.0
- 10
-170.66121118734318
- 20
-113.0
- 10
-170.74839067452268
- 20
-113.0
- 10
-170.83557016170215
- 20
-113.0
- 10
-170.92274964888165
- 20
-113.0
- 10
-171.00992913606115
- 20
-113.0
- 10
-171.09710862324062
- 20
-113.0
- 10
-171.1842881104201
- 20
-113.0
- 10
-171.2714675975996
- 20
-113.0
- 10
-171.35864708477908
- 20
-113.0
- 10
-171.44582657195858
- 20
-113.0
- 10
-171.53300605913807
- 20
-113.0
- 10
-171.62018554631754
- 20
-113.0
- 10
-171.70736503349704
- 20
-113.0
- 10
-171.7945445206765
- 20
-113.0
- 10
-171.881724007856
- 20
-113.0
+ 31
+0.0
   0
-LWPOLYLINE
+LINE
   5
 1AE
 330
@@ -24947,171 +12155,19 @@ AcDbEntity
   8
 CACHE
 100
-AcDbPolyline
- 90
-40
- 70
-0
+AcDbLine
  10
-171.881724007856
+111.5
  20
 113.0
- 10
-171.83813426426627
- 20
+ 30
+0.0
+ 11
+132.5
+ 21
 113.0
- 10
-171.7945445206765
- 20
-113.0
- 10
-171.75095477708678
- 20
-113.0
- 10
-171.70736503349704
- 20
-113.0
- 10
-171.66377528990728
- 20
-113.0
- 10
-171.62018554631754
- 20
-113.0
- 10
-171.5765958027278
- 20
-113.0
- 10
-171.53300605913807
- 20
-113.0
- 10
-171.4894163155483
- 20
-113.0
- 10
-171.44582657195858
- 20
-113.0
- 10
-171.4022368283688
- 20
-113.0
- 10
-171.35864708477908
- 20
-113.0
- 10
-171.31505734118934
- 20
-113.0
- 10
-171.2714675975996
- 20
-113.0
- 10
-171.22787785400985
- 20
-113.0
- 10
-171.1842881104201
- 20
-113.0
- 10
-171.14069836683035
- 20
-113.0
- 10
-171.09710862324062
- 20
-113.0
- 10
-171.05351887965088
- 20
-113.0
- 10
-171.00992913606115
- 20
-113.0
- 10
-170.96633939247138
- 20
-113.0
- 10
-170.92274964888165
- 20
-113.0
- 10
-170.87915990529189
- 20
-113.0
- 10
-170.83557016170215
- 20
-113.0
- 10
-170.79198041811242
- 20
-113.0
- 10
-170.74839067452268
- 20
-113.0
- 10
-170.70480093093292
- 20
-113.0
- 10
-170.66121118734318
- 20
-113.0
- 10
-170.61762144375345
- 20
-113.0
- 10
-170.5740317001637
- 20
-113.0
- 10
-170.53044195657395
- 20
-113.0
- 10
-170.48685221298422
- 20
-113.0
- 10
-170.44326246939448
- 20
-113.0
- 10
-170.39967272580472
- 20
-113.0
- 10
-170.35608298221499
- 20
-113.0
- 10
-170.31249323862522
- 20
-113.0
- 10
-170.2689034950355
- 20
-113.0
- 10
-170.22531375144575
- 20
-113.0
- 10
-170.18172400785602
- 20
-113.0
+ 31
+0.0
   0
 LINE
   5
@@ -25125,15 +12181,15 @@ CACHE
 100
 AcDbLine
  10
-119.11827599215
+90.5
  20
 113.0
  30
 0.0
  11
-119.11827599215
+132.5
  21
-112.0
+113.0
  31
 0.0
   0
@@ -25149,15 +12205,15 @@ CACHE
 100
 AcDbLine
  10
-122.51827599215
+90.5
  20
 113.0
  30
 0.0
  11
-122.51827599215
+111.5
  21
-112.0
+113.0
  31
 0.0
   0
@@ -25173,15 +12229,15 @@ CACHE
 100
 AcDbLine
  10
-119.11827599215
+111.5
  20
 113.0
  30
 0.0
  11
-119.11827599215
+113.2
  21
-112.0
+113.0
  31
 0.0
   0
@@ -25197,15 +12253,15 @@ CACHE
 100
 AcDbLine
  10
-122.51827599215
+109.8
  20
 113.0
  30
 0.0
  11
-122.51827599215
+113.2
  21
-112.0
+113.0
  31
 0.0
   0
@@ -25221,15 +12277,15 @@ CACHE
 100
 AcDbLine
  10
-143.8
+109.8
  20
 113.0
  30
 0.0
  11
-143.8
+111.5
  21
-112.0
+113.0
  31
 0.0
   0
@@ -25245,15 +12301,15 @@ CACHE
 100
 AcDbLine
  10
-147.2
+86.818275992144
  20
 113.0
  30
 0.0
  11
-147.2
+88.518275992144
  21
-112.0
+113.0
  31
 0.0
   0
@@ -25269,15 +12325,15 @@ CACHE
 100
 AcDbLine
  10
-168.481724007857
+85.11827599214399
  20
 113.0
  30
 0.0
  11
-168.481724007857
+88.518275992144
  21
-112.0
+113.0
  31
 0.0
   0
@@ -25293,15 +12349,15 @@ CACHE
 100
 AcDbLine
  10
-171.881724007857
+85.11827599214399
  20
 113.0
  30
 0.0
  11
-171.881724007857
+86.818275992144
  21
-112.0
+113.0
  31
 0.0
   0
@@ -25317,13 +12373,13 @@ CACHE
 100
 AcDbLine
  10
-124.5
+134.48172400785
  20
 113.0
  30
 0.0
  11
-124.5
+134.48172400785
  21
 112.0
  31
@@ -25341,13 +12397,13 @@ CACHE
 100
 AcDbLine
  10
-166.5
+137.88172400785
  20
 113.0
  30
 0.0
  11
-166.5
+137.88172400785
  21
 112.0
  31
@@ -25365,13 +12421,13 @@ CACHE
 100
 AcDbLine
  10
-143.8
+134.48172400785
  20
 113.0
  30
 0.0
  11
-143.8
+134.48172400785
  21
 112.0
  31
@@ -25389,13 +12445,13 @@ CACHE
 100
 AcDbLine
  10
-147.2
+137.88172400785
  20
 113.0
  30
 0.0
  11
-147.2
+137.88172400785
  21
 112.0
  31
@@ -25413,13 +12469,13 @@ CACHE
 100
 AcDbLine
  10
-168.481724007856
+109.8
  20
 113.0
  30
 0.0
  11
-168.481724007856
+109.8
  21
 112.0
  31
@@ -25437,13 +12493,205 @@ CACHE
 100
 AcDbLine
  10
-171.881724007856
+113.2
  20
 113.0
  30
 0.0
  11
-171.881724007856
+113.2
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+1BD
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+85.118275992143
+ 20
+113.0
+ 30
+0.0
+ 11
+85.118275992143
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+1BE
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+88.518275992143
+ 20
+113.0
+ 30
+0.0
+ 11
+88.518275992143
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+1BF
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+90.5
+ 20
+113.0
+ 30
+0.0
+ 11
+90.5
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+1C0
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+132.5
+ 20
+113.0
+ 30
+0.0
+ 11
+132.5
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+1C1
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+109.8
+ 20
+113.0
+ 30
+0.0
+ 11
+109.8
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+1C2
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+113.2
+ 20
+113.0
+ 30
+0.0
+ 11
+113.2
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+1C3
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+85.11827599214399
+ 20
+113.0
+ 30
+0.0
+ 11
+85.11827599214399
+ 21
+112.0
+ 31
+0.0
+  0
+LINE
+  5
+1C4
+330
+17
+100
+AcDbEntity
+  8
+CACHE
+100
+AcDbLine
+ 10
+88.518275992144
+ 20
+113.0
+ 30
+0.0
+ 11
+88.518275992144
  21
 112.0
  31
@@ -25451,7 +12699,7 @@ AcDbLine
   0
 DIMENSION
   5
-1BD
+1C5
 330
 17
 100
@@ -25463,19 +12711,19 @@ AcDbDimension
 280
 0
   2
-*D15
+*D13
   3
 EZDXF
  10
-112.0
+78.0
  20
-104.0
+121.0
  30
 0.0
  11
-145.5
+111.5
  21
-104.225
+121.225
  31
 0.0
  70
@@ -25487,15 +12735,15 @@ EZDXF
 100
 AcDbAlignedDimension
  13
-112.0
+78.0
  23
-112.0
+113.0
  33
 0.0
  14
-179.0
+145.0
  24
-112.0
+113.0
  34
 0.0
  50
@@ -25505,7 +12753,7 @@ AcDbRotatedDimension
   0
 DIMENSION
   5
-1CC
+1D4
 330
 17
 100
@@ -25517,17 +12765,17 @@ AcDbDimension
 280
 0
   2
-*D16
+*D14
   3
 EZDXF
  10
-104.0
+70.0
  20
 112.0
  30
 0.0
  11
-103.775
+69.775
  21
 112.5
  31
@@ -25541,13 +12789,13 @@ EZDXF
 100
 AcDbAlignedDimension
  13
-112.0
+78.0
  23
 112.0
  33
 0.0
  14
-112.0
+78.0
  24
 113.0
  34
@@ -25557,109 +12805,9 @@ AcDbAlignedDimension
 100
 AcDbRotatedDimension
   0
-DIMENSION
-  5
-1DB
-330
-17
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbDimension
-280
-0
-  2
-*D17
-  3
-EZDXF
- 10
-112.0
- 20
-112.0
- 30
-0.0
- 11
-111.775
- 21
-97.87500000000001
- 31
-0.0
- 70
-102
- 71
-5
-  1
-<>
-100
-AcDbOrdinateDimension
- 13
-112.0
- 23
-112.0
- 33
-0.0
- 14
-112.0
- 24
-98.00000000000001
- 34
-0.0
-  0
-DIMENSION
-  5
-1E6
-330
-17
-100
-AcDbEntity
-  8
-COTES
-100
-AcDbDimension
-280
-0
-  2
-*D18
-  3
-EZDXF
- 10
-112.0
- 20
-112.0
- 30
-0.0
- 11
-178.775
- 21
-97.5
- 31
-0.0
- 70
-102
- 71
-5
-  1
-<>
-100
-AcDbOrdinateDimension
- 13
-179.0
- 23
-112.0
- 33
-0.0
- 14
-179.0
- 24
-98.0
- 34
-0.0
-  0
 TEXT
   5
-1F1
+1E3
 330
 17
 100
@@ -25669,19 +12817,19 @@ TEXTE
 100
 AcDbText
  10
-112.0
+78.0
  20
-117.0
+127.0
  30
 0.0
  40
 3.0
   1
-Vue de droite
+VUE DE GAUCHE
  11
-112.0
+78.0
  21
-117.0
+127.0
  31
 0.0
 100
@@ -25689,7 +12837,7 @@ AcDbText
   0
 TEXT
   5
-1F2
+1E4
 330
 17
 100
@@ -25701,17 +12849,17 @@ AcDbText
  10
 0.0
  20
--20.0
+-25.0
  30
 0.0
  40
 3.5
   1
-PULPY - bras articule - entretoise_1mm_reducteur_O67 - encombrement 67.0 x 67.0 x 1.0 mm - unite mm
+PULPY - entretoise_1mm_reducteur_O67 - 67.0 x 67.0 x 1.0 mm - echelle 1:1 - mm
  11
 0.0
  21
--20.0
+-25.0
  31
 0.0
 100
@@ -26807,7 +13955,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-1F5
+1E7
   0
 DICTIONARYVAR
   5
@@ -26819,7 +13967,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-29T13:55:41.683715+00:00
+1.4.5 @ 2026-12-29T14:32:04.591763+00:00
   0
 VISUALSTYLE
   5
@@ -27523,7 +14671,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-1F5
+1E7
 330
 2D
 100
@@ -27531,7 +14679,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-29T13:55:41.699625+00:00
+1.4.5 @ 2026-12-29T14:32:04.600460+00:00
   0
 ENDSEC
   0
