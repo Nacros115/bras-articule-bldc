@@ -1,0 +1,30 @@
+Comment,Designator,Footprint,Quantity,Remarque
+TMC2209-LA,U2,QFN-28-1EP_5x5mm_P0.5mm_EP3.75x3.75mm,1,
+0R11 1%,"R1,R2",R_1206_3216Metric,2,
+100nF 50V,"C1,C2,C4",C_0603_1608Metric,3,
+22nF 50V,C3,C_0603_1608Metric,1,
+4.7uF 10V,"C5,C9",C_0603_1608Metric,2,
+100nF,"C6,C8,C10,C13,C15,C18",C_0603_1608Metric,6,
+100uF 35V,C7,CP_Elec_6.3x7.7,1,
+27k 1%,R3,R_0603_1608Metric,1,
+10k 1%,R4,R_0603_1608Metric,1,
+10k,"R5,R11",R_0603_1608Metric,2,
+1k,"R6,R7,R8,R9,R12",R_0603_1608Metric,5,
+STM32G0B1CBT6,U1,LQFP-48_7x7mm_P0.5mm,1,
+8MHz 12pF,Y1,Crystal_SMD_3225-4Pin_3.2x2.5mm,1,
+15pF,"C11,C12",C_0603_1608Metric,2,
+100k,R10,R_0603_1608Metric,1,
+vert,D2,LED_0603_1608Metric,1,
+SN65HVD230DR,U3,SOIC-8_3.9x4.9mm_P1.27mm,1,
+120R,R13,R_0603_1608Metric,1,
+AP63203WU-7,U4,TSOT-23-6,1,
+10uF 35V,C14,C_1206_3216Metric,1,
+4.7uH 2A,L1,L_Changjiang_FNR4030S,1,
+22uF 10V,"C16,C17",C_0805_2012Metric,2,
+SMAJ15A,D1,D_SMA,1,
+AS5048A (option),U5,TSSOP-14_4.4x5mm_P0.65mm,1,ne pas monter sans moteur double arbre
+MOTEUR,J1,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,1,a souder a la main
+BUS 1,J2,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,1,a souder a la main
+BUS 2,J3,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,1,a souder a la main
+STEP/DIR secours,J4,PinHeader_1x05_P2.54mm_Vertical,1,a souder a la main
+SWD,J5,PinHeader_1x05_P1.27mm_Vertical,1,a souder a la main
