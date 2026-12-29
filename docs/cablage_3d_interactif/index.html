@@ -156,7 +156,7 @@ const ETAPES = [
   { t: 'Capteur tactile doigt 1', x: 'D11 = <em>Z+</em> vers le RX du capteur, D12 = <em>SpnEn</em> depuis son TX (115200 bauds). Variante : <em>Pmod1-2</em> (= D11) et <em>Pmod1-3</em> (= D12), même firmware.', cam: 'es',
     w: [W('S_Zp', 'E_TAC', CT, 'RX'), W('E_TAC', 'S_SpnEn', CT), W('SG_Zp', 'E_TAC', CG, 'GND')],
     att: 'Mesure d\'abord le TX du capteur au repos : ~3,3 V attendu. Alimente le capteur selon sa notice : le « 5V » du shield ne sort plus que 3,3 V après la modif.' },
-  { t: 'Capteur tactile doigt 2', x: 'Il passe par une UART logicielle à 9600 bauds : <em>Pmod1-7</em> vers le RX du capteur, <em>Pmod1-8</em> depuis son TX, GND sur <em>Pmod1-5</em>. Avant, passe ce capteur à 9600 bauds une seule fois avec <em>config_tactile2_9600</em> (branché provisoirement sur D11 / D12).', cam: 'ens',
+  { t: 'Capteur tactile doigt 2', x: 'Il passe par une UART logicielle à 115200 bauds, le réglage d\'usine du capteur : <em>Pmod1-7</em> vers le RX du capteur, <em>Pmod1-8</em> depuis son TX, GND sur <em>Pmod1-5</em>.', cam: 'ens',
     w: [W('P1_7', 'E_TAC2', '#22D3EE', 'RX'), W('E_TAC2', 'P1_8', '#22D3EE'), W('P1_5', 'E_TAC2', CG, 'GND')],
     att: 'Même contrôle du TX au repos (~3,3 V) : P005 ne supporte pas le 5 V.' },
   { t: 'Port série : rien à brancher', x: 'La <em>micro-USB</em> fait tout : alimentation de la FPB, programmation et port série de l\'appli (J-Link, relié en interne à D0/D1). <em>Ne branche rien sur RX/TX (D0/D1)</em> du connecteur bleu ni sur Pmod2-2 et 2-3.', cam: 'bleu',

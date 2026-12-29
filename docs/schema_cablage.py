@@ -45,7 +45,7 @@ gauche = [("VIN 12 V (bornier shield)", 112, C12), ("GND", 108.5, CGND),
           ("A3 (COOLEN) ← PWM AS5048A J4", 55, "#FF7EB6"),
           ("D0  RX  ← J-Link", 44, CSIG), ("D1  TX  → J-Link", 40.5, CSIG),
           ("D11 TX (Z-limit) → RX tactile 1", 35, "#6EE7F9"), ("D12 RX (SpnEn) ← TX tactile 1", 32, "#6EE7F9"),
-          ("Pmod1-7 → RX tactile 2 (9600)", 28.5, "#22D3EE"), ("Pmod1-8 ← TX tactile 2 (9600)", 25.5, "#22D3EE"),
+          ("Pmod1-7 → RX tactile 2", 28.5, "#22D3EE"), ("Pmod1-8 ← TX tactile 2", 25.5, "#22D3EE"),
           ("5 V / GND", 22, C5)]
 for nom, y, c in gauche: borne(FX, y, nom, "d", c)
 # broches cote droit (PWM des Mini)
@@ -127,7 +127,7 @@ notes = ["• La FPB s'alimente par sa micro-USB : le 12 V ne va qu'aux moteurs.
          "• EN des 3 Mini → 3V3 de la FPB (D8 est pris par le shield).",
          "• Une phase du moteur par borne M1 / M2 / M3 : l'ordre importe peu (si le sens est inversé, croiser 2 fils ou changer le sens dans le firmware).",
          "• J3 : rangée de trous « breakout » le long de la FPB (non équipée) : souder 2 broches sur J3-9 et J3-10.",
-         "• Au démarrage : « PWM OK » pour les 3 Mini, « OK » pour les 3 AS5048A et les 2 tactiles (doigt 2 réglé à 9600 bauds avec config_tactile2_9600)."]
+         "• Au démarrage : « PWM OK » pour les 3 Mini, « OK » pour les 3 AS5048A et les 2 capteurs tactiles."]
 for i, n in enumerate(notes): ax.text(72, 12 - i * 2.6, n, color=GRIS, fontsize=10, va="center")
 leg = [(C12, "+12 V"), (CGND, "GND"), (C33, "3V3"), (C5, "5 V"), (CM[0], "PWM Mini 1"), (CM[1], "PWM Mini 2"), (CM[2], "PWM Mini 3"), (CSIG, "signaux")]
 for i, (c, t) in enumerate(leg):

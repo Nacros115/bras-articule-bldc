@@ -89,7 +89,7 @@ Vidéo : [`img/tutoriel_3d.mp4`](img/tutoriel_3d.mp4).
 | AS5048A J4 | **PWM → CoolEn** (A3) |
 | les 3 AS5048A | broches **3V3 et 5V** de chaque carte → 3,3 V ; GND. Rien sur CSn / CLK / MOSI / MISO |
 | Tactile doigt 1 | **Z+** (D11) → RX du capteur, **SpnEn** (D12) ← TX du capteur (ou Pmod1-2 / Pmod1-3) ; 115200 bauds |
-| Tactile doigt 2 | **Pmod1-7** → RX du capteur, **Pmod1-8** ← TX du capteur ; UART logicielle à **9600 bauds** (régler le capteur une fois avec `config_tactile2_9600`) |
+| Tactile doigt 2 | **Pmod1-7** → RX du capteur, **Pmod1-8** ← TX du capteur ; UART logicielle à 115200 bauds (réglage d'usine, rien à configurer) |
 | Port série | rien à câbler : la micro-USB (J-Link) fait aussi port série |
 
 **Points importants**
@@ -170,7 +170,6 @@ de la CAO, le régénérer avec `python3 cad/export_modele_appli.py`.
 | `test_pwm_mini3` | Mini 3 seul (J4) |
 | `test_pwm_3mini` | les 3 Mini en même temps (même partage des timers que le firmware complet) |
 | `test_as5048a_pwm` | les 3 AS5048A (A1, A2, A3), sans moteur : chaque angle doit suivre l'arbre tourné à la main, trame ≈ 1 kHz |
-| `config_tactile2_9600` | à faire **une fois** : passe le capteur tactile du doigt 2 à 9600 bauds (branché temporairement sur D11 / D12) |
 
 Moniteur série à 115200. Au démarrage, 5 s de **tensions fixes** à mesurer sur les IN (0,66 / 1,65 / 2,64 V),
 puis les moteurs tournent lentement. Touches : `f` = tensions fixes, `t` = rotation, `1` `2` `3` = un seul Mini
@@ -190,7 +189,7 @@ puis les moteurs tournent lentement. Touches : `f` = tensions fixes, `t` = rotat
 | IN à ~0,5 V fixe | le fil n'est pas sur la bonne broche (rangée GND des End stops, mauvaise broche Pmod) |
 | LED2 allumée | une sortie PWM refusée : voir les messages dans l'appli |
 | « AS5048A … absent » | pas de PWM sur sa broche (A1 / A2 / A3) : fil, 3V3 / 5V de la carte AS5048A, GND ; vérifier avec `test_as5048a_pwm` |
-| « Tactile doigt 2 absent » | capteur pas encore passé à 9600 (`config_tactile2_9600`), ou TX / RX inversés sur Pmod1-7 / Pmod1-8 |
+| « Tactile doigt 2 absent » | TX / RX inversés sur Pmod1-7 / Pmod1-8, GND non commun, ou capteur pas alimenté |
 | Angle de la pince qui saute | aimant trop loin ou trop près (viser 0,5–2 mm), ou aimant décentré |
 
 ---

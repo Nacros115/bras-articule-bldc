@@ -36,8 +36,8 @@
     AS5048A (x3)     : sortie PWM seulement (rien sur CSn / CLK / MOSI / MISO) ; broches 3V3 ET 5V de chaque carte -> 3,3 V ; GND
                        pince -> A1 (P001, "Hold")   J5 -> A2 (P002, "Resume")   J4 -> A3 (P004, "CoolEn")
     Tactile doigt 1  : Serial1 = SCI9, 115200 : TX D11 (P109, "Z+") -> RX capteur, RX D12 (P110, "SpnEn") <- TX capteur, 5 V, GND
-    Tactile doigt 2  : UART logicielle 9600 : Pmod1-7 (P402) -> RX capteur, Pmod1-8 (P005) <- TX capteur, 5 V, GND
-                       (a passer une fois a 9600 bauds avec firmware_tests_pince/config_tactile2_9600)
+    Tactile doigt 2  : UART logicielle 115200 : Pmod1-7 (P402) -> RX capteur, Pmod1-8 (P005) <- TX capteur, 5 V, GND
+                       (reglage d'usine du capteur, rien a configurer)
                        TX des capteurs : verifier au multimetre qu'il est a 3,3 V au repos (pas 5 V) avant de brancher
     Le shield occupe D2..D8 : la phase 3 de la pince quitte D6 pour P103 (Pmod2-1).
 
@@ -94,10 +94,10 @@ const float LIM_POIGNET[2]     = { 120.0f, 170.0f };
 #define ENC_PINCE A1       // Hold    : pince (2804)
 #define ENC_J5    A2       // Resume  : J5 (2805)
 #define ENC_J4    A3       // CoolEn  : J4 (2805)
-// 2e capteur tactile : UART logicielle 9600 bauds sur le Pmod1 (le seul UART materiel libre sert au 1er capteur)
+// 2e capteur tactile : UART logicielle 115200 bauds sur le Pmod1 (le seul UART materiel libre sert au 1er capteur)
 #define TAC2_TX   27       // Pmod1 broche 7 (P402) -> RX du capteur n°2
 #define TAC2_RX   28       // Pmod1 broche 8 (P005) <- TX du capteur n°2
-#define TAC2_BAUD 9600
+#define TAC2_BAUD 115200
 
 char  mode = 'O';                 // 'O' boucle ouverte, 'C' boucle fermee
 
@@ -122,36 +122,45 @@ struct Enc {
   volatile uint32_t t_mont, haut, per, n;
   uint32_t n_lu, t_lu; bool neuf; float tour, prec;
 };
-// UART logicielle (2e capteur tactile) : un timer a 8 x le debit echantillonne RX et cadence TX
+// UART logicielle 115200 (2e capteur tactile), cadencee par le compteur de cycles (DWT, 5 ns).
+// TX : chaque front est place a une date absolue -> une interruption ne decale qu'un front, sans cumul.
+// RX : la reponse Modbus (une seule trame) est lue d'un bloc pendant que la bibliotheque l'attend
+//      (getDatas() est de toute facon bloquante, ~6 ms, et n'est appelee qu'a l'arret).
 struct UartLog : public Stream {
   using Print::write;
-  int prx_pin = -1, ptx = -1; bsp_io_port_pin_t prx;
-  volatile uint8_t rxb[256], txb[64]; volatile uint8_t rx_t = 0, rx_q = 0, tx_t = 0, tx_q = 0;
-  volatile uint8_t tx_div = 0, tx_bits = 0, rx_etat = 0, rx_cnt = 0, rx_sh = 0; volatile uint16_t tx_sh = 0;
-  int available() override { return (uint8_t)(rx_t - rx_q); }
-  int read() override { if (rx_t == rx_q) return -1; uint8_t b = rxb[rx_q]; rx_q = rx_q + 1; return b; }
-  int peek() override { return rx_t == rx_q ? -1 : rxb[rx_q]; }
+  int ptx = -1; bsp_io_port_pin_t prx; uint32_t bit = 0; bool attente = false;
+  uint8_t rxb[256]; uint16_t rx_t = 0, rx_q = 0;
+  void begin(int rx, int tx, uint32_t baud) {
+    ptx = tx; prx = g_pin_cfg[rx].pin; bit = SystemCoreClock / baud;
+    pinMode(tx, OUTPUT); digitalWrite(tx, HIGH); pinMode(rx, INPUT_PULLUP);
+  }
+  static inline void attendre(uint32_t t) { while ((int32_t)(DWT->CYCCNT - t) < 0) {} }
   size_t write(uint8_t b) override {
-    while ((uint8_t)((tx_t + 1) & 63) == tx_q) {}          // file pleine : attendre le timer
-    txb[tx_t] = b; tx_t = (tx_t + 1) & 63; return 1;
+    uint16_t f = ((uint16_t)b << 1) | 0x200;                 // start 0, 8 donnees LSB d'abord, stop 1
+    uint32_t t = DWT->CYCCNT;
+    for (int k = 0; k < 10; k++) { attendre(t + k * bit); digitalWrite(ptx, (f >> k) & 1); }
+    attendre(t + 10 * bit);
+    attente = true; rx_t = rx_q = 0;                          // une reponse est attendue
+    return 1;
   }
-  void flush() override { while (tx_t != tx_q || tx_bits) {} }
-  void tick() {                                             // appele a 8 x le debit, sous interruption
-    if (++tx_div >= 8) {
-      tx_div = 0;
-      if (tx_bits) { digitalWrite(ptx, tx_sh & 1); tx_sh >>= 1; tx_bits--; }
-      else if (tx_t != tx_q) { tx_sh = txb[tx_q] | 0x300; tx_q = (tx_q + 1) & 63; digitalWrite(ptx, LOW); tx_bits = 10; }
-    }
-    bool niv = R_BSP_PinRead(prx);
-    if (!rx_etat) { if (!niv) { rx_etat = 1; rx_cnt = 0; } return; }
-    rx_cnt++;
-    if (rx_cnt == 4) { if (niv) rx_etat = 0; return; }       // milieu du bit de start : faux depart ?
-    if (rx_cnt > 4 && ((rx_cnt - 4) & 7) == 0) {
-      int k = (rx_cnt - 12) >> 3;                            // 0..7 = donnees, 8 = stop
-      if (k < 8) { rx_sh >>= 1; if (niv) rx_sh |= 0x80; }
-      else { if (niv) { rxb[rx_t] = rx_sh; rx_t = rx_t + 1; } rx_etat = 0; }
+  void flush() override {}
+  void recevoir() {                                           // guette un start pendant 1 ms, puis lit toute la trame
+    if (!attente) return;
+    uint32_t t0 = DWT->CYCCNT, fen = SystemCoreClock / 1000;
+    while (R_BSP_PinRead(prx)) if (DWT->CYCCNT - t0 > fen) return;
+    for (;;) {
+      uint32_t ts = DWT->CYCCNT; uint8_t b = 0;
+      for (int i = 0; i < 8; i++) { attendre(ts + bit * (3 + 2 * i) / 2); if (R_BSP_PinRead(prx)) b |= 1 << i; }
+      attendre(ts + bit * 19 / 2);
+      if (R_BSP_PinRead(prx)) { if (rx_t < sizeof(rxb)) rxb[rx_t++] = b; }
+      else { uint32_t tw = DWT->CYCCNT; while (!R_BSP_PinRead(prx)) if (DWT->CYCCNT - tw > bit * 30) { attente = false; return; } }
+      uint32_t tw = DWT->CYCCNT;                              // octet suivant, ou fin de trame (3 caracteres de silence)
+      while (R_BSP_PinRead(prx)) if (DWT->CYCCNT - tw > bit * 30) { attente = false; return; }
     }
   }
+  int available() override { if (rx_t == rx_q) recevoir(); return rx_t - rx_q; }
+  int read() override { if (rx_t == rx_q && !available()) return -1; return rxb[rx_q++]; }
+  int peek() override { return available() ? rxb[rx_q] : -1; }
 };
 Bldc pince, poignet[2];          // poignet[0] = J4 (Mini 3), poignet[1] = J5 (Mini 2)
 
@@ -294,21 +303,11 @@ static void bldc_ferme(Bldc &m, float dt) {
 static bool en_ferme(Bldc &m) { return mode == 'C' && m.cl_ok; }
 static bool arrive(Bldc &m) { return en_ferme(m) ? fabsf(m.cible_cl - m.mes) < 0.08f : !m.actif; }
 
-// ============================================================== UART logicielle + 2 capteurs tactiles
+// ============================================================== 2 capteurs tactiles
 static UartLog uart2;
-static FspTimer tim_uart;
-static void tick_uart(timer_callback_args_t *) { uart2.tick(); }
-static bool uart2_begin() {
-  uart2.ptx = TAC2_TX; uart2.prx_pin = TAC2_RX; uart2.prx = g_pin_cfg[TAC2_RX].pin;
-  pinMode(TAC2_TX, OUTPUT); digitalWrite(TAC2_TX, HIGH); pinMode(TAC2_RX, INPUT_PULLUP);
-  uint8_t type = GPT_TIMER; int8_t ch = FspTimer::get_available_timer(type, true);
-  if (ch < 0) return false;
-  if (!tim_uart.begin(TIMER_MODE_PERIODIC, type, ch, 8.0f * TAC2_BAUD, 0.0f, tick_uart)) return false;
-  return tim_uart.setup_overflow_irq(10) && tim_uart.open() && tim_uart.start();
-}
 #if AVEC_TACTILE
 DFRobot_TactileSensor tactile(1, &Serial1);   // doigt 1 : UART materiel (D11 / D12), 115200
-DFRobot_TactileSensor tactile2(1, &uart2);    // doigt 2 : UART logicielle (Pmod1-7 / Pmod1-8), 9600
+DFRobot_TactileSensor tactile2(1, &uart2);    // doigt 2 : UART logicielle (Pmod1-7 / Pmod1-8), 115200
 bool tactile_ok = false, tactile2_ok = false;
 #endif
 
@@ -440,7 +439,7 @@ static void envoyer_etat() {
 
 #if AVEC_TACTILE
 static void envoyer_tactile(DFRobot_TactileSensor &c, const char *ent) {
-  sAdcDatas_t d = c.getDatas();                // doigt 1 ~6 ms (115200), doigt 2 ~80 ms (9600) : seulement a l'arret
+  sAdcDatas_t d = c.getDatas();                // doigt 1 ~6 ms, doigt 2 ~7 ms (115200) : seulement a l'arret
   if (d.result != 0) return;
   Serial.print(ent);
   for (int y = 0; y < 4; y++) for (int x = 0; x < 8; x++) { Serial.print(','); Serial.print(d.adcval[y][x]); }
@@ -465,10 +464,9 @@ void setup() {
   Serial1.begin(115200);
   tactile_ok = tactile.begin(32) != -1;
   if (tactile_ok) tactile.setSampleRate(eSampleRate20Hz);
-  if (uart2_begin()) {
-    tactile2_ok = tactile2.begin(32) != -1;
-    if (tactile2_ok) tactile2.setSampleRate(eSampleRate20Hz);
-  } else Serial.println("M,Pas de timer libre pour l'UART du 2e capteur tactile");
+  uart2.begin(TAC2_RX, TAC2_TX, TAC2_BAUD);
+  tactile2_ok = tactile2.begin(32) != -1;
+  if (tactile2_ok) tactile2.setSampleRate(eSampleRate20Hz);
 #endif
   Serial.println("PULPY_ARM v1");
   etat_pwm();
@@ -476,7 +474,7 @@ void setup() {
   for (int i = 0; i < 3; i++) { float a; Serial.print("M,AS5048A "); Serial.print(NOM_ENC[i]); Serial.println(enc_brut(enc[i], a) ? " : OK" : " : absent"); }
 #if AVEC_TACTILE
   Serial.println(tactile_ok ? "M,Tactile doigt 1 (D11/D12) : OK" : "M,Tactile doigt 1 (D11/D12) : absent");
-  Serial.println(tactile2_ok ? "M,Tactile doigt 2 (Pmod1-7/8, 9600) : OK" : "M,Tactile doigt 2 (Pmod1-7/8, 9600) : absent");
+  Serial.println(tactile2_ok ? "M,Tactile doigt 2 (Pmod1-7/8) : OK" : "M,Tactile doigt 2 (Pmod1-7/8) : absent");
 #endif
   digitalWrite(LED2, (ok1 && ok2 && ok3) ? LOW : HIGH);                  // LED2 allumee = une sortie PWM refusee
 }
