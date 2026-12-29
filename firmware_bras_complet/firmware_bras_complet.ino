@@ -61,6 +61,8 @@
 #define V_ALIM           12.0f   // alimentation des 3 SimpleFOC Mini (V)
 #define TENSION_BLDC     12.0f   // tension appliquee aux BLDC (V), au maximum = V_ALIM : au-dessus de V_ALIM/1,73 le sinus
                                  // est ecrete (quasi 6 pas), couple maxi. Reglable sans reflasher avec la commande U
+#define ACC_BLDC         60.0f   // acceleration des BLDC en boucle ouverte (rad/s^2 cote moteur) : plus bas = moins de
+                                 // couple perdu a accelerer la charge, le moteur decroche moins (etait 150)
 #define PWM_FREQ_HZ      25000.0f
 #define MICROSTEP        16.0f
 const float RAPPORT_STEP[3] = { 5.0f, 25.0f, 25.0f };     // J1 J2 J3
@@ -195,7 +197,7 @@ static bool init_bldc(Bldc &m, const int *pins, int pp) {
   bool ok = true;
   VoiePwm *v[3] = { &m.pa, &m.pb, &m.pc };
   for (int i = 0; i < 3; i++) if (!init_voie(*v[i], pins[i])) { Serial.print("M,PWM refuse broche n°"); Serial.println(pins[i]); ok = false; }
-  m.pp = pp; m.u = TENSION_BLDC; m.vmax = 40.0f; m.acc = 150.0f; m.ang = m.cible = m.v = 0;
+  m.pp = pp; m.u = TENSION_BLDC; m.vmax = 40.0f; m.acc = ACC_BLDC; m.ang = m.cible = m.v = 0;
   m.actif = false; m.pwm_ok = ok; m.cl_ok = false; m.dir_s = 1;
   if (ok) zero_phases(m);
   return ok;
