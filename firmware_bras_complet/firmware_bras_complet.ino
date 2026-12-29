@@ -45,7 +45,12 @@
     Hote -> bras :  ?            -> "PULPY_ARM v1"            MODE O | MODE C  (boucle ouverte / fermee)
                     J1 deg ... J5 deg  (consigne absolue, sortie reducteur)    G pct (pince 0 = fermee, 100 = ouverte)
                     V pct (vitesse 10..100)   STOP   ZERO (position actuelle = 0)   U volts (tension BLDC)
-    Bras -> hote :  S,<mode>,<j1>,<j2>,<j3>,<j4>,<j5>,<pince%>,<bouge>,<cl_pince>,<cl_j5>,<cl_j4>   (20 Hz)
+                    TEST n  essai lent d'une sortie, aller-retour (1 2 3 = emplacements X Y Z, 4 5 6 = Mini 1 2 3)
+                    MAP x9  reassigne les axes : emplacement (1 X, 2 Y, 3 Z) de J1 J2 J3, puis n° de Mini de pince J5 J4,
+                            puis capteur (1 Hold, 2 Resume, 3 CoolEn) de pince J5 J4.  MAP? = affectation actuelle
+    Bras -> hote :  A,<9 valeurs de MAP>,<1 si change : positions remises a 0>
+                    F,<n>,<d1>,<d2>,<d3>   fin de TEST n + rotation vue par chaque capteur (deg, -1 = absent) ; F,0 = interrompu
+                    S,<mode>,<j1>,<j2>,<j3>,<j4>,<j5>,<pince%>,<bouge>,<cl_pince>,<cl_j5>,<cl_j4>   (20 Hz)
                     T,<32 valeurs> (doigt 1)   T2,<32 valeurs> (doigt 2)   (a tour de role, quand rien ne bouge)
                     M,<message>
 */
@@ -70,12 +75,11 @@ const float SENS_STEP[3]    = { 1.0f, 1.0f, -1.0f };
 const float VMAX_STEP_DEG[3] = { 90.0f, 45.0f, 45.0f };   // deg/s en sortie a 100 %
 const float AMAX_STEP_DEG[3] = { 180.0f, 90.0f, 90.0f };  // deg/s2
 // Emplacements du shield CNC : X = STEP D2 / DIR D5, Y = D3 / D6, Z = D4 / D7 (l'emplacement A n'est relie a rien sans cavaliers).
-// Ton cablage : J1 (base) sur Z, J2 (epaule) sur X, J3 (coude) sur Y. Si tu rebranches autrement, change seulement EMPL.
+// Ton cablage : J1 (base) sur Z, J2 (epaule) sur X, J3 (coude) sur Y. Si tu rebranches autrement : onglet AXES de l'appli
+// (commande MAP, l'appli la renvoie a chaque connexion), ou change les valeurs de depart EMPL / MINI_DE / CAPT_DE.
 enum { EMPL_X = 0, EMPL_Y = 1, EMPL_Z = 2 };
 const int   EMPL[3] = { EMPL_Z, EMPL_X, EMPL_Y };                  // J1, J2, J3
 const int   STEP_EMPL[3] = { 2, 3, 4 }, DIR_EMPL[3] = { 5, 6, 7 };
-const int   STEP_PIN[3] = { STEP_EMPL[EMPL[0]], STEP_EMPL[EMPL[1]], STEP_EMPL[EMPL[2]] };
-const int   DIR_PIN[3]  = { DIR_EMPL[EMPL[0]],  DIR_EMPL[EMPL[1]],  DIR_EMPL[EMPL[2]] };
 #define EN_STEP_PIN      8
 
 const int MINI1_PINS[3] = { 9, 10, 31 };    // pince (2804) : D9 GPT3A, D10 GPT4B, P103 (n°31) GPT2A
@@ -98,6 +102,15 @@ const float LIM_POIGNET[2]     = { 120.0f, 170.0f };
 #define TAC2_TX   27       // Pmod1 broche 7 (P402) -> RX du capteur n°2
 #define TAC2_RX   28       // Pmod1 broche 8 (P005) <- TX du capteur n°2
 #define TAC2_BAUD 115200
+
+// affectation de depart, dans l'ordre pince, J5, J4 : n° du Mini (0 = Mini 1) et du capteur (0 = Hold, 1 = Resume, 2 = CoolEn)
+const int MINI_DE[3] = { 0, 1, 2 };
+const int CAPT_DE[3] = { 0, 1, 2 };
+#define TENSION_TEST  5.0f     // commande TEST : tension du Mini essaye (V)
+#define TOURS_TEST    4.0f     // amplitude, en tours electriques (J5 ~41 deg, J4 ~8 deg, pince ~1/3 de tour de vis)
+#define DUREE_TEST    10.0f    // duree de l'aller-retour (s)
+#define PAS_TEST      1111     // pas a pas : 125 deg moteur (25 deg en 5:1, 5 deg en 25:1)
+#define VPAS_TEST     250.0f   // pas/s
 
 char  mode = 'O';                 // 'O' boucle ouverte, 'C' boucle fermee
 
@@ -162,6 +175,11 @@ struct UartLog : public Stream {
   int read() override { if (rx_t == rx_q && !available()) return -1; return rxb[rx_q++]; }
   int peek() override { return available() ? rxb[rx_q] : -1; }
 };
+struct Affect { int empl[3], mini[3], capt[3]; };   // empl : J1 J2 J3 ; mini et capt : pince, J5, J4
+static Affect aff = { { EMPL[0], EMPL[1], EMPL[2] }, { MINI_DE[0], MINI_DE[1], MINI_DE[2] }, { CAPT_DE[0], CAPT_DE[1], CAPT_DE[2] } };
+struct Essai { int n, retour; float t, ae0, ae; bool vu[3]; float a0[3], dmax[3]; };   // n = 0 : pas d'essai en cours
+static Essai essai = {};
+static VoiePwm sorties[3][3]; static bool sortie_ok[3];   // les 9 phases, rangees par Mini
 Bldc pince, poignet[2];          // poignet[0] = J4 (Mini 3), poignet[1] = J5 (Mini 2)
 
 // ---- sorties PWM : un seul FspTimer par canal GPT, 2e voie (A/B) activee a la main
@@ -231,7 +249,7 @@ static void bldc_ouvert(Bldc &m, float dt) {
 // angle (0..4095) = t_haut * 4119 / periode - 16. Les fronts sont dates avec le compteur de cycles du Cortex-M33
 // (DWT, 200 MHz -> 5 ns) : la resolution 12 bits est gardee, ce que micros() (1 us) ne permet pas.
 static Enc enc[3] = { { ENC_PINCE }, { ENC_J5 }, { ENC_J4 } };
-static const char *NOM_ENC[3] = { "pince (A1 Hold)", "J5 (A2 Resume)", "J4 (A3 CoolEn)" };
+static const char *NOM_ENC[3] = { "sur Hold (A1)", "sur Resume (A2)", "sur CoolEn (A3)" };
 static inline void enc_front(Enc &e) {
   uint32_t t = DWT->CYCCNT;
   if (R_BSP_PinRead(e.bp)) { e.per = t - e.t_mont; e.t_mont = t; }   // front montant : debut de trame
@@ -262,11 +280,13 @@ static bool enc_brut(Enc &e, float &rad) {          // angle brut 0..2pi
   rad = constrain(c, 0.0f, 4095.0f) * (TWO_PI / 4096.0f); return true;
 }
 // angle moteur multi-tours (deroule) du capteur du moteur m
-static bool lire_enc(Bldc &m, float &ang_moteur) {
-  Enc &e = enc[m.enc]; float a; if (!enc_brut(e, a)) return false;
+static bool lire_capteur(int i, float &ang_moteur) {
+  Enc &e = enc[i]; float a; if (!enc_brut(e, a)) return false;
   float d = a - e.prec; if (d > PI) e.tour -= TWO_PI; else if (d < -PI) e.tour += TWO_PI;
   e.prec = a; ang_moteur = e.tour + a; return true;
 }
+
+static bool lire_enc(Bldc &m, float &ang_moteur) { return lire_capteur(m.enc, ang_moteur); }
 
 // ---- boucle fermee : calibration (alignement + sens) puis FOC en tension + PD de position (pince, J4, J5) ----
 static bool calibrer(Bldc &m, const char *nom) {
@@ -312,9 +332,10 @@ bool tactile_ok = false, tactile2_ok = false;
 #endif
 
 // ============================================================== pas a pas (J1 J2 J3)
-AccelStepper st[3] = { AccelStepper(AccelStepper::DRIVER, STEP_PIN[0], DIR_PIN[0]),
-                       AccelStepper(AccelStepper::DRIVER, STEP_PIN[1], DIR_PIN[1]),
-                       AccelStepper(AccelStepper::DRIVER, STEP_PIN[2], DIR_PIN[2]) };
+AccelStepper st_empl[3] = { AccelStepper(AccelStepper::DRIVER, STEP_EMPL[0], DIR_EMPL[0]),      // X, Y, Z
+                            AccelStepper(AccelStepper::DRIVER, STEP_EMPL[1], DIR_EMPL[1]),
+                            AccelStepper(AccelStepper::DRIVER, STEP_EMPL[2], DIR_EMPL[2]) };
+static AccelStepper &axe_pas(int i) { return st_empl[aff.empl[i]]; }     // i = 0..2 : J1, J2, J3
 static float pas_par_deg(int i) { return 200.0f * MICROSTEP * RAPPORT_STEP[i] / 360.0f; }
 
 // ============================================================== etat / consignes
@@ -324,8 +345,8 @@ float poignet_deg[2] = { 0, 0 };
 
 static void appliquer_vitesse() {
   for (int i = 0; i < 3; i++) {
-    st[i].setMaxSpeed(VMAX_STEP_DEG[i] * vitesse_pct / 100.0f * pas_par_deg(i));
-    st[i].setAcceleration(AMAX_STEP_DEG[i] * pas_par_deg(i));
+    axe_pas(i).setMaxSpeed(VMAX_STEP_DEG[i] * vitesse_pct / 100.0f * pas_par_deg(i));
+    axe_pas(i).setAcceleration(AMAX_STEP_DEG[i] * pas_par_deg(i));
   }
   pince.vmax = max(5.0f, 60.0f * vitesse_pct / 100.0f);
   for (int k = 0; k < 2; k++) poignet[k].vmax = max(5.0f, 60.0f * vitesse_pct / 100.0f);
@@ -350,11 +371,19 @@ static void consigne_joint(int j, float deg) {                // j = 1..5
   if (j >= 1 && j <= 3) {
     const float lim[3] = { 170, 110, 135 };
     deg = constrain(deg, -lim[j - 1], lim[j - 1]);
-    st[j - 1].moveTo(lround(SENS_STEP[j - 1] * deg * pas_par_deg(j - 1)));
+    axe_pas(j - 1).moveTo(lround(SENS_STEP[j - 1] * deg * pas_par_deg(j - 1)));
   } else if (j == 4 || j == 5) consigne_poignet(j - 4, deg);
 }
+static Bldc *bldc_n(int k) { return k == 0 ? &pince : (k == 1 ? &poignet[1] : &poignet[0]); }   // pince, J5, J4
+static int axe_du_mini(int mini) { for (int k = 0; k < 3; k++) if (aff.mini[k] == mini) return k; return 0; }
+static void arreter_essai() {                // coupe un TEST en cours ; la position reste connue
+  if (!essai.n) return;
+  if (essai.n >= 4) { Bldc *m = bldc_n(axe_du_mini(essai.n - 4)); m->ang += (essai.ae - essai.ae0) / m->pp; if (m->pwm_ok) zero_phases(*m); }
+  essai.n = 0; appliquer_vitesse();
+}
 static void stop_tout() {
-  for (int i = 0; i < 3; i++) { st[i].setCurrentPosition(st[i].currentPosition()); }
+  if (essai.n) { arreter_essai(); Serial.println("F,0"); }
+  for (int i = 0; i < 3; i++) { axe_pas(i).setCurrentPosition(axe_pas(i).currentPosition()); }
   pince.actif = false; pince.v = 0;
   if (pince.cl_ok) pince.cible_cl = pince.mes;
   if (pince.pwm_ok) zero_phases(pince);
@@ -377,9 +406,80 @@ static void changer_mode(char m) {
 
 static bool ok1 = false, ok2 = false, ok3 = false;
 static void etat_pwm() {                    // renvoye aussi a chaque "?" : l'appli l'affiche a la connexion
-  Serial.println(ok1 ? "M,Pince : PWM OK (D9 D10 P103)" : "M,Pince : ERREUR PWM");
-  Serial.println(ok2 ? "M,Mini 2 (J5) : PWM OK (SDA SCL J3-9)" : "M,Mini 2 (J5) : ERREUR PWM");
-  Serial.println(ok3 ? "M,Mini 3 (J4) : PWM OK (Pmod2-4 J3-10 Pmod2-7)" : "M,Mini 3 (J4) : ERREUR PWM");
+  Serial.println(ok1 ? "M,Mini 1 : PWM OK (D9 D10 P103)" : "M,Mini 1 : ERREUR PWM");
+  Serial.println(ok2 ? "M,Mini 2 : PWM OK (SDA SCL J3-9)" : "M,Mini 2 : ERREUR PWM");
+  Serial.println(ok3 ? "M,Mini 3 : PWM OK (Pmod2-4 J3-10 Pmod2-7)" : "M,Mini 3 : ERREUR PWM");
+}
+
+// ============================================================== affectation des axes (MAP) et essai des sorties (TEST)
+static void brancher_axes() {               // relie chaque axe a sa sortie et a son capteur, selon aff
+  for (int k = 0; k < 3; k++) {
+    Bldc *m = bldc_n(k); VoiePwm *v = sorties[aff.mini[k]];
+    m->pa = v[0]; m->pb = v[1]; m->pc = v[2]; m->pwm_ok = sortie_ok[aff.mini[k]]; m->enc = aff.capt[k];
+  }
+}
+static void envoyer_map(bool change) {
+  Serial.print("A");
+  for (int i = 0; i < 3; i++) { Serial.print(','); Serial.print(aff.empl[i] + 1); }
+  for (int i = 0; i < 3; i++) { Serial.print(','); Serial.print(aff.mini[i] + 1); }
+  for (int i = 0; i < 3; i++) { Serial.print(','); Serial.print(aff.capt[i] + 1); }
+  Serial.println(change ? ",1" : ",0");
+}
+static bool permutation(const int *v) {
+  int vus = 0; for (int i = 0; i < 3; i++) { if (v[i] < 0 || v[i] > 2) return false; vus |= 1 << v[i]; }
+  return vus == 7;
+}
+static void changer_map(char *p) {
+  int v[9]; int n = 0;
+  while (n < 9) { while (*p == ' ' || *p == ',') p++; if (*p < '1' || *p > '3') break; v[n++] = *p++ - '1'; }
+  if (n < 9 || !permutation(v) || !permutation(v + 3) || !permutation(v + 6)) { Serial.println("M,MAP refuse : 3 x (1, 2 et 3 une seule fois)"); return; }
+  bool change = false;
+  for (int i = 0; i < 3; i++) change |= v[i] != aff.empl[i] || v[3 + i] != aff.mini[i] || v[6 + i] != aff.capt[i];
+  if (change) {
+    stop_tout(); mode = 'O';
+    for (int i = 0; i < 3; i++) { aff.empl[i] = v[i]; aff.mini[i] = v[3 + i]; aff.capt[i] = v[6 + i]; }
+    brancher_axes();
+    for (int i = 0; i < 3; i++) axe_pas(i).setCurrentPosition(0);       // les anciennes positions ne veulent plus rien dire
+    for (int k = 0; k < 3; k++) { Bldc *m = bldc_n(k); m->cl_ok = false; m->ang = m->cible = m->v = 0; m->actif = false; }
+    pince_pct = 100; poignet_deg[0] = poignet_deg[1] = 0;               // pose actuelle = 0, pince supposee ouverte a fond
+    appliquer_vitesse();
+    Serial.println("M,Axes reassignes : pose actuelle = 0, pince = ouverte");
+  }
+  envoyer_map(change);
+}
+static void lancer_essai(int n) {
+  if (n < 1 || n > 6) return;
+  stop_tout();
+  mode = 'O'; for (int k = 0; k < 3; k++) { Bldc *m = bldc_n(k); m->cl_ok = false; m->cible = m->ang; }
+  if (n >= 4 && !sortie_ok[n - 4]) { Serial.println("M,TEST impossible : PWM de ce Mini en erreur"); Serial.println("F,0"); return; }
+  essai.retour = 0; essai.t = 0;
+  for (int i = 0; i < 3; i++) { essai.vu[i] = lire_capteur(i, essai.a0[i]); essai.dmax[i] = 0; }
+  if (n <= 3) {
+    AccelStepper &a = st_empl[n - 1];
+    a.setMaxSpeed(VPAS_TEST); a.setAcceleration(500.0f); a.moveTo(a.currentPosition() + PAS_TEST);
+  } else { Bldc *m = bldc_n(axe_du_mini(n - 4)); essai.ae0 = essai.ae = m->ang * m->pp; }   // part de l'angle actuel : pas d'a-coup
+  essai.n = n;
+}
+static void suivre_essai(float dt) {
+  if (!essai.n) return;
+  for (int i = 0; i < 3; i++) { float a; if (lire_capteur(i, a)) { if (!essai.vu[i]) { essai.vu[i] = true; essai.a0[i] = a; } essai.dmax[i] = max(essai.dmax[i], fabsf(a - essai.a0[i])); } }
+  bool fini = false;
+  if (essai.n <= 3) {
+    AccelStepper &a = st_empl[essai.n - 1];
+    if (a.distanceToGo() == 0) { if (!essai.retour) { essai.retour = 1; a.moveTo(a.currentPosition() - PAS_TEST); } else fini = true; }
+  } else {
+    essai.t += dt;
+    Bldc *m = bldc_n(axe_du_mini(essai.n - 4));
+    float t = min(essai.t, DUREE_TEST);
+    essai.ae = essai.ae0 + TOURS_TEST * TWO_PI * 0.5f * (1.0f - cosf(TWO_PI * t / DUREE_TEST));   // aller-retour adouci
+    tension_elec(*m, essai.ae, TENSION_TEST * min(1.0f, t / 0.5f));
+    if (essai.t >= DUREE_TEST) { essai.ae = essai.ae0; fini = true; }
+  }
+  if (!fini) return;
+  int n = essai.n; arreter_essai();
+  Serial.print("F,"); Serial.print(n);
+  for (int i = 0; i < 3; i++) { Serial.print(','); Serial.print(essai.vu[i] ? essai.dmax[i] * RAD_TO_DEG : -1.0f, 0); }
+  Serial.println();
 }
 
 // ============================================================== serie
@@ -389,29 +489,31 @@ static void traiter(char *l) {
   if (l[0] == '?') { Serial.println("PULPY_ARM v1"); etat_pwm(); return; }
   if (!strncmp(l, "MODE", 4)) { char *p = l + 4; while (*p == ' ') p++; changer_mode(*p == 'C' || *p == 'c' ? 'C' : 'O'); return; }
   if (!strncmp(l, "STOP", 4)) { stop_tout(); return; }
+  if (!strncmp(l, "TEST", 4)) { lancer_essai(atoi(l + 4)); return; }
+  if (!strncmp(l, "MAP", 3)) { if (l[3] == '?') envoyer_map(false); else changer_map(l + 3); return; }
   if (!strncmp(l, "DIAG", 4)) {               // tensions fixes sur les 9 entrees : IN1 = 0,66 V, IN2 = 1,65 V, IN3 = 2,64 V
     stop_tout();
-    Bldc *b[3] = { &pince, &poignet[1], &poignet[0] };
-    const char *nom[3] = { "Pince (Mini 1)", "J5 (Mini 2)", "J4 (Mini 3)" };
-    for (int k = 0; k < 3; k++) {
-      Serial.print("M,"); Serial.print(nom[k]);
-      if (b[k]->pwm_ok) { ecrire(*b[k], 0.2f, 0.5f, 0.8f); Serial.println(" : IN1 0,66 V  IN2 1,65 V  IN3 2,64 V (au multimetre, par rapport au GND)"); }
+    for (int n = 0; n < 3; n++) {
+      Bldc *m = bldc_n(axe_du_mini(n));
+      Serial.print("M,Mini "); Serial.print(n + 1);
+      if (m->pwm_ok) { ecrire(*m, 0.2f, 0.5f, 0.8f); Serial.println(" : IN1 0,66 V  IN2 1,65 V  IN3 2,64 V (au multimetre, par rapport au GND)"); }
       else Serial.println(" : PWM non initialise");
     }
     Serial.println("M,DIAG actif : mesure sur les broches du Mini. STOP pour arreter.");
     return;
   }
   if (!strncmp(l, "ZERO", 4)) {
-    for (int i = 0; i < 3; i++) st[i].setCurrentPosition(0);
+    if (essai.n) stop_tout();
+    for (int i = 0; i < 3; i++) axe_pas(i).setCurrentPosition(0);
     for (int k = 0; k < 2; k++) {
     poignet[k].ang = poignet[k].cible = 0; poignet_deg[k] = 0;
     if (poignet[k].cl_ok) { poignet[k].offset_cl = poignet[k].mes; poignet[k].cible_cl = poignet[k].mes; }
   }
     Serial.println("M,J1 a J5 remis a zero"); return;
   }
-  if ((l[0] == 'J' || l[0] == 'j') && l[1] >= '1' && l[1] <= '5') { consigne_joint(l[1] - '0', atof(l + 2)); return; }
-  if (l[0] == 'G' || l[0] == 'g') { consigne_pince(atof(l + 1)); return; }
-  if (l[0] == 'V' || l[0] == 'v') { vitesse_pct = constrain(atof(l + 1), 10.0f, 100.0f); appliquer_vitesse(); return; }
+  if ((l[0] == 'J' || l[0] == 'j') && l[1] >= '1' && l[1] <= '5') { if (essai.n) stop_tout(); consigne_joint(l[1] - '0', atof(l + 2)); return; }
+  if (l[0] == 'G' || l[0] == 'g') { if (essai.n) stop_tout(); consigne_pince(atof(l + 1)); return; }
+  if (l[0] == 'V' || l[0] == 'v') { vitesse_pct = constrain(atof(l + 1), 10.0f, 100.0f); if (!essai.n) appliquer_vitesse(); return; }
   if (l[0] == 'U' || l[0] == 'u') { float u = constrain(atof(l + 1), 0.5f, V_ALIM); pince.u = poignet[0].u = poignet[1].u = u; Serial.print("M,Tension BLDC "); Serial.println(u); return; }
 }
 static void lire_serie() {
@@ -423,10 +525,10 @@ static void lire_serie() {
 }
 
 static void envoyer_etat() {
-  bool bouge = !arrive(pince) || !arrive(poignet[0]) || !arrive(poignet[1]);
-  for (int i = 0; i < 3; i++) bouge |= st[i].distanceToGo() != 0;
+  bool bouge = essai.n || !arrive(pince) || !arrive(poignet[0]) || !arrive(poignet[1]);
+  for (int i = 0; i < 3; i++) bouge |= axe_pas(i).distanceToGo() != 0;
   Serial.print("S,"); Serial.print(mode);
-  for (int i = 0; i < 3; i++) { Serial.print(','); Serial.print(SENS_STEP[i] * st[i].currentPosition() / pas_par_deg(i), 1); }
+  for (int i = 0; i < 3; i++) { Serial.print(','); Serial.print(SENS_STEP[i] * axe_pas(i).currentPosition() / pas_par_deg(i), 1); }
   Serial.print(','); Serial.print(deg_poignet(0), 1);
   Serial.print(','); Serial.print(deg_poignet(1), 1);
   Serial.print(','); Serial.print(constrain(pct_pince(pince.ang), 0.0f, 100.0f), 0);
@@ -456,10 +558,11 @@ void setup() {
   ok1 = init_bldc(pince, MINI1_PINS, PP_PINCE);
   ok2 = init_bldc(poignet[1], MINI2_PINS, PP_2805);                // J5
   ok3 = init_bldc(poignet[0], MINI3_PINS, PP_2805);                // J4 (voies B des timers deja ouverts)
+  for (int n = 0; n < 3; n++) { Bldc *m = bldc_n(n); sorties[n][0] = m->pa; sorties[n][1] = m->pb; sorties[n][2] = m->pc; sortie_ok[n] = m->pwm_ok; }
+  brancher_axes();
   pince.ang = ang_pince(pince_pct);                                      // pince supposee ouverte a fond
   appliquer_vitesse();
   enc_init();
-  pince.enc = 0; poignet[1].enc = 1; poignet[0].enc = 2;
 #if AVEC_TACTILE
   Serial1.begin(115200);
   tactile_ok = tactile.begin(32) != -1;
@@ -482,7 +585,7 @@ void setup() {
 void loop() {
   static unsigned long t_bldc = micros(), t_etat = 0, t_tac = 0;
   lire_serie();
-  for (int i = 0; i < 3; i++) st[i].run();
+  for (int i = 0; i < 3; i++) axe_pas(i).run();
   digitalWrite(LED1, (millis() / 250) & 1);                               // LED1 clignote = le programme tourne                               // non bloquant
 
   unsigned long now = micros();
@@ -490,12 +593,13 @@ void loop() {
     float dt = (now - t_bldc) * 1e-6f; t_bldc = now;
     Bldc *b[3] = { &pince, &poignet[0], &poignet[1] };
     for (int k = 0; k < 3; k++) { if (en_ferme(*b[k])) bldc_ferme(*b[k], dt); else bldc_ouvert(*b[k], dt); }
+    suivre_essai(dt);
   }
   unsigned long ms = millis();
   if (ms - t_etat >= 50) { t_etat = ms; envoyer_etat(); }
 #if AVEC_TACTILE
-  bool calme = arrive(pince) && arrive(poignet[0]) && arrive(poignet[1])
-               && st[0].distanceToGo() == 0 && st[1].distanceToGo() == 0 && st[2].distanceToGo() == 0;
+  bool calme = !essai.n && arrive(pince) && arrive(poignet[0]) && arrive(poignet[1])
+               && axe_pas(0).distanceToGo() == 0 && axe_pas(1).distanceToGo() == 0 && axe_pas(2).distanceToGo() == 0;
   static bool doigt2 = false;                  // les 2 doigts a tour de role, toutes les 100 ms
   if (calme && ms - t_tac >= 100) {
     t_tac = ms; doigt2 = !doigt2;

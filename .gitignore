@@ -5,3 +5,4 @@ test/sim
 test/sim6
 test/pince
 test/*.o
+appli_processing/bras_pulpy_controle/data/affectation.txt

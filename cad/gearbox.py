@@ -204,6 +204,15 @@ def magnet_holder(p, bore, peg_plus=0.0):
     return b.cut(cq.Workplane("XY").box(0.6, 10, 2.6, centered=(True, True, False)).translate((0, 0, p.holder_disc + 0.6)))
 
 
+def magnet_flat(p, peg, length=8.0):
+    """Porte-aimant PLAT pour moteur a arbre creux (2805) : disque plein O5,8 (ne depasse pas de l'aimant O6), face
+    d'aimant entierement plate, teton fendu O peg x length. Meme epaisseur de disque que magnet_holder : entrefer
+    inchange. z = 0 : face de l'aimant (sur le plateau a l'impression), teton vers le haut."""
+    t = p.holder_disc
+    b = cyl(5.8, 0, t).union(cyl(peg, t, length).edges(">Z").chamfer(0.4))
+    return b.cut(cq.Workplane("XY").box(0.6, 10, length, centered=(True, True, False)).translate((0, 0, t + 2.0)))
+
+
 def magnet_cap(p, mo, bore_plus=0.0):
     """Capuchon porte-aimant pour arbre PLEIN (5010, O4) : emmanche + colle sur le bout de l'arbre qui depasse
     sous la base ; l'aimant O6 x 4 se colle dans la poche du dessous. Pousser jusqu'en butee."""

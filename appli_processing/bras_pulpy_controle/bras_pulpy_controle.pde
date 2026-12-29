@@ -10,6 +10,8 @@
     Clic-glisse dans la vue = tourner (le bras suit la souris), molette = zoom, double-clic = vue par defaut.
     Clic droit sur le nom d'un curseur J1..J5 = inverser le sens de cet axe dans la vue (memorise).
   - Les 2 capteurs tactiles de la pince (DFRobot SEN0705, 4 x 8, un par doigt) en cartes de chaleur.
+  - Onglet AXES : si des fils sont croises, chaque sortie bouge lentement, tu cliques sur l'axe qui a bouge, et l'appli
+    reassigne sorties et capteurs (memorise dans data/affectation.txt, renvoye au bras a chaque connexion).
   Aucune bibliotheque externe : seulement processing.serial (incluse).
 */
 import processing.serial.*;
@@ -44,6 +46,7 @@ int VX0, VW;   // zone de la vue 3D
 
 Curseur[] curseurs = new Curseur[6];
 Curseur cVitesse;
+Bouton bOngletPilote, bOngletAxes;
 Bouton bOuvert, bFerme, bStop, bZero, bOrigine, bPince0, bPince100;
 
 void settings() { size(1360, 800, P3D); smooth(8); }
@@ -61,6 +64,9 @@ void setup() {
   bPince0 = new Bouton("Fermer", 24, 610 - 10, 146, 30);
   bPince100 = new Bouton("Ouvrir", 178, 610 - 10, 146, 30);
   VX0 = 350; VW = width - VX0 - 330;
+  bOngletPilote = new Bouton("PILOTAGE", VX0 + 10, 10, 120, 30);
+  bOngletAxes   = new Bouton("AXES", VX0 + 138, 10, 120, 30);
+  preparerAxes();
   ports = Serial.list();
 }
 
@@ -79,8 +85,11 @@ void draw() {
     return;
   }
   envoyerConsignes();
-  dessiner3D(VX0, VW, 1);
+  if (onglet == 0) dessiner3D(VX0, VW, 1);
   hint(DISABLE_DEPTH_TEST);
+  if (onglet == 1) panneauAxes();
+  bOngletPilote.actif = onglet == 0; bOngletAxes.actif = onglet == 1;
+  bOngletPilote.dessiner(); bOngletAxes.dessiner();
   panneauGauche();
   panneauDroit();
   hint(ENABLE_DEPTH_TEST);
@@ -116,9 +125,10 @@ void lireDepuis(Serial s) {
 void traiterLigne(String l, Serial s) {
   if (l.length() == 0) return;
   if (l.startsWith("PULPY_ARM")) {
+    if (connecte) { log("Le bras a redemarre"); modeDemande = 'O'; remettreConsignes(); envoyerMapMemorisee(); return; }
     if (!connecte) { port = s; portNom = essaiNom; essai = null; connecte = true; trace.clear(); log("Bras connecte sur " + portNom);
       for (int i = 0; i < 6; i++) { mesure[i] = consigne[i] = curseurs[i].val = (i < 5 ? 0 : 100); }
-      port.write("V " + int(vitesse) + "\n"); }
+      port.write("V " + int(vitesse) + "\n"); envoyerMapMemorisee(); }
     return;
   }
   if (l.startsWith("S,")) {
@@ -133,7 +143,9 @@ void traiterLigne(String l, Serial s) {
     int d = l.startsWith("T2,") ? 1 : 0;
     String[] p = split(l, ',');
     if (p.length >= 33) { for (int i = 0; i < 32; i++) tactile[d][i] = int(p[1 + i]); tactileT[d] = millis(); }
-  } else if (l.startsWith("M,")) log(l.substring(2));
+  } else if (l.startsWith("A,")) recevoirMap(l);
+  else if (l.startsWith("F,")) finEssai(l);
+  else if (l.startsWith("M,")) log(l.substring(2));
 }
 
 void ecrire(String cmd) { if (port != null) { port.write(cmd + "\n"); } }
@@ -517,6 +529,151 @@ PVector pointOutil(float[] q) {
   return m.mult(outil, null);
 }
 
+// ================================================================== onglet AXES (reassigner, comme les moteurs de Betaflight)
+// 9 lignes : 0-2 = emplacements X Y Z du shield, 3-5 = Mini 1 2 3, 6-8 = capteurs Hold Resume CoolEn.
+// choix[ligne] = axe relie (0 = J1 ... 4 = J5, 5 = pince). Dans un groupe de 3, choisir un axe deja pris echange les deux.
+int onglet = 0;
+String[] LIGNES = { "Shield X", "Shield Y", "Shield Z", "Mini 1", "Mini 2", "Mini 3", "Hold (A1)", "Resume (A2)", "CoolEn (A3)" };
+String[] AXES = { "J1", "J2", "J3", "J4", "J5", "Pince" };
+int[] USINE = { 1, 2, 0, 5, 4, 3, 5, 4, 3 };      // cablage de la doc
+int[] choix = USINE.clone(), actuel = USINE.clone();
+boolean[] confirme = new boolean[6];              // sortie essayee puis axe clique
+int[] capteurVu = { -1, -1, -1 };                 // capteur (0-2) qui a tourne pendant l'essai de chaque Mini
+int essaiN = 0, essaiT = 0;                       // sortie en cours d'essai (1-6), 0 = aucune
+int enAttente = -1;                               // ligne dont on attend le clic
+boolean assistant = false, mapRecue = false;
+Bouton[] bTest = new Bouton[6]; Bouton[][] bChoix = new Bouton[9][3];
+Bouton bAssistant, bAppliquer, bAnnuler, bUsine;
+
+void preparerAxes() {
+  for (int i = 0; i < 9; i++) {
+    int y = yLigne(i);
+    if (i < 6) bTest[i] = new Bouton("Tester", VX0 + 125, y, 80, 30);
+    for (int k = 0; k < 3; k++) bChoix[i][k] = new Bouton(AXES[(i < 3 ? 0 : 3) + k], VX0 + 225 + k * 82, y, 76, 30);
+  }
+  bAssistant = new Bouton("TOUT TESTER", VX0 + 20, 688, 150, 40);
+  bAppliquer = new Bouton("APPLIQUER", VX0 + 182, 688, 150, 40);
+  bAnnuler   = new Bouton("Annuler", VX0 + 344, 688, 130, 40);
+  bUsine     = new Bouton("Cablage d'origine", VX0 + 486, 688, 160, 40);
+}
+int yLigne(int i) { return 168 + i * 46 + (i / 3) * 32; }
+
+void ouvrirAxes() {
+  ecrire("STOP"); remettreCurseurs(); onglet = 1; arrayCopy(actuel, choix);
+  essaiN = 0; enAttente = -1; assistant = false;
+  java.util.Arrays.fill(confirme, false); java.util.Arrays.fill(capteurVu, -1);
+  ecrire("MAP?");
+}
+void quitterAxes() { if (onglet == 1) { if (essaiN > 0) ecrire("STOP"); essaiN = 0; assistant = false; enAttente = -1; onglet = 0; remettreCurseurs(); } }
+void remettreCurseurs() { for (int i = 0; i < 6; i++) { consigne[i] = curseurs[i].val = mesure[i]; aEnvoyer[i] = false; } }
+void remettreConsignes() { for (int i = 0; i < 6; i++) { mesure[i] = consigne[i] = curseurs[i].val = (i < 5 ? 0 : 100); aEnvoyer[i] = false; } trace.clear(); }
+
+// MAP : emplacement de J1 J2 J3, puis Mini de pince J5 J4, puis capteur de pince J5 J4 (1 a 3)
+String mapTexte(int[] c) {
+  int[] v = new int[9];
+  for (int i = 0; i < 3; i++) { v[c[i]] = i + 1; v[3 + 5 - c[3 + i]] = i + 1; v[6 + 5 - c[6 + i]] = i + 1; }
+  return "MAP " + join(nf(v, 0), " ");
+}
+boolean mapValide(int[] c) {
+  for (int g = 0; g < 3; g++) { int vus = 0; for (int i = 0; i < 3; i++) { int a = c[g * 3 + i] - (g == 0 ? 0 : 3); if (a < 0 || a > 2) return false; vus |= 1 << a; } if (vus != 7) return false; }
+  return true;
+}
+void envoyerMapMemorisee() {
+  String[] l = loadStrings(dataPath("affectation.txt"));
+  if (l != null && l.length > 0) {
+    int[] c = int(splitTokens(l[0]));
+    if (c.length == 9 && mapValide(c)) { ecrire(mapTexte(c)); return; }
+  }
+  ecrire("MAP?");
+}
+void recevoirMap(String l) {
+  int[] v = int(split(l, ','));                       // A, puis 9 valeurs, puis 1 si l'affectation a change
+  if (v.length < 11) return;
+  int[] c = new int[9];
+  for (int i = 0; i < 9; i++) if (v[1 + i] < 1 || v[1 + i] > 3) return;
+  for (int i = 0; i < 3; i++) { c[v[1 + i] - 1] = i; c[3 + v[4 + i] - 1] = 5 - i; c[6 + v[7 + i] - 1] = 5 - i; }
+  if (!mapValide(c)) return;
+  arrayCopy(c, actuel); mapRecue = true;
+  if (v[10] == 1) { modeDemande = 'O'; remettreConsignes(); }
+  boolean touche = enAttente >= 0; for (boolean b : confirme) touche |= b;
+  if (v[10] == 1 || !touche) arrayCopy(actuel, choix);
+}
+
+void tester(int i) { essaiN = i + 1; essaiT = millis(); enAttente = i; confirme[i] = false; if (i >= 3) capteurVu[i - 3] = -1; ecrire("TEST " + (i + 1)); }
+void suivant() { int i = 0; while (i < 6 && confirme[i]) i++; if (i < 6) tester(i); else { assistant = false; enAttente = -1; log("Test fini : clique APPLIQUER"); } }
+void finEssai(String l) {
+  int[] v = int(split(l, ','));
+  if (v.length < 5) { essaiN = 0; assistant = false; enAttente = -1; return; }     // F,0 : interrompu (STOP)
+  int i = v[1] - 1; if (i + 1 != essaiN) return;
+  essaiN = 0;
+  if (i >= 3) {                                                                     // quel capteur a tourne avec ce moteur ?
+    int best = 0; for (int k = 1; k < 3; k++) if (v[2 + k] > v[2 + best]) best = k;
+    if (v[2 + best] >= 40) { capteurVu[i - 3] = best; if (confirme[i]) choisir(6 + best, choix[i]); }
+  }
+  if (assistant && confirme[i]) suivant();
+}
+void choisir(int ligne, int axe) {                    // echange dans le groupe de 3 : chaque axe reste utilise une seule fois
+  int g = ligne / 3 * 3;
+  for (int k = g; k < g + 3; k++) if (k != ligne && choix[k] == axe) {
+    if (g < 6 && confirme[k]) { log(AXES[axe] + " deja choisi pour " + LIGNES[k] + " : reteste " + LIGNES[k]); confirme[k] = false; }
+    choix[k] = choix[ligne];
+  }
+  choix[ligne] = axe;
+}
+
+void clicAxes() {
+  for (int i = 0; i < 6; i++) if (bTest[i].dedans()) { if (essaiN == 0) { assistant = false; tester(i); } return; }
+  for (int i = 0; i < 9; i++) for (int k = 0; k < 3; k++) if (bChoix[i][k].dedans()) {
+    choisir(i, (i < 3 ? 0 : 3) + k);
+    if (i < 6 && i == enAttente) {
+      confirme[i] = true; enAttente = -1;
+      if (i >= 3 && capteurVu[i - 3] >= 0) choisir(6 + capteurVu[i - 3], choix[i]);
+      if (assistant && essaiN == 0) suivant();
+    }
+    return;
+  }
+  if (essaiN > 0) return;                              // le reste attend la fin de l'essai
+  if (bAssistant.dedans()) { java.util.Arrays.fill(confirme, false); java.util.Arrays.fill(capteurVu, -1); assistant = true; suivant(); return; }
+  if (bAnnuler.dedans()) { arrayCopy(actuel, choix); java.util.Arrays.fill(confirme, false); enAttente = -1; assistant = false; return; }
+  if (bUsine.dedans()) { arrayCopy(USINE, choix); java.util.Arrays.fill(confirme, false); enAttente = -1; assistant = false; return; }
+  if (bAppliquer.dedans() && !java.util.Arrays.equals(choix, actuel)) {
+    saveStrings(dataPath("affectation.txt"), new String[] { join(nf(choix, 0), " ") });
+    ecrire(mapTexte(choix)); assistant = false; enAttente = -1; java.util.Arrays.fill(confirme, false);
+  }
+}
+
+void panneauAxes() {
+  if (essaiN > 0 && millis() - essaiT > 20000) { essaiN = 0; assistant = false; enAttente = -1; log("Pas de reponse au test : televerse le nouveau firmware"); }
+  int x = VX0 + 20;
+  noStroke(); fill(FOND); rect(VX0 - 10, 0, VW + 20, height);
+  fill(TEXTE); textSize(18); text("Reassigner les axes", x, 72);
+  textSize(12);
+  if (!mapRecue) { fill(ORANGE); text("Le bras ne repond pas a MAP : televerse le nouveau firmware_bras_complet.", x, 96); }
+  else if (enAttente >= 0) { fill(ORANGE); text(LIGNES[enAttente] + (essaiN > 0 ? " bouge lentement puis revient" : " a fini de bouger") + " : clique sur l'axe qui a bouge.", x, 96); }
+  else { fill(GRIS); text("Chaque sortie bouge lentement, tu cliques sur l'axe qui a bouge. ESPACE = STOP.", x, 96); }
+  fill(GRIS); text("Avant : degage autour du bras et ouvre la pince a moitie.", x, 114);
+  String[] titres = { "Moteurs pas a pas", "Moteurs BLDC", "Capteurs magnetiques (reconnus pendant le test des Mini)" };
+  for (int i = 0; i < 9; i++) {
+    int y = yLigne(i);
+    if (i % 3 == 0) { fill(ACCENT); textSize(12); text(titres[i / 3], x, y - 12); }
+    if (i == enAttente) { noStroke(); fill(PANNEAU); rect(x - 8, y - 6, VW - 24, 42, 8); }
+    fill(TEXTE); textSize(13); text(LIGNES[i], x, y + 20);
+    if (i < 6) { bTest[i].actif = essaiN == i + 1; bTest[i].txt = essaiN == i + 1 ? "..." : "Tester"; bTest[i].dessiner(); }
+    for (int k = 0; k < 3; k++) { bChoix[i][k].actif = choix[i] == (i < 3 ? 0 : 3) + k; bChoix[i][k].dessiner(); }
+    textSize(12);
+    String etat = ""; color c = GRIS;
+    if (choix[i] != actuel[i]) { etat = "avant : " + AXES[actuel[i]]; c = ORANGE; }
+    else if (i < 6 && confirme[i]) { etat = "verifie"; c = VERT; }
+    if (i >= 3 && i < 6 && capteurVu[i - 3] >= 0) etat += (etat.equals("") ? "" : ", ") + "capteur " + split(LIGNES[6 + capteurVu[i - 3]], ' ')[0];
+    else if (i >= 3 && i < 6 && confirme[i] && essaiN == 0) etat += ", sans capteur";
+    fill(c); text(etat, VX0 + 482, y + 20);
+  }
+  bAssistant.actif = assistant; bAppliquer.actif = !java.util.Arrays.equals(choix, actuel);
+  bAssistant.dessiner(); bAppliquer.dessiner(); bAnnuler.dessiner(); bUsine.dessiner();
+  fill(ORANGE); textSize(12);
+  text("Avant APPLIQUER : bras droit (pose zero) et pince ouverte a fond. Cette pose devient le 0.", x, 758);
+}
+
 // ================================================================== souris
 boolean glisseVue = false;
 void mousePressed() {
@@ -529,6 +686,12 @@ void mousePressed() {
         catch (Exception e) { log("Port occupe : " + ports[i]); }
       }
     }
+    return;
+  }
+  if (bOngletPilote.dedans()) { quitterAxes(); return; }
+  if (bOngletAxes.dedans()) { if (onglet == 0) ouvrirAxes(); return; }
+  if (onglet == 1) {                                          // pendant la reassignation, les curseurs sont bloques
+    if (bStop.dedans()) ecrire("STOP"); else clicAxes();
     return;
   }
   if (mouseEvent.getCount() == 2 && mouseX > VX0 && mouseX < VX0 + VW) { az = AZ0; el = EL0; zoom = 1; return; }
@@ -557,11 +720,11 @@ void mouseDragged() {
   if (glisseVue) { az += (mouseX - pmouseX) * 0.008; el = constrain(el + (mouseY - pmouseY) * 0.006, -0.15, 1.45); }
 }
 void mouseReleased() { for (Curseur c : curseurs) c.glisse = false; cVitesse.glisse = false; glisseVue = false; }
-void mouseWheel(MouseEvent e) { if (mouseX > VX0 && mouseX < VX0 + VW) zoom = constrain(zoom * (1 - e.getCount() * 0.08), 0.4, 3); }
+void mouseWheel(MouseEvent e) { if (onglet == 0 && mouseX > VX0 && mouseX < VX0 + VW) zoom = constrain(zoom * (1 - e.getCount() * 0.08), 0.4, 3); }
 void keyPressed() {
   if (!connecte) return;
   if (key == ' ') ecrire("STOP");                                   // espace = STOP
-  if (key == 'd' || key == 'D') { ecrire("DIAG"); log("Test cablage : mesure les IN des Mini au multimetre (espace = fin)"); }
+  if (onglet == 0 && (key == 'd' || key == 'D')) { ecrire("DIAG"); log("Test cablage : mesure les IN des Mini au multimetre (espace = fin)"); }
 }
 
 // ================================================================== widgets

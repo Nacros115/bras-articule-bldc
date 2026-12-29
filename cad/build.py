@@ -68,6 +68,8 @@ pieces.update({
     "adaptateur_rotor_2805_poignet": gb.rotor_adapter(pw, M2805),
     "support_encodeur_2805_poignet": gb.encoder_support(pw, M2805),
     "porte_aimant_alesage_5.4_2805_poignet": gb.magnet_holder(pw, 5.4),
+    # 29/12 : plat, teton de 8 mm ; O5,10 valide sur le vrai 2805
+    "porte_aimant_2805_plat_L8_teton_5.10": gb.magnet_flat(pw, 5.10),
     "solaire_entree_poignet": gb.sun_input(pw),
     "satellite_poignet": gb.planet(pw),
     "flasque_porte_sat_poignet": gb.lower_plate(pw),

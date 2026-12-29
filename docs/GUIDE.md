@@ -162,6 +162,21 @@ de la CAO, le régénérer avec `python3 cad/export_modele_appli.py`.
 
 ---
 
+### Réassigner les axes (onglet AXES)
+
+Si des fils sont croisés (par exemple la pince et J5), pas besoin de recâbler :
+
+1. Dégager autour du bras, ouvrir la pince à moitié, mettre le 12 V.
+2. Onglet **AXES**, puis **TOUT TESTER** : chaque sortie fait un aller-retour lent. Cliquer à chaque fois sur l'axe qui a bougé.
+   Les AS5048A branchés sont reconnus pendant le test des Mini.
+3. Mettre le bras droit et la pince ouverte à fond, puis **APPLIQUER** : cette pose devient le zéro.
+
+L'appli garde le réglage dans `data/affectation.txt` et le renvoie au bras à chaque connexion. Sans l'appli, le firmware
+démarre avec `EMPL`, `MINI_DE` et `CAPT_DE`. Commandes série : `TEST 1` à `TEST 6` (X, Y, Z, Mini 1 à 3), `MAP?` et `MAP` suivi de
+9 chiffres (emplacement de J1 J2 J3, Mini de pince J5 J4, capteur de pince J5 J4).
+
+---
+
 ## 6. Programmes de test (`firmware_tests_pince/`)
 
 | Programme | Ce qu'il teste |

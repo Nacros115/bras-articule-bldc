@@ -1072,6 +1072,10 @@ Pour la boucle fermée, il vaut mieux des **aimants assez longs** (ou deux aiman
 le champ vu par le capteur est plus fort et plus régulier, et la lecture reste fiable même si la distance
 aimant–capteur n'est pas parfaite. Avec un aimant trop court, le capteur lit mal ou décroche.
 
+**Sur le poignet (2805)**, la hauteur totale ne doit pas dépasser **4 mm** : au-delà, l'aimant touche la puce avec le
+`support_encodeur_2805_poignet`. Le porte-aimant à utiliser est `porte_aimant_2805_plat_L8_teton_5.10` (face plate, téton
+de 8 mm, imprimé disque sur le plateau), essayé sur le vrai moteur.
+
 ## Améliorations prévues
 
 **Priorité : le câblage.** Aujourd'hui les câbles passent à l'extérieur du bras. La gaine fendue rend l'ensemble plus propre,
