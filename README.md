@@ -96,6 +96,7 @@ couronne fixe de 48 dents : 5:1 par étage. Bras 100 mm + 100 mm, axe d'épaule 
 |---|---|
 | `cad/` | CAO paramétrique CadQuery (`params.py`, `gears.py`, `gearbox.py`, `arm.py`, `gripper.py`, `build.py`, `check_interferences.py`, `couples.py`) |
 | `cad/out/stl` | toutes les pièces à imprimer (STL) |
+| `docs/plans` | plans 2D de toutes les pièces actuelles : `plans_2D_bras_PULPY.pdf` (une planche par pièce, 3 vues cotées) et `dxf/` (mêmes vues en DXF pour Fusion 360, calques VISIBLE / CACHE / COTES), générés par `cad/plans_2d.py` |
 | `cad/out/step` | toutes les pièces en STEP. Les assemblages STEP (lourds) sont dans la **release** |
 | `firmware_core/` | cœur portable en C : FOC en tension, calibration, trajectoires, cinématique, pince, console |
 | `firmware_ra6t3/` | couche FSP pour la FPB-RA6T3 + guide de création du projet e² studio (`FSP_CONFIG.md`) |
