@@ -59,7 +59,8 @@
 
 // ============================================================== reglages
 #define V_ALIM           12.0f   // alimentation des 3 SimpleFOC Mini (V)
-#define TENSION_BLDC     9.0f    // tension appliquee aux BLDC (amplitude de phase, V) - reglable avec la commande U
+#define TENSION_BLDC     12.0f   // tension appliquee aux BLDC (V), au maximum = V_ALIM : au-dessus de V_ALIM/1,73 le sinus
+                                 // est ecrete (quasi 6 pas), couple maxi. Reglable sans reflasher avec la commande U
 #define PWM_FREQ_HZ      25000.0f
 #define MICROSTEP        16.0f
 const float RAPPORT_STEP[3] = { 5.0f, 25.0f, 25.0f };     // J1 J2 J3
@@ -410,7 +411,7 @@ static void traiter(char *l) {
   if ((l[0] == 'J' || l[0] == 'j') && l[1] >= '1' && l[1] <= '5') { consigne_joint(l[1] - '0', atof(l + 2)); return; }
   if (l[0] == 'G' || l[0] == 'g') { consigne_pince(atof(l + 1)); return; }
   if (l[0] == 'V' || l[0] == 'v') { vitesse_pct = constrain(atof(l + 1), 10.0f, 100.0f); appliquer_vitesse(); return; }
-  if (l[0] == 'U' || l[0] == 'u') { float u = constrain(atof(l + 1), 0.5f, 9.0f); pince.u = poignet[0].u = poignet[1].u = u; Serial.print("M,Tension BLDC "); Serial.println(u); return; }
+  if (l[0] == 'U' || l[0] == 'u') { float u = constrain(atof(l + 1), 0.5f, V_ALIM); pince.u = poignet[0].u = poignet[1].u = u; Serial.print("M,Tension BLDC "); Serial.println(u); return; }
 }
 static void lire_serie() {
   while (Serial.available() > 0) {
