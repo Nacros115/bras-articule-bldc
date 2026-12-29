@@ -70,6 +70,7 @@ DFRobot SEN0705.
 - [Firmware](#firmware)
 - [Capteurs tactiles + interface Processing](#capteurs-tactiles--interface-processing)
 - [Tutoriel de montage](#tutoriel-de-montage)
+- [Premiers essais sur le vrai bras (29/12)](#premiers-essais-sur-le-vrai-bras-2912)
 - [Ce qui est vérifié, ce qui ne l'est pas](#ce-qui-est-vérifié-ce-qui-ne-lest-pas)
 
 ## Le robot
@@ -899,15 +900,42 @@ Guide généré à partir de la CAO paramétrique (`cad/build.py`). Les cotes de
 ![Câblage](docs/cablage_2D.png)
 ![Plaque v2](docs/plaque_3mini.png)
 
+## Premiers essais sur le vrai bras (29/12)
+
+![Essai du bras en boucle ouverte](docs/img/essai_bras_boucle_ouverte.gif)
+
+Vidéos (coupées aux moments utiles, sans le son) :
+- [`essai_bras_complet_boucle_ouverte.mp4`](docs/videos/essai_bras_complet_boucle_ouverte.mp4) : le bras complet commandé depuis l'appli, puis vu de près ;
+- [`essai_actionneur_reducteur.mp4`](docs/videos/essai_actionneur_reducteur.mp4) : un actionneur avec son réducteur planétaire, tenu à la main pour sentir le couple ;
+- [`mise_sous_tension_electronique.mp4`](docs/videos/mise_sous_tension_electronique.mp4) : mise sous tension de la plaque électronique (FPB-RA6T3, shield CNC, 3 SimpleFOC Mini).
+
+Résultat : les 3 pas-à-pas et les 3 BLDC (pince, J4, J5) bougent depuis l'appli. Le Mini 2 vibrait sans tourner
+au début : deux phases étaient inversées dans le câblage, corrigé.
+
+**À savoir pour lire ces vidéos :**
+- **Tout tournait en boucle ouverte** : les capteurs magnétiques AS5048A n'étaient pas encore raccordés. Sans retour
+  de position, le moteur ne « sait » pas s'il suit : pour qu'il ne décroche pas, il a fallu monter la tension
+  appliquée aux BLDC au maximum (`TENSION_BLDC` = 12 V, l'alimentation des Mini) et réduire l'accélération
+  (`ACC_BLDC`). Avec les capteurs, la boucle fermée n'envoie que le couple nécessaire : cette surtension
+  n'aurait pas été utile, et les moteurs chaufferaient moins.
+- **Certains actionneurs sont mal fixés et tanguent** : faute d'équipement (pas encore de panne de fer à souder
+  spéciale inserts filetés), les inserts ne sont pas tous posés et les vis ne serrent pas comme prévu. Le jeu qui en
+  résulte fait balancer la charge, ce qui demande plus de couple aux moteurs. Une fois les inserts posés, les
+  actionneurs seront rigides et le couple demandé baissera.
+
+Prochaines étapes : poser les inserts, raccorder les 3 AS5048A (`test_as5048a_pwm`) puis passer en `MODE C`,
+et redescendre `TENSION_BLDC` (commande `U`).
+
 ## Ce qui est vérifié, ce qui ne l'est pas
 
 Vérifié :
 - aucune collision dans les 5 actionneurs, le poignet sur ±105° et la pince de 1 à 60 mm (`check_interferences.py`) ;
 - le firmware en simulation PC : calibration, suivi, cinématique, butées, défaut de suivi, pince et capteurs simulés.
 
+Vérifié sur le vrai bras (29/12, boucle ouverte) : le firmware Arduino complet, l'appli Processing, les 3 pas-à-pas et les 3 BLDC.
+
 Pas vérifié :
-- **rien n'a tourné sur une vraie carte** : la couche FSP n'a eu qu'un contrôle de syntaxe, les sketchs Arduino
-  et Processing n'ont pas été compilés ici ;
+- la boucle fermée avec les AS5048A, le 2e capteur tactile (UART logicielle) et la version FSP ;
 - **cotes du FlyCat 5010 à mesurer** : la fiche donne la base (M3, 19 × 16) et le T-Mount (2 vis à 12 mm), mais
   pas la hauteur du corps (prise à 12,25 mm) ni le dépassement de l'arbre sous la base (pris à 7,75 mm) ;
 - couples et gains : estimations et points de départ. Avec un driver de 10 A, l'épaule en 5010 + 25:1 devrait
