@@ -286,7 +286,7 @@ static bool calibrer(Bldc &m, const char *nom) {
   return true;
 }
 static void bldc_ferme(Bldc &m, float dt) {
-  float a; if (!lire_enc(m, a)) return;
+  float a; if (!lire_enc(m, a)) { zero_phases(m); return; }      // capteur perdu : plus de tension
   uint32_t t = micros();
   if (enc[m.enc].neuf) {                           // une trame par ms : vitesse calculee entre deux trames
     float dtt = m.t_mes ? (t - m.t_mes) * 1e-6f : dt; m.t_mes = t;

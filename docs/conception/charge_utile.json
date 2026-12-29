@@ -1,0 +1,114 @@
+{
+ "hypotheses": {
+  "rho_PETG": 1.27,
+  "remplissage": 0.55,
+  "rendement_etage": 0.85,
+  "k_dyn": 0.7,
+  "sigma_Pa": {
+   "prudent (fatigue)": 15000000.0,
+   "statique": 30000000.0
+  },
+  "satellites_utiles": 2.0,
+  "R_2805_ohm": 10.0,
+  "KV_2805": 140.0,
+  "U_eff_V": 7.5
+ },
+ "geometrie_mm": {
+  "z_J2": 147.8,
+  "z_J3": 247.8,
+  "z_J4": 347.8,
+  "z_outil": 593.4420050731312,
+  "bras_levier_J2": 445.6420050731312,
+  "bras_levier_J3": 345.6420050731312,
+  "bras_levier_J4": 245.6420050731312
+ },
+ "masse_bras_portee_g": 875.0,
+ "axes": {
+  "J1": {
+   "moteur": "NEMA 17 pancake 42x23",
+   "couple_moteur_Nm": 0.071,
+   "rapport": 5.0,
+   "rendement": 0.85,
+   "couple_sortie_moteur_Nm": 0.302,
+   "limite_dents_Nm": {
+    "prudent (fatigue)": 1.5,
+    "statique": 3.0
+   },
+   "couple_utilisable_Nm": 0.302
+  },
+  "J2": {
+   "moteur": "NEMA 17 42x40 (42 N.cm)",
+   "couple_moteur_Nm": 0.194,
+   "rapport": 25.0,
+   "rendement": 0.722,
+   "couple_sortie_moteur_Nm": 3.505,
+   "limite_dents_Nm": {
+    "prudent (fatigue)": 1.5,
+    "statique": 3.0
+   },
+   "couple_utilisable_Nm": 1.499,
+   "couple_gravite_bras_tendu_Nm": 1.607,
+   "marge_Nm": -0.108,
+   "charge_max_g": 0.0,
+   "charge_max_statique_g": 318.0
+  },
+  "J3": {
+   "moteur": "NEMA 17 pancake 42x23",
+   "couple_moteur_Nm": 0.071,
+   "rapport": 25.0,
+   "rendement": 0.722,
+   "couple_sortie_moteur_Nm": 1.282,
+   "limite_dents_Nm": {
+    "prudent (fatigue)": 1.5,
+    "statique": 3.0
+   },
+   "couple_utilisable_Nm": 1.282,
+   "couple_gravite_bras_tendu_Nm": 0.762,
+   "marge_Nm": 0.52,
+   "charge_max_g": 153.0,
+   "charge_max_statique_g": 153.0
+  },
+  "J4": {
+   "moteur": "gimbal 2805 140 KV (SimpleFOC Mini, boucle ouverte)",
+   "couple_moteur_Nm": 0.0512,
+   "rapport": 25.0,
+   "rendement": 0.722,
+   "couple_sortie_moteur_Nm": 0.924,
+   "limite_dents_Nm": {
+    "prudent (fatigue)": 0.96,
+    "statique": 1.92
+   },
+   "couple_utilisable_Nm": 0.924,
+   "couple_gravite_bras_tendu_Nm": 0.281,
+   "marge_Nm": 0.643,
+   "charge_max_g": 267.0,
+   "charge_max_statique_g": 267.0
+  },
+  "J5": {
+   "moteur": "gimbal 2805 140 KV (SimpleFOC Mini, boucle ouverte)",
+   "couple_moteur_Nm": 0.0512,
+   "rapport": 5.0,
+   "rendement": 0.85,
+   "couple_sortie_moteur_Nm": 0.217,
+   "limite_dents_Nm": {
+    "prudent (fatigue)": 0.96,
+    "statique": 1.92
+   },
+   "couple_utilisable_Nm": 0.217
+  }
+ },
+ "charge_max_bras_tendu_g": 0.0,
+ "axe_limitant": "J2",
+ "charge_max_bras_tendu_statique_g": 153.0,
+ "axe_limitant_statique": "J3",
+ "moteur_2805": {
+  "Kt_Nm_par_A": 0.0682,
+  "courant_A": 0.75,
+  "couple_Nm": 0.0512
+ },
+ "vitesses_sortie_deg_s": {
+  "J1": 90,
+  "J2": 45,
+  "J3": 45
+ }
+}

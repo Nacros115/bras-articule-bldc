@@ -102,6 +102,41 @@ def bornes(prims):
     return (min(xs), min(ys), max(xs), max(ys)) if xs else (0, 0, 0, 0)
 
 
+def coords(prims, tol=0.25):
+    """Abscisses / ordonnees caracteristiques d'une vue : extremites des segments, centres des cercles et arcs,
+    extremites des arcs. Dedoublonnees a tol pres. Renvoie (xs, ys) tries."""
+    X, Y = [], []
+    for p in prims:
+        if p[0] == "L":
+            (a, b), (c, d) = p[1], p[2]
+            if abs(a - c) < 1e-3: X.append(a)           # segment vertical : position en x
+            if abs(b - d) < 1e-3: Y.append(b)           # segment horizontal : position en y
+            if abs(a - c) >= 1e-3 and abs(b - d) >= 1e-3: X += [a, c]; Y += [b, d]
+        elif p[0] in "CA":
+            X.append(p[1][0]); Y.append(p[1][1])
+    def ded(v):
+        out = []
+        for x in sorted(v):
+            if not out or x - out[-1] > tol: out.append(x)
+        return out
+    return ded(X), ded(Y)
+
+
+def cercles(prims, rmin=0.4):
+    """{(diametre, 'O'|'R'): [centres]} pour les cercles complets (O) et les arcs (R)."""
+    g = {}
+    for p in prims:
+        if p[0] == "C" and p[2] >= rmin: g.setdefault((round(2 * p[2], 2), "O"), []).append(p[1])
+        elif p[0] == "A" and p[2] >= rmin: g.setdefault((round(p[2], 2), "R"), []).append(p[1])
+    # meme centre et meme diametre : un seul (cercle vu deux fois)
+    for k, v in g.items():
+        u = []
+        for c in v:
+            if not any(abs(c[0] - a) < 0.05 and abs(c[1] - b) < 0.05 for a, b in u): u.append(c)
+        g[k] = u
+    return g
+
+
 def diametres(prims, n=6):
     ds = sorted({round(2 * p[2], 2) for p in prims if p[0] == "C"}, reverse=True)
     return ds[:n]
@@ -119,7 +154,7 @@ def traiter(nom):
     return vues, (bb.xlen, bb.ylen, bb.zlen)
 
 
-def placer(vues, gap=25):
+def placer(vues, gap=45):
     """Disposition : face en haut a gauche, dessus en dessous, droite a droite de la face."""
     (_, _, _, bf), (_, _, _, bd), (_, _, _, br) = vues
     wf, hf = bf[2] - bf[0], bf[3] - bf[1]
@@ -148,6 +183,17 @@ def ecrire_dxf(nom, vues, dims, chemin):
             msp.add_linear_dim(base=(x0, y0 - 8), p1=(x0, y0), p2=(x1, y0), dimstyle="EZDXF", dxfattribs={"layer": "COTES"}).render()
         if y1 - y0 > 0.5:
             msp.add_linear_dim(base=(x0 - 8, y0), p1=(x0, y0), p2=(x0, y1), angle=90, dimstyle="EZDXF", dxfattribs={"layer": "COTES"}).render()
+        xs, ys = coords(vis)
+        for x in xs:          # cotes ordonnees en x, origine = coin bas gauche de la vue
+            msp.add_ordinate_x_dim(feature_location=(x + dx, y0), offset=(0, -14), origin=(x0, y0),
+                                   dimstyle="EZDXF", dxfattribs={"layer": "COTES"}).render()
+        for y in ys:
+            msp.add_ordinate_y_dim(feature_location=(x0, y + dy), offset=(-14, 0), origin=(x0, y0),
+                                   dimstyle="EZDXF", dxfattribs={"layer": "COTES"}).render()
+        for (d, t), cs in cercles(vis).items():
+            c = cs[0]; r = d / 2 if t == "O" else d
+            txt = (f"{len(cs)}x " if len(cs) > 1 else "") + (f"%%c{d:g}" if t == "O" else f"R{d:g}")
+            msp.add_text(txt, height=2, dxfattribs={"layer": "COTES"}).set_placement((c[0] + dx + r * 0.75, c[1] + dy + r * 0.75))
         msp.add_text(titre, height=3, dxfattribs={"layer": "TEXTE"}).set_placement((x0, y1 + 4))
     msp.add_text(f"PULPY - bras articule - {nom} - encombrement {dims[0]:.1f} x {dims[1]:.1f} x {dims[2]:.1f} mm - unite mm",
                  height=3.5, dxfattribs={"layer": "TEXTE"}).set_placement((0, -20))
@@ -175,34 +221,56 @@ def cote(ax, a, b, txt, vertical=False, col="#b03000"):
 
 
 def planche(pdf, groupe, nom, vues, dims):
-    fig = plt.figure(figsize=(11.69, 8.27))
-    ax = fig.add_axes([0.04, 0.08, 0.92, 0.82]); ax.set_aspect("equal"); ax.axis("off")
+    fig = plt.figure(figsize=(16.54, 11.69))
+    ax = fig.add_axes([0.03, 0.05, 0.94, 0.86]); ax.set_aspect("equal"); ax.axis("off")
     off = placer(vues)
     tout = []
     for (titre, vis, cach, b), (dx, dy) in zip(vues, off):
         tracer(ax, cach, dx, dy, color="#9aa", lw=0.5, ls=(0, (3, 2)))
         tracer(ax, vis, dx, dy, color="#111", lw=0.9)
         x0, y0, x1, y1 = b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy
-        e = max(4, 0.04 * max(x1 - x0, y1 - y0, 20))
-        if x1 - x0 > 0.5: cote(ax, (x0, y0 - e), (x1, y0 - e), f"{x1 - x0:.1f}")
-        if y1 - y0 > 0.5: cote(ax, (x0 - e, y0), (x0 - e, y1), f"{y1 - y0:.1f}", vertical=True)
-        ax.text(x0, y1 + e * 0.6, titre, fontsize=8.5, fontweight="bold", color="#333")
-        tout.append((x0 - 2 * e, y0 - 2 * e, x1 + e, y1 + 2 * e))
-        ds = diametres(vis)
-        if ds and titre == "Vue de dessus":
-            ax.text(x1 + e, y0, "Diamètres (vue de dessus) :\n" + "\n".join(f"Ø {d:g}" for d in ds), fontsize=7, va="bottom", color="#245")
-    X0 = min(t[0] for t in tout); Y0 = min(t[1] for t in tout); X1 = max(t[2] for t in tout) + 40; Y1 = max(t[3] for t in tout)
+        S = max(x1 - x0, y1 - y0, 20)
+        e = 0.05 * S                                   # ecart des lignes de cote
+        fs = 5.2 if S < 80 else 5.8
+        xs, ys = coords(vis)
+        C = "#b03000"
+        # cotes ordonnees : origine (0) au coin bas gauche, une valeur par arete / centre
+        ax.plot([x0, x1], [y0 - e, y0 - e], color=C, lw=0.4)
+        for i, x in enumerate(xs):
+            X = x + dx
+            ax.plot([X, X], [y0 - 0.25 * e, y0 - e], color=C, lw=0.35)
+            ax.text(X, y0 - 1.1 * e - (i % 2) * 0.75 * e, f"{X - x0:.1f}", color=C, fontsize=fs, rotation=90,
+                    ha="center", va="top")
+        ax.plot([x0 - e, x0 - e], [y0, y1], color=C, lw=0.4)
+        for i, y in enumerate(ys):
+            Y = y + dy
+            ax.plot([x0 - 0.25 * e, x0 - e], [Y, Y], color=C, lw=0.35)
+            ax.text(x0 - 1.1 * e - (i % 2) * 0.75 * e, Y, f"{Y - y0:.1f}", color=C, fontsize=fs, ha="right", va="center")
+        # encombrement
+        cote(ax, (x0, y1 + 0.9 * e), (x1, y1 + 0.9 * e), f"{x1 - x0:.1f}")
+        cote(ax, (x1 + 0.9 * e, y0), (x1 + 0.9 * e, y1), f"{y1 - y0:.1f}", vertical=True)
+        # diametres et rayons, avec le nombre d'occurrences
+        for (d, t), cs in cercles(vis).items():
+            c = cs[0]; r = d / 2 if t == "O" else d
+            txt = (f"{len(cs)}× " if len(cs) > 1 else "") + (f"Ø{d:g}" if t == "O" else f"R{d:g}")
+            ax.annotate(txt, xy=(c[0] + dx + r * 0.707, c[1] + dy + r * 0.707),
+                        xytext=(c[0] + dx + r * 0.707 + 0.06 * S, c[1] + dy + r * 0.707 + 0.04 * S),
+                        fontsize=fs, color="#1b4f8a", arrowprops=dict(arrowstyle="-", color="#1b4f8a", lw=0.4),
+                        bbox=dict(fc="white", ec="none", pad=0.2))
+        ax.text(x0, y1 + 1.8 * e, titre, fontsize=9, fontweight="bold", color="#333")
+        tout.append((x0 - 3.2 * e, y0 - 3.2 * e, x1 + 2.2 * e, y1 + 2.6 * e))
+    X0 = min(t[0] for t in tout); Y0 = min(t[1] for t in tout); X1 = max(t[2] for t in tout); Y1 = max(t[3] for t in tout)
     ax.set_xlim(X0, X1); ax.set_ylim(Y0, Y1)
     fig.text(0.02, 0.955, nom, fontsize=15, fontweight="bold")
     fig.text(0.02, 0.925, f"{groupe.split('_', 1)[1].replace('_', ' ')}  ·  encombrement {dims[0]:.1f} × {dims[1]:.1f} × {dims[2]:.1f} mm"
              f"  ·  DXF : dxf/{groupe}/{nom}.dxf", fontsize=9, color="#444")
-    fig.text(0.98, 0.015, f"PULPY · bras articulé · Nayel KHOUATRA · cotes en mm · trait plein = visible, pointillé = caché · "
+    fig.text(0.98, 0.015, f"PULPY · bras articulé · Nayel KHOUATRA · cotes en mm · trait plein = visible, pointillé = caché · cotes ordonnées depuis le coin bas gauche de chaque vue · "
              f"généré depuis cad/out/step ({datetime.date.today():%d/%m/%Y})", fontsize=7, ha="right", color="#666")
     pdf.savefig(fig); plt.close(fig)
 
 
 def sommaire(pdf):
-    fig = plt.figure(figsize=(11.69, 8.27))
+    fig = plt.figure(figsize=(16.54, 11.69))
     fig.text(0.04, 0.93, "PULPY · bras articulé · plans 2D des pièces", fontsize=20, fontweight="bold")
     fig.text(0.04, 0.895, "Une planche par pièce (vues de face, de dessus, de droite). Les mêmes vues existent en DXF "
              "(docs/plans/dxf/…) à importer dans Fusion 360 : Insérer > Insérer un DXF.\nPour une mise en plan "
