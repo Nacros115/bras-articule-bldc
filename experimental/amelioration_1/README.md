@@ -106,7 +106,7 @@ PWM libres pour 5 moteurs.
 - Quincaillerie : 7 × 623ZZ, 4 inserts M3 (embase), 4 inserts M2 × 3 mm Ø3,2 (patins, 2 par doigt), 6 rondelles M3 (Ø7 × 0,5) ; **tête bombée** : 4 × M3×40 (tirants), 3 × M3×16 (satellites),
   4 × M3×8 (embase) ; **CHC** : 1 × M3×16 (pignon), 4 × M3×12 (doigts) ; 4 × M2×8 (patins, dans les inserts M2).
 - Glisser les crémaillères par les deux bouts du canal (A à gauche, B à droite), pousser jusqu'à doigts fermés et symétriques, puis le couvercle ([vue éclatée](img/pince_v2_eclate.png)).
-- Où vont les inserts et les vis : [planche](img/pince_v2_vis_inserts.png). Aucune pièce n'a besoin de support (doigts couchés sur le côté plat, le reste tel qu'exporté). Inserts : 4 × M3 dans l'embase (tirants), 4 × M2 dans les doigts (patins) ;
+- Où vont les inserts et les vis : [planche](img/pince_v2_vis_inserts.png). Aucune pièce de la v2 n'a besoin de support : [orientation sur le plateau](img/pince_v2_orientation_impression.png) (doigts couchés sur le côté plat, le reste tel qu'exporté). Inserts : 4 × M3 dans l'embase (tirants), 4 × M2 dans les doigts (patins) ;
   les vis des satellites, du pignon et des doigts sont taraudées directement dans le plastique.
 
 ## 4. Firmware
