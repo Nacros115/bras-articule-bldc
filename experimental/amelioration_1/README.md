@@ -102,6 +102,7 @@ PWM libres pour 5 moteurs.
   engrener (impossible par le dessus), vis M3×16 + rondelle par-dessous, rondelles sur les satellites, porte-satellites, serrer.
   Couronne bas sur l'embase → descendre la cage sur l'hexagone en tournant le pignon → couronne haut en tournant jusqu'à ce
   que ses 6 trous tombent en face de ceux du bas (sinon la ressortir et décaler d'une dent).
+- **Montage du carter** (corps, crémaillères, couvercle, tirants) : [4 étapes](img/pince_v2_montage_carter.png).
 - **Inserts** : [planche](img/pince_v2_inserts.png). Embase : 4 × M3 longueur 5 à 5,7, Ø ext. 4,5–4,6 (trous Ø4,0, par le dessus).
   Doigts : 2 × M2 longueur 3, Ø ext. 3,2 chacun (trous Ø3,1, côté patin).
 - **Pignon et crémaillères à chevrons** (herringbone, hélice 25°) : se centrent tout seuls en hauteur, engrènent en douceur,
