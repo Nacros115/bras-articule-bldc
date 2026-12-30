@@ -135,8 +135,12 @@ def ring_halves():
     cut = chevron(lambda a: gear_points(pw.zr, pw.m, alpha_deg=pw.alpha, ha=1.25, hf=1.0, backlash=-pw.backlash, rot=rr + a),
                   -1, h + 1, ZA_LOC, k)
     out = []
+    d_pied = pw.m * pw.zr + 2 * 1.25 * pw.m + 0.3        # fond des dents de la couronne
     for z0, z1 in ((0.0, ZA_LOC), (ZA_LOC, h)):
         b = cyl(pw.ring_od, z0, z1 - z0).cut(cut)
+        # degagement de 0,4 mm a la pointe (de chaque cote du joint) : la bavure de la 1re couche et le petit
+        # decalage de hauteur des satellites ne font plus buter les 2 moities l'une contre l'autre
+        b = b.cut(cyl(d_pied, ZA_LOC - 0.4, 0.8))
         for x, y in polar(pw.bolt_circle / 2, pw.n_bolts):
             b = b.cut(cyl(3.4, z0 - 1, z1 - z0 + 2, x, y))
         out.append(b.translate((0, 0, ZG)))
@@ -292,7 +296,7 @@ PIECES = {   # nom -> (piece posee pour l'impression, quantite)
     "pince_v2_solaire_chevron": lambda: sun_chevron(),
     "pince_v2_satellite_chevron_x3": lambda: planet_chevron(),
     "pince_v2_couronne_chevron_bas": lambda: ring_halves()[0],
-    "pince_v2_couronne_chevron_haut": lambda: ring_halves()[1],
+    "pince_v2_couronne_chevron_haut": lambda: ring_halves()[1].rotate((0, 0, 0), (1, 0, 0), 180),   # imprimee face du joint en haut
     "pince_v2_doigt_x2": lambda: finger_A(S_MIN).rotate((0, 0, 0), (1, 0, 0), 90),   # couche sur le cote plat (y = -11,9)
 }
 
