@@ -59,7 +59,7 @@ ax.text(FX + FW - 2, FY + 33, "D9 D10 D11 D12 A1 A2 A3 : prendre le\nsignal sur 
         ha="right", va="center", color=GRIS, fontsize=8.8)
 
 # ------------------------------------------------------------------ alim 12 V
-boite(3, 104, 30, 18, "Alimentation 12 V", "≥ 5 A conseillé", col=C12)
+boite(3, 104, 30, 18, "Alimentation 12 V", "10 à 20 A conseillé", col=C12)
 borne(33, 114, "+12 V", "g", C12); borne(33, 109, "GND", "g", CGND)
 fil([(33, 114), (52, 114), (52, 112), (FX, 112)], C12, 3.2)
 fil([(33, 109), (55, 109), (55, 108.5), (FX, 108.5)], CGND, 3.2)

@@ -75,6 +75,7 @@ DFRobot SEN0705.
 - [Tutoriel de montage](#tutoriel-de-montage)
 - [Premiers essais sur le vrai bras (29/12)](#premiers-essais-sur-le-vrai-bras-2912)
 - [FlyCat 5010, ESC PULPY G40A et banc de test boucle fermée](#flycat-5010-esc-pulpy-g40a-et-banc-de-test-boucle-fermée)
+- [Alimentation conseillée](#alimentation-conseillée)
 - [Améliorations prévues](#améliorations-prévues) · expérimentales : [1](experimental/amelioration_1/README.md) · [2, habillage](experimental/amelioration_2_habillage/README.md) · [3, cartes moteur](experimental/amelioration_3_cartes_moteur/README.md)
 - [Ce qui est vérifié, ce qui ne l'est pas](#ce-qui-est-vérifié-ce-qui-ne-lest-pas)
 
@@ -176,7 +177,8 @@ Les prix et les stocks changent, ils ne sont pas indiqués.
 | Aimant diamétral Ø6 × 4 | Aimantation diamétrale (pas axiale) | 2 | J4, J5 | [Amazon](https://www.amazon.fr/s?k=aimant+diam%C3%A9tral+6x4+mm+encodeur) · [AliExpress](https://fr.aliexpress.com/w/wholesale-diametrically-magnetized-magnet-6x4.html) |
 | Capteur tactile DFRobot SEN0705 | Matrice 4 × 8, UART | 2 | Doigts de la pince | [Amazon](https://www.amazon.fr/s?k=DFRobot+SEN0705) · [AliExpress](https://fr.aliexpress.com/w/wholesale-DFRobot-SEN0705.html) · [DFRobot](https://www.dfrobot.com/product-3117.html) |
 | Ventilateur 30 × 30 × 10 | 12 V (ou 5 V) | 3 | Carters J1, J2, J3 | [Amazon](https://www.amazon.fr/s?k=ventilateur+30x30x10+12V) · [AliExpress](https://fr.aliexpress.com/w/wholesale-fan-30x30x10-12v.html) |
-| Alimentation 12 V | ≥ 5 A | 1 | Moteurs | [Amazon](https://www.amazon.fr/s?k=alimentation+12V+5A) · [AliExpress](https://fr.aliexpress.com/w/wholesale-12v-5a-power-supply.html) |
+| Alimentation 12 V | 10 à 20 A, de préférence une alimentation de serveur d'occasion | 1 | Moteurs | [Amazon](https://www.amazon.fr/s?k=alimentation+serveur+12V) · [AliExpress](https://fr.aliexpress.com/w/wholesale-server-power-supply-12v.html) |
+| Carte d'adaptation pour alimentation de serveur | Sorties 12 V | 1 | Sur l'alimentation de serveur | [AliExpress](https://fr.aliexpress.com/item/1005006882827967.html) ✔ |
 
 **Câblage**
 
@@ -1077,6 +1079,15 @@ aimant–capteur n'est pas parfaite. Avec un aimant trop court, le capteur lit m
 `support_encodeur_2805_poignet`. Le porte-aimant à utiliser est `porte_aimant_2805_plat_L8_teton_5.10` (face plate, téton
 de 8 mm, imprimé disque sur le plateau), essayé sur le vrai moteur.
 
+## Alimentation conseillée
+
+**12 V, 10 à 20 A.** Le plus pratique est une **alimentation de serveur** d'occasion, avec une
+[carte d'adaptation (AliExpress)](https://fr.aliexpress.com/item/1005006882827967.html) qui sort le 12 V sur de vrais connecteurs.
+Vérifiez que le connecteur de la carte correspond à votre alimentation avant d'acheter.
+
+> ⚠️ Une alimentation de serveur peut débiter bien plus que ce que les fils du bras supportent. Mettez un **fusible** sur la sortie
+> 12 V, adapté à la section des fils. Pour les premiers essais, utilisez plutôt une alimentation de labo limitée en courant.
+
 ## Améliorations prévues
 
 **Priorité : le câblage.** Aujourd'hui les câbles passent à l'extérieur du bras. La gaine fendue rend l'ensemble plus propre,
@@ -1100,6 +1111,33 @@ STM32 + TMC2209 + CAN derrière chaque NEMA 17 : 4 fils d'une carte à l'autre. 
 les moteurs J1 à J3 et leurs câbles, sans changer les pièces du bras. Pas encore imprimé.
 
 ![Bras actuel et bras habillé](experimental/amelioration_2_habillage/img/habillage_avant_apres.png)
+
+### Engrenages à chevrons (herringbone)
+
+Les réducteurs actuels ont des **dents droites**. La prochaine version passera aux **chevrons**, le plus intéressant des trois types
+les plus connus pour un réducteur imprimé :
+
+| Type | Avantages | Inconvénients |
+|---|---|---|
+| Droit (actuel) | simple à imprimer et à monter | plus bruyant, les dents prennent la charge d'un coup |
+| Hélicoïdal | plus doux et plus silencieux | pousse les pignons sur le côté (effort axial) |
+| **Chevrons** | doux et silencieux, sans effort axial, les pignons se centrent seuls | montage plus difficile |
+
+Point à résoudre : avec des chevrons, les satellites ne peuvent plus glisser dans la couronne. Il faudra une couronne en deux moitiés ou
+un nouvel ordre de montage. Pas encore dessiné.
+
+### But final : un système modulable qui parle à tout
+
+À terme, le bras doit devenir un **système modulable** : outils interchangeables, une carte par moteur, et plusieurs façons de
+communiquer avec lui selon l'installation :
+
+- **USB-C** pour un PC ;
+- **RS-232** et **RS-485**, avec le protocole **Modbus** ;
+- **IO-Link** pour les automates et capteurs industriels ;
+- **Ethernet** (dont Modbus TCP) ;
+- **Single Pair Ethernet**, l'Ethernet sur une seule paire de fils.
+
+Aujourd'hui, le bras communique uniquement par le port série USB de la FPB. Ces interfaces sont un objectif, rien n'est encore conçu.
 
 Tout cela demande du temps : nouvelle CAO, nouvelles impressions, conception, fabrication et essais de la carte. Ces
 améliorations sont donc prévues pour une prochaine version.
