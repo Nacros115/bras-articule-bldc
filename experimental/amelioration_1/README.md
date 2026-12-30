@@ -96,6 +96,8 @@ PWM libres pour 5 moteurs.
 - **Réversible : sans courant, elle lâche l'objet.**
 - Quincaillerie : 7 × 623ZZ, 4 inserts M3, 4 × M3×45, 3 × M3×16 fraisées, 1 × M3×16 CHC, 4 × M3×12, 4 × M3×10 fraisées.
 - Poser les deux crémaillères en même temps, doigts fermés et symétriques, puis le couvercle ([vue éclatée](img/pince_v2_eclate.png)).
+- Où vont les inserts et les vis : [planche](img/pince_v2_vis_inserts.png). Seule l'embase reçoit des inserts (4 × M3, pour les tirants) ;
+  les vis des satellites, du pignon, des doigts et des patins sont taraudées directement dans le plastique.
 
 ## 4. Firmware
 
