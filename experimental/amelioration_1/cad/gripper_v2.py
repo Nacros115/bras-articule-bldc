@@ -93,6 +93,7 @@ def base():
 # exterieure qui engrene une autre exterieure a l'helice inverse ; avec une couronne, la meme).
 ZA_LOC = pw.gap + pw.plate_t + pw.boss_h + pw.face / 2     # hauteur de la pointe, repere du reducteur
 TB = math.tan(math.radians(BETA))
+CHEV_JEU = 0.30     # amincissement par dent (mm) : jeu total 0,6 mm a chaque engrenement, necessaire en FDM avec des helices
 
 
 def chevron(pts, z0, z1, za, k):
@@ -111,7 +112,7 @@ def chevron(pts, z0, z1, za, k):
 def sun_chevron():
     z_top = gb.stage_base(pw, 0) + pw.plate_t + pw.boss_h + pw.face - 0.3
     k = TB / (pw.m * pw.zs / 2)
-    t = chevron(lambda a: gear_points(pw.zs, pw.m, alpha_deg=pw.alpha, backlash=pw.backlash, rot=a), -0.7, z_top, ZA_LOC, k)
+    t = chevron(lambda a: gear_points(pw.zs, pw.m, alpha_deg=pw.alpha, backlash=CHEV_JEU, rot=a), -0.7, z_top, ZA_LOC, k)
     bore = cq.Workplane("XY").workplane(offset=-2).polygon(6, (pw.hex_af + 0.2) / math.cos(math.pi / 6)).extrude(9.5)
     return t.cut(bore).translate((0, 0, ZG))
 
@@ -121,7 +122,7 @@ def planet_chevron():
     """Satellite centre sur l'origine, z de 0 a face."""
     k = -TB / (pw.m * pw.zp / 2)
     pr = gb.planet_rot(pw)
-    g_ = chevron(lambda a: gear_points(pw.zp, pw.m, alpha_deg=pw.alpha, backlash=pw.backlash, rot=pr + a), 0, pw.face, pw.face / 2, k)
+    g_ = chevron(lambda a: gear_points(pw.zp, pw.m, alpha_deg=pw.alpha, backlash=CHEV_JEU, rot=pr + a), 0, pw.face, pw.face / 2, k)
     return g_.cut(cyl(pw.planet_bore, -1, pw.face + 2))
 
 
@@ -132,7 +133,7 @@ def ring_halves():
     h = RING_H
     k = -TB / (pw.m * pw.zr / 2)
     rr = gb.ring_rot(pw)
-    cut = chevron(lambda a: gear_points(pw.zr, pw.m, alpha_deg=pw.alpha, ha=1.25, hf=1.0, backlash=-pw.backlash, rot=rr + a),
+    cut = chevron(lambda a: gear_points(pw.zr, pw.m, alpha_deg=pw.alpha, ha=1.25, hf=1.0, backlash=-CHEV_JEU, rot=rr + a),
                   -1, h + 1, ZA_LOC, k)
     out = []
     d_pied = pw.m * pw.zr + 2 * 1.25 * pw.m + 0.3        # fond des dents de la couronne

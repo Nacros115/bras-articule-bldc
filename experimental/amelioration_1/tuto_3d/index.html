@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Montage pince v2 PULPY</title>
+<meta name="claude:search" content="Tutoriel de montage interactif en 3D d'une pince robotique imprimée en 3D à crémaillères et réducteur planétaire à chevrons. On avance étape par étape, chaque pièce vient se placer en animation et on peut tourner la vue à la souris. Style atelier sombre avec pièces colorées, comme une notice de montage animée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f3052;--ink:#eef6ff;--mute:#9fbad6;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7ee0a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding:14px 18px 8px}
+h1{font-weight:300;font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0}
+header p{margin:0;color:var(--mute);font-size:15px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:4px 18px 10px;scroll-snap-type:x mandatory}
+#chips button{flex:none;scroll-snap-align:start;min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid #2c5278;background:var(--bg2);font-size:14px}
+#chips button.on{background:var(--sky);color:#06222e;border-color:var(--sky);font-weight:700}
+#chips button.done{border-color:var(--ok)}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;min-height:calc(100vh - 140px)}
+#vue{position:relative;background:radial-gradient(circle at 50% 40%,#16406a,#071b30 75%);min-height:60vh}
+#vue canvas{display:block;width:100%;height:100%;touch-action:none}
+#charge{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+#outils{position:absolute;left:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
+#outils button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid #2c5278;background:#0a2540cc}
+#outils button.on{border-color:var(--sky);color:var(--sky)}
+#aide{position:absolute;right:10px;top:10px;font-size:13px;color:var(--mute);background:#0a2540aa;padding:4px 8px;border-radius:8px}
+aside{background:var(--bg);padding:18px 20px 24px;display:flex;flex-direction:column;gap:12px;border-left:1px solid #1d4266}
+#num{color:var(--sky);font-weight:700;font-size:15px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0;font-weight:500}
+#txt{font-size:16.5px}
+#txt ol,#txt ul{padding-left:1.2em;margin:.4em 0}
+#txt li{margin:.25em 0}
+#txt b{color:var(--sky)}
+#pieces{display:flex;flex-wrap:wrap;gap:6px}
+#pieces span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:14px;background:var(--bg2);font-size:14px}
+#pieces i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#ctrl{border-left:4px solid var(--pink);background:#3a1830;padding:10px 12px;border-radius:6px;font-size:15.5px}
+#ctrl:empty{display:none}
+#ctrl b{color:var(--pink)}
+nav{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+nav button{flex:1;min-height:48px;border-radius:12px;border:0;font-weight:700;font-size:16px}
+#prec{background:var(--bg2)}
+#suiv{background:var(--pink);color:#fff}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#vue{min-height:52vh}aside{border-left:0;border-top:1px solid #1d4266}}
+</style>
+<header>
+  <h1>Monter la pince v2, pièce par pièce</h1>
+  <p>Fais tourner la vue au doigt ou à la souris · molette ou pincement pour zoomer</p>
+</header>
+<div id="chips" role="tablist" aria-label="Étapes"></div>
+<main>
+  <section id="vue" aria-label="Vue 3D">
+    <div id="charge">Chargement des pièces… <span id="pct">0 %</span></div>
+    <div id="aide">pièces de l'étape en couleur vive</div>
+    <div id="outils">
+      <button id="rejouer">▶ Rejouer</button>
+      <button id="lent">Ralenti</button>
+      <button id="fade" class="on">Atténuer le reste</button>
+      <button id="cadrer">Recadrer</button>
+    </div>
+  </section>
+  <aside>
+    <div id="num"></div>
+    <h2 id="titre"></h2>
+    <div id="pieces"></div>
+    <div id="txt"></div>
+    <div id="ctrl"></div>
+    <nav><button id="prec">← Précédent</button><button id="suiv">Suivant →</button></nav>
+  </aside>
+</main>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+{
+const COL={plaque:'#5a5c62',socle:'#4c9479',moteur:'#202124',enc:'#5a8cc7',adapt:'#c8333a',embase:'#ee8c1f',couronne:'#56607a',solaire:'#f2c230',flasque:'#5a8cc7',sat:'#f2c230',porte:'#ff9a26',corps:'#e4e4ea',couv:'#c4c7d0',crem:'#ff9a26',doigt:'#ffd024',patin:'#26262a',metal:'#b8bcc4',insert:'#d9a03a',vis:'#2a62f0',visr:'#e02a2a',carte:'#1c7a3a',film:'#c8742a'};
+const P={pince_plaque:'plaque',pince_socle:'socle',moteur_2804:'moteur',support_encodeur:'enc',adaptateur:'adapt',embase:'embase',couronne_bas:'couronne',couronne_haut:'couronne',solaire:'solaire',flasque:'flasque',porte_sat_pignon:'porte',corps:'corps',couvercle:'couv',roulement_623:'metal',vis_623:'visr',satellite_0:'sat',satellite_1:'sat',satellite_2:'sat',cremaillere_A:'crem',cremaillere_B:'crem',doigt_A:'doigt',doigt_B:'doigt',patin_A:'patin',patin_B:'patin',tirant_0:'vis',tirant_1:'vis',tirant_2:'vis',tirant_3:'vis',vis_sat_0:'visr',vis_sat_1:'visr',vis_sat_2:'visr',rondelle_vis_0:'metal',rondelle_vis_1:'metal',rondelle_vis_2:'metal',rondelle_0:'metal',rondelle_1:'metal',rondelle_2:'metal',ins_m3:'insert',vis_embase:'vis',vis_adapt:'moteur',vis_doigt_A:'visr',vis_doigt_B:'visr',ins_m2_A:'insert',ins_m2_B:'insert',vis_patin_A:'vis',vis_patin_B:'vis',carte_A:'carte',carte_B:'carte',film_A:'film',film_B:'film'};
+const BASE=['pince_plaque','pince_socle','moteur_2804','support_encodeur'];
+const SAT=[[12,0],[-6,10.392],[-6,-10.392]];
+const CAGE=['flasque','solaire','satellite_0','satellite_1','satellite_2','vis_sat_0','vis_sat_1','vis_sat_2','rondelle_vis_0','rondelle_vis_1','rondelle_vis_2','rondelle_0','rondelle_1','rondelle_2','porte_sat_pignon'];
+const TW=5.6, CX=95, CZ=24;
+const DA=['doigt_A','ins_m2_A','film_A','patin_A','vis_patin_A','carte_A'], DB=DA.map(n=>n.replace(/_A$/,'_B'));
+const fA=[-22,0,36], fB=[22,0,36];
+// chaque etape : add = nouvelles pieces, path = trajets [dx,dy,dz,rz] (dernier = position de repos), hl = pieces mises en avant
+const E=[
+{t:"Ce que tu as déjà",add:BASE,path:{},hl:BASE,cam:[0,0,25,150],
+ txt:"<p>Le bas de la pince v1 reste en place : <b>plaque</b>, <b>socle vert</b>, <b>moteur 2804</b> et le <b>support de l'encodeur</b> AS5048A avec son aimant.</p><p>Démonte seulement ce qu'il y avait au-dessus du socle.</p>",
+ p:[['socle',"socle + plaque + 2804"]]},
+{t:"Adaptateur sur le moteur",add:['adaptateur','vis_adapt'],path:{adaptateur:[[0,0,30],[0,0,0]],vis_adapt:[[0,0,48],[0,0,0]]},hl:['adaptateur','vis_adapt'],cam:[0,0,40,120],
+ txt:"<p>La pièce <b>rouge</b> se visse sur le rotor du 2804 avec les <b>4 vis M2,5×5</b> du moteur.</p><p>Son hexagone, en haut, entraînera le solaire.</p>",
+ ctrl:"<b>Contrôle :</b> fais tourner le moteur à la main, l'adaptateur ne doit rien frotter.",
+ p:[['adapt',"adaptateur"],['moteur',"4 × M2,5×5"]]},
+{t:"Inserts M3 dans l'embase",add:['embase','ins_m3'],path:{embase:[[0,0,60],[0,0,34]],ins_m3:[[0,0,60],[0,0,34]]},hl:['embase','ins_m3'],cam:[0,0,80,110],
+ txt:"<p>Pose à chaud <b>4 inserts M3</b> (longueur 5 à 5,7 mm, Ø ext. 4,5 à 4,6) dans les <b>4 trous Ø4</b> de l'embase.</p><ul><li>Par la <b>face du dessus</b> (celle où se pose la couronne), à fleur.</li><li>Pas dans les 4 trous à lamage : eux reçoivent les vis vers le socle.</li></ul>",
+ p:[['embase',"embase orange"],['insert',"4 inserts M3"]]},
+{t:"Embase sur le socle",add:['vis_embase'],path:{embase:[[0,0,34],[0,0,0]],ins_m3:[[0,0,34],[0,0,0]],vis_embase:[[0,0,26],[0,0,0]]},hl:['embase','ins_m3','vis_embase'],cam:[0,0,48,120],
+ txt:"<p>Pose l'embase sur le socle et visse <b>4 × M3×8 tête bombée</b> dans les 4 trous à lamage. Elles vont dans les inserts du socle (déjà là depuis la v1).</p><p>Les têtes finissent noyées dans l'embase.</p>",
+ p:[['vis',"4 × M3×8 tête bombée"]]},
+{t:"Couronne basse",add:['couronne_bas'],path:{couronne_bas:[[0,0,30],[0,0,0]]},hl:['couronne_bas'],cam:[0,0,52,110],
+ txt:"<p>Pose la <b>moitié fine (7 mm)</b> de la couronne grise sur l'embase.</p><ul><li>Ses 6 trous en face de ceux de l'embase.</li><li>Pas de vis : ce sont les tirants qui serreront tout à la fin.</li></ul>",
+ p:[['couronne',"couronne bas (7 mm)"]]},
+{t:"Cage : flasque et solaire",add:['flasque','solaire'],path:{flasque:[[CX,0,CZ+20],[CX,0,CZ]],solaire:[[CX,0,CZ+30],[CX,0,CZ]]},hl:['flasque','solaire'],cam:[CX,0,CZ+56,80],
+ txt:"<p>La cage se monte <b>à côté, sur la table</b>.</p><p>Pose la <b>flasque bleue</b> à plat, fraisages vers le bas, et mets le <b>solaire jaune</b> au milieu.</p>",
+ p:[['flasque',"flasque"],['solaire',"solaire à chevrons"]]},
+{t:"Cage : les 3 satellites, par le côté",add:['satellite_0','satellite_1','satellite_2'],path:Object.fromEntries(SAT.map(([x,y],i)=>['satellite_'+i,[[CX+x*1.5,y*1.5,CZ],[CX,0,CZ]]])),hl:['flasque','solaire','satellite_0','satellite_1','satellite_2'],cam:[CX,0,CZ+56,80],
+ txt:"<p>Chaque satellite a déjà ses <b>2 roulements 623ZZ</b>.</p><ol><li>Pose-le sur la flasque, trou en face d'un des 3 trous.</li><li><b>Pousse-le vers le solaire par le côté</b> jusqu'à ce qu'il engrène.</li></ol><p>Par le dessus, ça ne rentre pas : les dents en chevrons se bloquent.</p>",
+ p:[['sat',"3 satellites + 6 × 623ZZ"]]},
+{t:"Cage : vis, rondelles, porte-satellites",add:['vis_sat_0','vis_sat_1','vis_sat_2','rondelle_vis_0','rondelle_vis_1','rondelle_vis_2','rondelle_0','rondelle_1','rondelle_2','porte_sat_pignon'],
+ path:Object.assign({},...[0,1,2].map(i=>({['vis_sat_'+i]:[[CX,0,CZ-26],[CX,0,CZ]],['rondelle_vis_'+i]:[[CX,0,CZ-18],[CX,0,CZ]],['rondelle_'+i]:[[CX,0,CZ+16],[CX,0,CZ]]})),{porte_sat_pignon:[[CX,0,CZ+34],[CX,0,CZ]]}),
+ hl:CAGE,cam:[CX,0,CZ+56,95],
+ txt:"<ol><li>Par-dessous : <b>3 × M3×16 tête bombée</b>, chacune avec une <b>rondelle M3</b> sous la tête, à travers la flasque et les roulements.</li><li>Une <b>rondelle M3</b> sur chaque satellite.</li><li>Le <b>porte-satellites orange</b> dessus, puis visse (taraudé dans le plastique).</li></ol>",
+ ctrl:"<b>Contrôle :</b> en tenant la flasque, le pignon orange doit faire tourner les satellites sans point dur.",
+ p:[['visr',"3 × M3×16 bombée"],['metal',"6 rondelles M3 Ø7×0,5"],['porte',"porte-satellites"]]},
+{t:"Descendre la cage dans la couronne",add:[],path:Object.fromEntries(CAGE.map(n=>[n,[[CX,0,CZ,0],[0,0,CZ,TW],[0,0,4,TW],[0,0,0,0]]])),hl:CAGE,cam:[0,0,58,120],
+ txt:"<ol><li>Amène la cage au-dessus et enfile le solaire sur l'<b>hexagone rouge</b>.</li><li>Quand les satellites touchent la couronne basse, <b>appuie en tournant le pignon d'environ 6°</b> (moins d'une dent) : la cage descend en se vissant.</li><li>Elle s'arrête seule quand la pointe des chevrons arrive au ras de la couronne.</li></ol>",
+ ctrl:"<b>Contrôle :</b> le haut des satellites dépasse de la couronne basse d'environ 4 mm, à la même hauteur tout autour.",
+ p:[['couronne',"tenir la couronne basse"]]},
+{t:"Couronne haute : joint fermé",add:['couronne_haut'],path:{couronne_haut:[[0,0,34,-TW],[0,0,4,-TW],[0,0,0,0]]},hl:['couronne_haut'],cam:[0,0,58,115],
+ txt:"<ol><li>Passe la <b>moitié épaisse (10 mm)</b> par-dessus le porte-satellites.</li><li>Quand elle touche les satellites, <b>appuie en la tournant d'environ 6°</b> : elle se visse sur le haut des satellites.</li><li>Elle doit venir <b>toucher la couronne basse</b>, les 6 trous pile en face.</li></ol><p>Si les trous ne tombent pas en face : ressors-la, décale-la d'une dent, recommence.</p>",
+ ctrl:"<b>Il reste un espace entre les 2 couronnes ?</b> Ne serre pas les tirants pour le fermer, ça bloquerait tout. C'est un jeu trop faible à l'impression : réimprime le solaire, les 3 satellites et les 2 couronnes avec les derniers fichiers (jeu 0,6 mm et dégagement au joint), et enlève la bavure de la 1re couche au cutter.",
+ p:[['couronne',"couronne haut (10 mm)"]]},
+{t:"Le corps",add:['corps'],path:{corps:[[0,0,30],[0,0,0]]},hl:['corps'],cam:[0,0,72,120],
+ txt:"<p>Pose le <b>corps blanc</b> sur la couronne haute, canal ouvert vers le haut.</p><p>Le pignon orange passe dans le trou du fond, les 4 trous des coins tombent en face.</p>",
+ p:[['corps',"corps"]]},
+{t:"Les crémaillères, par les bouts",add:['cremaillere_A','cremaillere_B'],path:{cremaillere_A:[[-70,0,0],[0,0,0]],cremaillere_B:[[70,0,0],[0,0,0]]},hl:['cremaillere_A','cremaillere_B'],cam:[0,0,80,170],
+ txt:"<ol><li>Crémaillère A par le <b>bout gauche</b> du canal, B par le <b>bout droit</b> : dents vers le pignon, tour vers le haut.</li><li>Pousse A jusqu'au pignon, puis B : le pignon tourne et les deux avancent ensemble.</li><li>Arrête quand les 2 tours sont à la même distance du centre (pince fermée).</li></ol><p>Avec les chevrons, elles ne rentrent pas par le dessus.</p>",
+ p:[['crem',"2 crémaillères"]]},
+{t:"Couvercle et vis du pignon",add:['couvercle','roulement_623','vis_623'],path:{couvercle:[[0,0,24],[0,0,0]],roulement_623:[[0,0,40],[0,0,0]],vis_623:[[0,0,56],[0,0,0]]},hl:['couvercle','roulement_623','vis_623'],cam:[0,0,84,120],
+ txt:"<ol><li>Presse le <b>roulement 623ZZ</b> dans le couvercle, par le dessus.</li><li>Pose le couvercle : les 2 tours passent dans les 2 fentes.</li><li>Visse la <b>M3×16 CHC</b> à travers le roulement, dans le haut du pignon, <b>juste au contact</b>.</li></ol>",
+ p:[['couv',"couvercle"],['metal',"1 × 623ZZ"],['visr',"1 × M3×16 CHC"]]},
+{t:"Les 4 tirants",add:['tirant_0','tirant_1','tirant_2','tirant_3'],path:{tirant_0:[[0,0,40],[0,0,0]],tirant_1:[[0,0,40],[0,0,0]],tirant_2:[[0,0,40],[0,0,0]],tirant_3:[[0,0,40],[0,0,0]]},hl:['tirant_0','tirant_1','tirant_2','tirant_3'],cam:[0,0,66,140],
+ txt:"<p><b>4 × M3×40 tête bombée</b> par le dessus : couvercle → corps → couronne haute → couronne basse → inserts de l'embase.</p><p>Serre <b>en croix, petit à petit</b>, en faisant aller et venir les crémaillères à la main.</p>",
+ ctrl:"<b>Contrôle :</b> si un point dur apparaît en serrant, desserre : quelque chose n'est pas en place.",
+ p:[['vis',"4 × M3×40 tête bombée"]]},
+{t:"Doigts : inserts M2",add:['doigt_A','doigt_B','ins_m2_A','ins_m2_B'],path:{doigt_A:[fA.map((v,i)=>i==2?v+30:v),fA],doigt_B:[fB.map((v,i)=>i==2?v+30:v),fB],ins_m2_A:[[fA[0]+18,0,fA[2]],fA],ins_m2_B:[[fB[0]-18,0,fB[2]],fB]},hl:['doigt_A','doigt_B','ins_m2_A','ins_m2_B'],cam:[0,0,148,120],
+ txt:"<p>Avant de monter les doigts : <b>2 inserts M2</b> (3 mm de long, Ø ext. 3,2) dans chaque doigt.</p><ul><li>Dans les 2 trous Ø3,1 de la <b>face de serrage</b>, en haut et en bas.</li><li>À fleur, en poussant doucement.</li></ul>",
+ p:[['doigt',"2 doigts"],['insert',"4 inserts M2"]]},
+{t:"Film du capteur et patins",add:['film_A','film_B','patin_A','patin_B','vis_patin_A','vis_patin_B'],path:{film_A:[[fA[0],0,fA[2]+40],fA],film_B:[[fB[0],0,fB[2]+40],fB],patin_A:[[fA[0]+16,0,fA[2]+40],[fA[0]+16,0,fA[2]],fA],patin_B:[[fB[0]-16,0,fB[2]+40],[fB[0]-16,0,fB[2]],fB],vis_patin_A:[[fA[0]+26,0,fA[2]],fA],vis_patin_B:[[fB[0]-26,0,fB[2]],fB]},hl:['film_A','film_B','patin_A','patin_B','vis_patin_A','vis_patin_B'],cam:[0,0,148,120],
+ txt:"<ol><li>Glisse la tête du film dans le <b>patin TPU</b>, par le haut, queue d'abord.</li><li>Passe la queue par la fente du dos du patin, puis par celle du doigt.</li><li>Visse le patin : <b>2 × M2×8</b> par la face avant, dans les inserts, <b>juste au contact</b>.</li></ol><p>La vis du haut ferme l'entrée de la fente : le film ne peut plus sortir.</p>",
+ p:[['patin',"2 patins TPU"],['film',"2 capteurs SEN0705"],['vis',"4 × M2×8"]]},
+{t:"La carte, clipsée au dos",add:['carte_A','carte_B'],path:{carte_A:[[fA[0]-22,0,fA[2]],fA],carte_B:[[fB[0]+22,0,fB[2]],fB]},hl:['carte_A','carte_B'],cam:[0,0,148,120],
+ txt:"<ol><li>La queue remonte le dos du doigt : branche-la <b>par le bas</b> dans le connecteur de la carte (virages arrondis).</li><li>Carte debout, <b>puce et connecteur vers le doigt</b>.</li><li>Engage le bas sous les 2 lèvres, pousse le haut jusqu'au clic des 2 clips.</li></ol>",
+ p:[['carte',"2 cartes 20 × 12"]]},
+{t:"Doigts sur les crémaillères",add:['vis_doigt_A','vis_doigt_B'],path:Object.assign(Object.fromEntries(DA.map(n=>[n,[fA,[0,0,14],[0,0,0]]])),Object.fromEntries(DB.map(n=>[n,[fB,[0,0,14],[0,0,0]]])),{vis_doigt_A:[[0,0,30],[0,0,0]],vis_doigt_B:[[0,0,30],[0,0,0]]}),hl:DA.concat(DB,['vis_doigt_A','vis_doigt_B']),cam:[0,0,110,160],
+ txt:"<p>Pose chaque doigt sur la tour de sa crémaillère et visse <b>2 × M3×12 CHC</b> par le dessus du pied (taraudées dans le plastique).</p><p>Attache les câbles des cartes avec des colliers sur les 2 pontets du couvercle.</p>",
+ ctrl:"<b>Contrôle final :</b> hors tension, les doigts s'ouvrent de 0 à 60 mm de façon symétrique, sans point dur. La pince est réversible : sans courant, elle lâche l'objet.",
+ p:[['visr',"4 × M3×12 CHC"]]},
+];
+const NOMS={plaque:"plaque",socle:"socle",moteur:"moteur / vis moteur",enc:"support encodeur",adapt:"adaptateur",embase:"embase",couronne:"couronne",solaire:"solaire",flasque:"flasque",sat:"satellites",porte:"porte-satellites",corps:"corps",couv:"couvercle",crem:"crémaillères",doigt:"doigts",patin:"patins",metal:"roulements, rondelles",insert:"inserts",vis:"vis bombées",visr:"vis",carte:"cartes",film:"films capteurs"};
+
+// --- etats par etape : visibilite et position de repos de chaque piece
+const ALL=Object.keys(P);
+const states=[];
+{let vis=new Set(),rest={};
+ E.forEach(s=>{s.add.forEach(n=>vis.add(n));const from={};
+  for(const n of ALL){const pth=s.path[n];if(pth){from[n]=pth;rest[n]=pth[pth.length-1];}
+   else if(s.add.includes(n)){from[n]=[[0,0,0,0]];rest[n]=[0,0,0,0];}}
+  states.push({vis:new Set(vis),rest:Object.fromEntries(Object.entries(rest).map(([k,v])=>[k,v.slice()])),path:from});});}
+
+// --- scene
+const vue=document.getElementById('vue');
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+vue.prepend(ren.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,1,5000);
+cam.up.set(0,0,1);
+scene.add(new THREE.HemisphereLight(0xdfefff,0x20303f,1.6));
+const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(-150,-200,300);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0x8fd3ff,0.6);dl2.position.set(200,150,80);scene.add(dl2);
+const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+const grid=new THREE.GridHelper(400,40,0x2c5278,0x183a5c);grid.rotation.x=Math.PI/2;scene.add(grid);
+function taille(){const r=vue.getBoundingClientRect();ren.setSize(r.width,r.height,false);cam.aspect=r.width/Math.max(r.height,1);cam.updateProjectionMatrix();}
+new ResizeObserver(taille).observe(vue);taille();
+
+const M={};
+const loader=new STLLoader();
+let fait=0;
+const pct=document.getElementById('pct');
+await Promise.all(ALL.map(n=>new Promise(ok=>{
+  loader.load('stl/'+n+'.stl',g=>{g.computeVertexNormals();
+    const mat=new THREE.MeshStandardMaterial({color:COL[P[n]],metalness:/metal|vis|insert/.test(P[n])?0.55:0.08,roughness:0.5,transparent:true});
+    const m=new THREE.Mesh(g,mat);m.visible=false;scene.add(m);M[n]=m;fait++;pct.textContent=Math.round(100*fait/ALL.length)+' %';ok();},undefined,()=>{fait++;ok();});
+})));
+document.getElementById('charge').remove();
+
+function pose(n,p){const m=M[n];if(!m)return;m.position.set(0,0,0);m.rotation.set(0,0,0);
+  m.rotation.z=(p[3]||0)*Math.PI/180;m.position.set(p[0],p[1],p[2]);}
+function lerp(a,b,t){return [0,1,2,3].map(i=>(a[i]||0)+((b[i]||0)-(a[i]||0))*t);}
+function surChemin(pth,t){if(pth.length<2)return pth[0];const k=pth.length-1,u=Math.min(t*k,k-1e-9),i=Math.floor(u);const e=u-i,s=e<.5?2*e*e:1-((-2*e+2)**2)/2;return lerp(pth[i],pth[i+1],s);}
+
+let cur=0,t0=0,dur=2600,lent=false,fade=true;
+const chips=document.getElementById('chips');
+chips.innerHTML=E.map((s,i)=>`<button role="tab" data-i="${i}">${i+1}. ${s.t}</button>`).join('');
+function cible(s){const [x,y,z,d]=s.cam;return {t:new THREE.Vector3(x,y,z),d};}
+let camAnim=null;
+function cadrer(){const c=cible(E[cur]);const dir=cam.position.clone().sub(ctl.target).normalize();
+  if(dir.lengthSq()<0.5)dir.set(-0.55,-0.75,0.42).normalize();
+  camAnim={a:ctl.target.clone(),b:c.t,pa:cam.position.clone(),pb:c.t.clone().add(dir.multiplyScalar(c.d*1.6)),t:performance.now()};}
+function aller(i){cur=Math.max(0,Math.min(E.length-1,i));const s=E[cur];
+  document.getElementById('num').textContent=`Étape ${cur+1} sur ${E.length}`;
+  document.getElementById('titre').textContent=s.t;
+  document.getElementById('txt').innerHTML=s.txt;
+  document.getElementById('ctrl').innerHTML=s.ctrl||'';
+  document.getElementById('pieces').innerHTML=(s.p||[]).map(([c,l])=>`<span><i style="background:${COL[c]}"></i>${l}</span>`).join('');
+  chips.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===cur);b.classList.toggle('done',j<cur);b.setAttribute('aria-selected',j===cur)});
+  chips.children[cur].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  document.getElementById('prec').disabled=cur===0;
+  document.getElementById('suiv').textContent=cur===E.length-1?'Recommencer ↺':'Suivant →';
+  t0=performance.now();cadrer();
+  try{localStorage.setItem('pince_v2_etape',cur)}catch(e){}}
+function maj(now){const st=states[cur],s=E[cur];const d=lent?dur*2.5:dur;const t=Math.max(0,Math.min(1,(now-t0)/d));
+  const hl=new Set(s.hl);
+  for(const n of ALL){const m=M[n];if(!m)continue;m.visible=st.vis.has(n);if(!m.visible)continue;
+    const pth=st.path[n];pose(n,pth?surChemin(pth,t):(st.rest[n]||[0,0,0,0]));
+    const on=hl.has(n);m.material.opacity=(fade&&!on)?0.22:1;m.material.depthWrite=!(fade&&!on);
+    m.material.emissive.setHex(on&&t<1?0x222222:0);}
+  if(camAnim){const u=Math.max(0,Math.min(1,(now-camAnim.t)/900)),e=1-(1-u)**3;ctl.target.lerpVectors(camAnim.a,camAnim.b,e);cam.position.lerpVectors(camAnim.pa,camAnim.pb,e);if(u>=1)camAnim=null;}}
+function boucle(now){maj(now);ctl.update();ren.render(scene,cam);requestAnimationFrame(boucle);}
+cam.position.set(-90,-130,110);ctl.target.set(0,0,25);
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)aller(+b.dataset.i)});
+document.getElementById('prec').onclick=()=>aller(cur-1);
+document.getElementById('suiv').onclick=()=>aller(cur===E.length-1?0:cur+1);
+document.getElementById('rejouer').onclick=()=>{t0=performance.now()};
+document.getElementById('cadrer').onclick=cadrer;
+document.getElementById('lent').onclick=e=>{lent=!lent;e.currentTarget.classList.toggle('on',lent);t0=performance.now()};
+document.getElementById('fade').onclick=e=>{fade=!fade;e.currentTarget.classList.toggle('on',fade)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')aller(cur+1);if(e.key==='ArrowLeft')aller(cur-1)});
+let dep=0;try{dep=+localStorage.getItem('pince_v2_etape')||0}catch(e){}
+aller(dep);requestAnimationFrame(boucle);
+}
+</script>
+</body>
+</html>

@@ -103,6 +103,8 @@ PWM libres pour 5 moteurs.
   Astuce : chaque entrée ne demande qu'environ 6° de rotation (moins d'une dent) en poussant.
   Couronne bas sur l'embase → descendre la cage sur l'hexagone en tournant le pignon → couronne haut en tournant jusqu'à ce
   que ses 6 trous tombent en face de ceux du bas (sinon la ressortir et décaler d'une dent).
+- **Tutoriel 3D interactif, étape par étape** : `tuto_3d/index.html` (ouvrir avec un petit serveur local, ex. `python3 -m http.server`).
+- Jeu des chevrons du réducteur porté à 0,6 mm par engrènement (`CHEV_JEU`) : nécessaire en FDM, sinon les 2 moitiés de couronne restent écartées.
 - **Montage du réducteur** (couronne en 2 moitiés, cage des satellites) : [4 étapes](img/pince_v2_montage_reducteur.png).
 - **Montage du carter** (corps, crémaillères, couvercle, tirants) : [4 étapes](img/pince_v2_montage_carter.png).
 - **Inserts** : [planche](img/pince_v2_inserts.png). Embase : 4 × M3 longueur 5 à 5,7, Ø ext. 4,5–4,6 (trous Ø4,0, par le dessus).
