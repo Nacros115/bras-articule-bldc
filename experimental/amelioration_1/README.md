@@ -124,6 +124,27 @@ PWM libres pour 5 moteurs.
 - Où vont les inserts et les vis : [planche](img/pince_v2_vis_inserts.png). Aucune pièce de la v2 n'a besoin de support : [orientation sur le plateau](img/pince_v2_orientation_impression.png) (doigts couchés sur le côté plat, le reste tel qu'exporté). Inserts : 4 × M3 dans l'embase (tirants), 4 × M2 dans les doigts (patins) ;
   les vis des satellites, du pignon et des doigts sont taraudées directement dans le plastique.
 
+
+### Premier montage réel (30/12/2026)
+
+La pince v2 a été imprimée (PETG noir) et le bas est monté sur le bras : embase avec ses inserts, réducteur à chevrons,
+corps et couvercle.
+
+| | |
+|---|---|
+| ![Cage des satellites et porte-satellites à chevrons](photos/pince_v2_cage_et_pignon.jpg) | ![Réducteur monté et graissé sur le poignet](photos/pince_v2_reducteur_graisse.jpg) |
+| ![Corps et couvercle vus de dessus, tirants posés](photos/pince_v2_dessus_couvercle.jpg) | ![Écart entre les 2 moitiés de couronne](photos/pince_v2_couronnes_ecart.jpg) |
+
+Vidéo : [pose à chaud des inserts M3 dans l'embase](photos/pose_inserts_embase.mp4).
+
+Ce qu'on a appris :
+- Le montage à chevrons marche dans l'ordre du tutoriel : solaire d'abord, satellites amenés de côté, cage et couronnes
+  vissées en tournant d'environ 6°.
+- Avec le premier jeu (0,3 mm par engrènement), les 2 moitiés de couronne restaient **écartées** (photo en bas à droite) :
+  trop juste en FDM pour des hélices. Jeu porté à **0,6 mm** et dégagement de 0,4 mm au joint ; solaire, satellites et
+  couronnes à réimprimer. Ne pas fermer l'écart en serrant les tirants : ça bloque le réducteur.
+- Prochaines étapes : réimpression du réducteur, crémaillères, doigts avec capteurs, puis premiers essais moteur.
+
 ## 4. Firmware
 
 `firmware_bras_complet/` : même protocole que la version principale, même appli.

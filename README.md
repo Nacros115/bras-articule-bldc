@@ -1042,6 +1042,14 @@ au début : deux phases étaient inversées dans le câblage, corrigé.
 Prochaines étapes : poser les inserts, raccorder les 3 AS5048A (`test_as5048a_pwm`) puis passer en `MODE C`,
 et redescendre `TENSION_BLDC` (commande `U`).
 
+## Pince v2 à crémaillères : premier montage (30/12)
+
+Pince parallèle à crémaillères, réducteur planétaire et pignon à chevrons, capteurs tactiles clipsés dans les doigts.
+Imprimée et en cours de montage : photos, vidéo, retour d'expérience et tutoriel 3D dans
+[`experimental/amelioration_1/`](experimental/amelioration_1/README.md).
+
+![Réducteur à chevrons monté sur le poignet](experimental/amelioration_1/photos/pince_v2_reducteur_graisse.jpg)
+
 ## FlyCat 5010, ESC PULPY G40A et banc de test boucle fermée
 
 **Les FlyCat 5010 ne sont plus utilisés** : il ne reste plus de moteur 5010 ni d'ESC assez puissant pour les piloter,
