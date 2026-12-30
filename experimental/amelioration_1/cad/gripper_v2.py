@@ -179,9 +179,9 @@ def finger_A(s):
     pz = Z_PAD0 + g.pad_h / 2
     for dz in (-(g.pad_h / 2 - 2.5), g.pad_h / 2 - 2.5):     # 2 x M2x8 du patin
         f = f.cut(cq.Workplane("YZ").workplane(offset=xi - 6.0).center(0, pz + dz).circle(0.8).extrude(7))
-    zs = pz - g.film_h / 2 - 1.5
+    zs = pz + g1.Z_QUEUE
     f = f.cut(box(xo - 30, xi + 1, -6.5, 6.5, zs - 0.8, zs + 0.8))                 # queue du film
-    fr, rel = g1.cadre_carte(xo, -1, pz)                         # carte adaptatrice tenue par 4 clips
+    fr, rel = g1.cadre_carte(xo, -1, pz, y_plateau=-11.9)                         # carte adaptatrice tenue par 4 clips
     return f.cut(rel).union(fr)
 
 

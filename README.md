@@ -799,7 +799,7 @@ Le 2804 tourne une tige M4 verticale. L'écrou du chariot fait monter ou descend
 | --- | --- | --- |
 | `pince_plaque`, `pince_socle`, `pince_fourche`, `pince_chariot`, `pince_adaptateur_tige_2804` | 1 | PLA/PETG |
 | `pince_biellette_basse_x2`, `pince_biellette_haute_x2`, `pince_bielle_x2` | 2 | à plat, 100 % de remplissage |
-| `pince_doigt_x2` | 2 | couché sur le côté ; les deux doigts sont la même pièce ; la carte du capteur se clipse au dos (4 clips) |
+| `pince_doigt_x2` | 2 | couché sur le côté ; les deux doigts sont la même pièce ; la carte du capteur se clipse debout au dos, la nappe traverse le doigt |
 | `pince_patin_TPU_x2` | 2 | **TPU 95A**, debout sur son petit côté du bas (fente verticale, ouverte en haut), avec une bordure (brim) |
 
 ![Toutes les pièces imprimées de la pince, nommées](docs/img/d09_pieces_pince.webp)

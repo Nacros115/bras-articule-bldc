@@ -96,8 +96,12 @@ PWM libres pour 5 moteurs.
 - **Réversible : sans courant, elle lâche l'objet.**
 - **Pignon et crémaillères à chevrons** (herringbone, hélice 25°) : se centrent tout seuls en hauteur, engrènent en douceur,
   s'impriment sans support. Les crémaillères se glissent **par les bouts du canal** (pas par le dessus).
-- **Carte du capteur clipsée** au dos de chaque doigt (4 clips, ni vis ni colle) : [gros plan](img/pince_v2_clips_carte.png).
-  Même cadre sur le doigt de la pince v1 (`cad/out/stl/pince_doigt_x2.stl`). Épaisseur de carte prévue 1,6 mm (`CARTE_EP`, à mesurer).
+- **Nappe du capteur dans le doigt** (cotes réelles du SEN0705 : film 50 mm, tête 24,5 × 12, queue ~5,5 mm) : la tête se glisse
+  par le haut du patin, la queue traverse patin + doigt par une fente sous la tête, remonte le dos du doigt et entre **par le bas**
+  dans le connecteur ([coupe](img/pince_v2_trajet_nappe.png)). ~3 mm de mou prévus.
+- **Carte clipsée debout** au dos du doigt, puce et connecteur tournés vers le doigt : 2 lèvres en bas, 2 clips en haut, ni vis
+  ni colle ([gros plan](img/pince_v2_clips_carte.png)). Même chose sur le doigt de la pince v1. **Patins TPU à réimprimer**
+  (`cad/out/stl/pince_patin_TPU_x2.stl` : fente à la largeur du vrai film). Épaisseur de carte prévue 1,6 mm (`CARTE_EP`, à mesurer).
 - Compacte : embase de 6 mm, toutes les têtes noyées (−2 mm de hauteur).
 - Quincaillerie : 7 × 623ZZ, 4 inserts M3, 6 rondelles M3 (Ø7 × 0,5) ; **tête bombée** : 4 × M3×40 (tirants), 3 × M3×16 (satellites),
   4 × M3×8 (embase) ; **CHC** : 1 × M3×16 (pignon), 4 × M3×12 (doigts) ; 4 × M2×8 (patins, comme la v1).

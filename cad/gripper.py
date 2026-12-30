@@ -284,47 +284,64 @@ def finger(th, sx):
     # trous des 2 vis M2 du patin + fente de la queue du film
     for dz in (-(g.pad_h / 2 - 2.5), g.pad_h / 2 - 2.5):
         f = f.cut(cq.Workplane("YZ").workplane(offset=lo - 1).center(yc, pz + dz).circle(0.8).extrude(hi - lo + 2))
-    zs = pz - g.film_h / 2 - 1.5
+    zs = pz + Z_QUEUE
     f = f.cut(box(lo - 1, hi + 1, -6.5, 6.5, zs - 0.8, zs + 0.8))
     # cadre de la carte adaptatrice au dos du doigt, carte tenue par 4 clips
-    fr, rel = cadre_carte(x_out, sx, pz)
+    fr, rel = cadre_carte(x_out, sx, pz, y_plateau=-11.0)
     return f.cut(rel).union(fr)
 
 
+# Trajet de la nappe (cotes par rapport au centre du patin pz) : tete du film debout dans la fente du patin, zone sensible
+# centree 2 mm au-dessus du centre ; la queue sort sous la tete, traverse le patin et le doigt par une fente (Z_QUEUE),
+# remonte le long du dos du doigt et entre PAR LE BAS dans le connecteur de la carte, posee debout composants vers le
+# doigt. Longueur utile de queue ~22 mm pour ~19 mm de trajet : ~3 mm de mou qui se loge sous la carte.
+Z_FILM_HAUT, Z_FILM_BAS = 13.5, -11.0      # bout du film / debut du col
+Z_QUEUE = -12.0                            # fente de traversee (patin + doigt)
+Z_CARTE_BAS = -6.0                         # bord bas de la carte (entree du connecteur)
 CARTE_EP = 1.6     # epaisseur de la carte adaptatrice du SEN0705 (A MESURER : changer ici si besoin)
-CLIP_T, CLIP_D, CLIP_RELIEF = 0.9, 0.45, 4.0     # bras du clip : epaisseur, accroche, longueur noyee dans le doigt
+CARTE_CALE = 3.0   # carte a 3 mm du dos du doigt : place pour la puce et le connecteur FPC (tournes vers le doigt)
+CLIP_T, CLIP_D, CLIP_RELIEF = 1.0, 0.5, 4.0      # bras du clip : epaisseur, accroche, longueur noyee dans le doigt
 
 
-def cadre_carte(x_dos, sens, pz, prof=5.0):
-    """Cadre de la carte adaptatrice au dos du doigt, avec 4 clips (2 en haut, 2 en bas, symetriques en y).
-    x_dos = face arriere du doigt, sens = +1 / -1 vers l'exterieur. La carte s'appuie sur le dos du doigt et
-    s'enfonce d'un coup : les clips (flexion suivant z, dans le plan des couches) s'ecartent puis se referment
-    sur sa face exterieure. Les bras des clips prennent racine 4 mm a l'interieur du doigt (fentes de degagement)
-    pour rester souples : deformation ~2 % en PETG a l'emboitement.
+def cadre_carte(x_dos, sens, pz, y_plateau=None):
+    """Cadre de la carte adaptatrice (12 x 20, debout) au dos du doigt.
+    En bas : 2 levres fixes sous lesquelles on engage le bord de la carte (cote connecteur) + passage de la nappe.
+    En haut : 2 clips (flexion suivant z, dans le plan des couches) + passage des fils de sortie.
+    Les cotes de la carte s'appuient sur 2 rails a CARTE_CALE du doigt (puce et connecteur tournes vers le doigt).
+    x_dos = face arriere du doigt, sens = +1 / -1 vers l'exterieur. Les bras des clips prennent racine 4 mm a
+    l'interieur du doigt (fentes de degagement) : ~1 % de deformation en PETG a l'emboitement.
+    y_plateau : face du doigt posee sur le plateau (impression couchee, y vers le haut) : le cadre descend jusqu'a elle
+    et le rail du haut est un gousset a 45 deg -> aucun support.
     Retour : (cadre a ajouter, degagements a retirer du doigt avant l'ajout)."""
     X = lambda a, b: (x_dos + sens * a, x_dos + sens * b)
     bx = lambda a, b, y0, y1, z0, z1: box(min(X(a, b)), max(X(a, b)), y0, y1, z0, z1)
     w2 = g.adapter_w / 2
-    zb0, zb1 = pz - g.adapter_h / 2, pz + g.adapter_h / 2
+    zb0 = pz + Z_CARTE_BAS - 0.3
+    zb1 = zb0 + g.adapter_h
+    lip0 = CARTE_CALE + CARTE_EP + 0.15            # face exterieure de la carte (+ jeu)
+    prof = lip0 + 0.8 + 1.6
     fr = bx(0, prof, -w2 - 1.6, w2 + 1.6, zb0 - 1.6, zb1 + 1.6).cut(bx(-1, prof + 1, -w2, w2, zb0, zb1))
-    fr = fr.cut(bx(-1, prof + 1, -6.5, 6.5, zb0 - 3, zb0 + 1))      # passage de la queue du film
-    fr = fr.cut(bx(-1, prof + 1, -4, 4, zb1 - 1, zb1 + 3))          # sortie du cable (centree : doigts A et B identiques)
-    lip0 = CARTE_EP + 0.15
+    fr = fr.cut(bx(-1, prof + 1, -4.0, 4.0, zb0 - 3, zb0 + 0.01))     # passage de la nappe (languette 7 mm)
+    fr = fr.cut(bx(-1, prof + 1, -2.5, 2.5, zb1 - 0.01, zb1 + 3))     # sortie des fils
+    if y_plateau is not None:                                          # pied plein jusqu'au plateau
+        fr = fr.union(bx(0, prof, y_plateau, -w2 - 1.6 + 0.01, zb0 - 1.6, zb1 + 1.6))
+    fr = fr.union(bx(0, CARTE_CALE, -w2, -w2 + 0.8, zb0 + 6.0, zb1))   # rails d'appui (au-dessus du connecteur)
+    gp = [X(0, 0)[0], X(CARTE_CALE, 0)[0]]
+    fr = fr.union(cq.Workplane("XY").workplane(offset=zb0 + 6.0).polyline(       # rail du haut en gousset 45 deg
+        [(gp[0], w2 - 0.8 - CARTE_CALE), (gp[0], w2 + 0.01), (gp[1], w2 + 0.01), (gp[1], w2 - 0.8)]).close().extrude(zb1 - zb0 - 6.0))
+    for sy in (1, -1):
+        y0, y1 = sorted((sy * 4.4, sy * w2))
+        fr = fr.union(bx(lip0, lip0 + 0.8, y0, y1, zb0 - 0.5, zb0 + 1.1))   # levres fixes du bas
     rel = None
-    for zw, sz, ya, yb in ((zb0, 1, 7.0, w2 - 0.5), (zb1, -1, 6.5, w2 - 0.5)):     # sz : vers l'interieur du cadre
-        for sy in (1, -1):
-            y0, y1 = sorted((sy * ya, sy * yb))
-            zout = (zw - sz * 1.6, zw)
-            fr = fr.cut(bx(-1, prof + 1, y0 - 0.5, y1 + 0.5, min(zout), max(zout)))          # le bras remplace la paroi
-            r = bx(-CLIP_RELIEF, 0.01, y0 - 0.5, y1 + 0.5, min(zw - sz * (CLIP_T + 0.6), zw + sz * 0.6),
-                   max(zw - sz * (CLIP_T + 0.6), zw + sz * 0.6))
-            rel = r if rel is None else rel.union(r)
-            arm = bx(-CLIP_RELIEF - 0.6, lip0 + 2.3, y0, y1, min(zw, zw - sz * CLIP_T), max(zw, zw - sz * CLIP_T))
-            # accroche : face plate cote carte, rampe d'entree vers l'exterieur
-            xa, xb, xc = X(lip0, lip0 + 0.8)[0], X(lip0, lip0 + 0.8)[1], X(lip0 + 2.3, 0)[0]
-            pts = [(xa, zw), (xa, zw + sz * CLIP_D), (xb, zw + sz * CLIP_D), (xc, zw)]
-            lip = cq.Workplane("XZ").polyline(pts).close().extrude(-(y1 - y0)).translate((0, y0, 0))
-            fr = fr.union(arm).union(lip)
+    for sy in (1, -1):                                                  # 2 clips en haut
+        y0, y1 = sorted((sy * 3.0, sy * (w2 - 0.5)))
+        fr = fr.cut(bx(-1, prof + 1, y0 - 0.5, y1 + 0.5, zb1, zb1 + 1.6))
+        r = bx(-CLIP_RELIEF, 0.01, y0 - 0.5, y1 + 0.5, zb1 - 0.6, zb1 + CLIP_T + 0.6)
+        rel = r if rel is None else rel.union(r)
+        fr = fr.union(bx(-CLIP_RELIEF - 0.6, lip0 + 2.3, y0, y1, zb1, zb1 + CLIP_T))
+        xa, xb = X(lip0, lip0 + 0.8); xc = X(lip0 + 2.3, 0)[0]
+        pts = [(xa, zb1), (xa, zb1 - CLIP_D), (xb, zb1 - CLIP_D), (xc, zb1)]     # face plate cote carte, rampe d'entree
+        fr = fr.union(cq.Workplane("XZ").polyline(pts).close().extrude(-(y1 - y0)).translate((0, y0, 0)))
     return fr, rel
 
 
@@ -342,10 +359,10 @@ def pad(th, sx):
     # fente du film : de 0,3 mm sous le bas du film jusqu'en haut du patin
     a, b = x_pad + sx * g.pad_skin, x_pad + sx * (g.pad_skin + g.pad_gap)
     fw = g.film_w / 2 + 0.3
-    zb = pz - g.film_h / 2 - 0.3
+    zb = pz + Z_FILM_BAS - 0.3
     p_ = p_.cut(box(min(a, b), max(a, b), -fw, fw, zb, z1 + 1))
     # fente de la queue au dos, au bas du film, en face de la fente du doigt
-    zs = pz - g.film_h / 2 - 1.5
+    zs = pz + Z_QUEUE
     p_ = p_.cut(box(min(a, x_in), max(a, x_in) + 0.01 if sx > 0 else max(a, x_in), -6.5, 6.5, zs - 0.8, zb + 0.6))
     for dz in (-(g.pad_h / 2 - 2.5), g.pad_h / 2 - 2.5):
         p_ = p_.cut(cq.Workplane("YZ").workplane(offset=lo - 1).center(0, pz + dz).circle(1.2).extrude(hi - lo + 2))
@@ -357,15 +374,15 @@ def film(th, sx):
     pz = cpt[1] + H_PAR + 6.0 + g.pad_h / 2
     a = x_pad + sx * (g.pad_skin + 0.15)
     b = a + sx * g.film_t
-    return box(min(a, b), max(a, b), -g.film_w / 2, g.film_w / 2, pz - g.film_h / 2, pz + g.film_h / 2)
+    return box(min(a, b), max(a, b), -g.film_w / 2, g.film_w / 2, pz + Z_FILM_BAS, pz + Z_FILM_HAUT)
 
 
 def adapter_board(th, sx):
     cpt, x_pad, x_in = finger_frame(th, sx)
     x_out = cpt[0] + sx * 5.0
     pz = cpt[1] + H_PAR + 6.0 + g.pad_h / 2
-    xb0 = x_out if sx > 0 else x_out - CARTE_EP
-    return box(xb0, xb0 + CARTE_EP, -10, 10, pz - 6, pz + 6)
+    xb0 = x_out + CARTE_CALE if sx > 0 else x_out - CARTE_CALE - CARTE_EP
+    return box(xb0, xb0 + CARTE_EP, -6, 6, pz + Z_CARTE_BAS, pz + Z_CARTE_BAS + 20)
 
 
 def pins(th):
