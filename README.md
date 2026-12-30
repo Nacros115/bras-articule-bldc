@@ -812,10 +812,11 @@ Le 2804 tourne une tige M4 verticale. L'écrou du chariot fait monter ou descend
 
 1. **Glissez le film dans la fente du patin** par le haut, face sensible vers la face avant du patin et queue en premier. Il n'est pas collé : laissez le film protecteur de l'adhésif. Il reste 1 mm de TPU devant le film.
 2. Arrivée en bas, faites ressortir la queue par la fente au dos du patin.
-3. Présentez le patin sur le doigt et passez la queue par la fente du doigt vers le dos. Vissez le patin avec 2 vis M2×8, juste au contact : la vis du haut ferme l'entrée de la fente, le film ne peut plus sortir.
-4. Logez la carte adaptatrice dans le cadre au dos du doigt (une goutte de colle chaude) et faites sortir le câble silicone par le haut du cadre.
+3. Présentez le patin sur le doigt et passez la queue par la fente du doigt vers le dos. Vissez le patin avec 2 vis M2×8 par la face avant, taraudées dans le doigt, juste au contact (le TPU s'écrase sinon) : la vis du haut ferme l'entrée de la fente, le film ne peut plus sortir.
+4. La queue remonte le long du dos du doigt : branchez-la par le bas dans le connecteur de la carte adaptatrice (virages arrondis, pas de pli à angle vif).
+5. Carte debout, puce et connecteur tournés vers le doigt : engagez le bas sous les 2 lèvres du cadre, poussez le haut jusqu'au clic des 2 clips. Le câble sort par l'encoche en haut du cadre.
 
-**Cotes du film à vérifier :** DFRobot ne donne que la zone sensible (20 × 10 mm) et la carte adaptatrice (20 × 12 mm). La poche est prévue pour un film de 14 × 24 mm et 0,5 mm d'épaisseur : mesurez le vôtre et corrigez `film_w` / `film_h` / `film_t` dans `params.py` si besoin. Si le film flotte dans la fente, réduisez `pad_gap` (0,8 mm) ; s'il force, augmentez-le.
+**Cotes du film :** celles de DFRobot (50 mm de long, partie large 12 mm, carte 20 × 12). Trajet de la nappe dans le doigt : 42,2 mm, il reste ~4 mm pour le connecteur et ~4 mm de mou. Si le film flotte dans la fente, réduisez `pad_gap` (0,8 mm) dans `params.py` ; s'il force, augmentez-le. Épaisseur de carte prévue 1,6 mm (`CARTE_EP` dans `cad/gripper.py`).
 
 ![Plaque, support encodeur, socle, moteur, adaptateur et tige](docs/img/d02_socle_moteur.webp)
 
