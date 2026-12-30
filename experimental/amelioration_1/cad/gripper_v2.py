@@ -177,8 +177,7 @@ def finger_A(s):
            .extrude(11.5).rotate((0, 0, 0), (1, 0, 0), 90).translate((0, -0.4, zt)))
     f = f.union(tip)
     pz = Z_PAD0 + g.pad_h / 2
-    for dz in (-(g.pad_h / 2 - 2.5), g.pad_h / 2 - 2.5):     # 2 x M2x8 du patin
-        f = f.cut(cq.Workplane("YZ").workplane(offset=xi - 6.0).center(0, pz + dz).circle(0.8).extrude(7))
+    f = f.cut(g1.trous_inserts_patin(xi, -1, pz))                 # 2 inserts M2 pour les vis du patin
     zs = pz + g1.Z_QUEUE
     f = f.cut(box(xo - 30, xi + 1, -6.5, 6.5, zs - 0.8, zs + 0.8))                 # queue du film
     fr, rel = g1.cadre_carte(xo, -1, pz, y_plateau=-11.9)                         # carte adaptatrice tenue par 4 clips

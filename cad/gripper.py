@@ -282,13 +282,29 @@ def finger(th, sx):
     f = f.union(tip)
     yc, pz = 0.0, z_pad0 + g.pad_h / 2
     # trous des 2 vis M2 du patin + fente de la queue du film
-    for dz in (-(g.pad_h / 2 - 2.5), g.pad_h / 2 - 2.5):
-        f = f.cut(cq.Workplane("YZ").workplane(offset=lo - 1).center(yc, pz + dz).circle(0.8).extrude(hi - lo + 2))
+    f = f.cut(trous_inserts_patin(x_in, sx, pz))     # le doigt est du cote +sx de x_in
     zs = pz + Z_QUEUE
     f = f.cut(box(lo - 1, hi + 1, -6.5, 6.5, zs - 0.8, zs + 0.8))
     # cadre de la carte adaptatrice au dos du doigt, carte tenue par 4 clips
     fr, rel = cadre_carte(x_out, sx, pz, y_plateau=-11.0)
     return f.cut(rel).union(fr)
+
+
+# Vis du patin : 2 x M2x8 dans des inserts M2 (3 x O3,2) poses a chaud dans le doigt, cote patin.
+Z_VIS_PATIN = (-15.5, 15.0)          # par rapport a pz ; celle du haut ferme l'entree de la fente du film
+INS_M2_D, INS_M2_L = 3.1, 4.0        # trou de l'insert (insert M2 x 3 mm, O ext 3,2) ; 1 mm de rab au fond
+
+
+def trous_inserts_patin(x_face, dirn, pz):
+    """Trous des inserts M2 du patin. x_face = face du doigt contre le patin, dirn = +1 / -1 : sens qui entre dans le
+    doigt. O3,1 sur 4 mm pour l'insert (pose a chaud par la face du patin), puis O1,8 sur 2 mm pour le bout de la vis."""
+    out = None
+    for dz in Z_VIS_PATIN:
+        for d, L in ((INS_M2_D, INS_M2_L), (1.8, INS_M2_L + 2.0)):
+            x0, x1 = sorted((x_face - dirn * 0.5, x_face + dirn * L))
+            c = cq.Workplane("YZ").workplane(offset=x0).center(0, pz + dz).circle(d / 2).extrude(x1 - x0)
+            out = c if out is None else out.union(c)
+    return out
 
 
 # Trajet de la nappe (cotes par rapport au centre du patin pz) : tete du film debout dans la fente du patin, zone sensible
@@ -364,7 +380,7 @@ def pad(th, sx):
     # fente de la queue au dos, au bas du film, en face de la fente du doigt
     zs = pz + Z_QUEUE
     p_ = p_.cut(box(min(a, x_in), max(a, x_in) + 0.01 if sx > 0 else max(a, x_in), -6.5, 6.5, zs - 0.8, zb + 0.6))
-    for dz in (-(g.pad_h / 2 - 2.5), g.pad_h / 2 - 2.5):
+    for dz in Z_VIS_PATIN:
         p_ = p_.cut(cq.Workplane("YZ").workplane(offset=lo - 1).center(0, pz + dz).circle(1.2).extrude(hi - lo + 2))
     return p_
 

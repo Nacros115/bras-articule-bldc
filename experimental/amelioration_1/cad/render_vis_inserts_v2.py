@@ -195,15 +195,18 @@ for sgn in (1, -1):
         x = -S + v.X_TOW[0] + dx
         it.append((f"v_d{sgn}{dx}", vis(sgn * x, sgn * yc, ZF + 5.0, 12), "rouge", D + 22))
     pz = v.Z_PAD0 + v.g.pad_h / 2
-    for dz in (-(v.g.pad_h / 2 - 2.5), v.g.pad_h / 2 - 2.5):
-        it.append((f"v_m{sgn}{dz}", vis(sgn * (-S + 12), 0, pz + dz, 8, ax=(-sgn, 0, 0), d=2.0), "rouge", D))
+    for dz in g1.Z_VIS_PATIN:
+        it.append((f"v_m{sgn}{dz}", vis(sgn * (-S + 12), 0, pz + dz, 8, ax=(-sgn, 0, 0), d=2.0), "bleu", D))
+        xa, xb = sorted((sgn * (-S - v.g.pad_t), sgn * (-S - v.g.pad_t - 3.0)))
+        it.append((f"i_m{sgn}{dz}", cq.Workplane("YZ").workplane(offset=xa).center(0, pz + dz).circle(1.6).extrude(xb - xa)
+                   .cut(cq.Workplane("YZ").workplane(offset=xa - 1).center(0, pz + dz).circle(1.0).extrude(xb - xa + 2)), "insert", D))
 x0 = -S + v.X_TOW[0] + 3.5
 fl = [((x0, yc, ZF + 5 + D + 14), (x0, yc, ZF + 5 + D + 1)), ((S - 12 + 10 + 2, 0, v.Z_PAD0 + 2.5 + D), (S - 12 + 2, 0, v.Z_PAD0 + 2.5 + D))]
 lb = [("2x M3x12 par doigt\ntaraudées dans la tour\nde la crémaillère", (-44, 40, ZF + D + 40), "rouge"),
-      ("2x M2x8 par patin\n(comme la v1)", (40, -10, v.Z_PAD0 + D + 46), "rouge")]
+      ("2x M2x8 par patin\ndans 2 inserts M2", (40, -10, v.Z_PAD0 + D + 46), "bleu")]
 vues.append(("4. Doigts et patins", rendu(it, fl, lb, "/tmp/v2_4.png", (0, 185)),
              "• Doigt sur la tour de la crémaillère : 2× M3×12 par le dessus du pied.\n"
-             "• Patins TPU : 2× M2×8 chacun, taraudées dans le doigt."))
+             "• Patins TPU : 2× M2×8 chacun, dans 2 inserts M2 posés à chaud côté patin."))
 
 fig = plt.figure(figsize=(24, 21), dpi=80)
 fig.suptitle("Pince v2 à crémaillères : où mettre les inserts et les vis", fontsize=22, fontweight="bold", y=0.985)

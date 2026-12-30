@@ -808,11 +808,11 @@ Le 2804 tourne une tige M4 verticale. L'écrou du chariot fait monter ou descend
 
 #### Étape 22 — Capteurs tactiles dans les doigts
 
-*Il faut :* `pince_patin_TPU_x2` · 4 × M2×8
+*Il faut :* `pince_patin_TPU_x2` · 4 × M2×8 · 4 inserts M2 (3 mm de long, Ø3,2)
 
 1. **Glissez le film dans la fente du patin** par le haut, face sensible vers la face avant du patin et queue en premier. Il n'est pas collé : laissez le film protecteur de l'adhésif. Il reste 1 mm de TPU devant le film.
 2. Arrivée en bas, faites ressortir la queue par la fente au dos du patin.
-3. Présentez le patin sur le doigt et passez la queue par la fente du doigt vers le dos. Vissez le patin avec 2 vis M2×8 par la face avant, taraudées dans le doigt, juste au contact (le TPU s'écrase sinon) : la vis du haut ferme l'entrée de la fente, le film ne peut plus sortir.
+3. Présentez le patin sur le doigt et passez la queue par la fente du doigt vers le dos. Posez d'abord à chaud les 2 inserts M2 dans chaque doigt, côté patin (trous Ø3,1), à fleur. Vissez le patin avec 2 vis M2×8 par la face avant, dans les inserts, juste au contact (le TPU s'écrase sinon) : la vis du haut ferme l'entrée de la fente, le film ne peut plus sortir.
 4. La queue remonte le long du dos du doigt : branchez-la par le bas dans le connecteur de la carte adaptatrice (virages arrondis, pas de pli à angle vif).
 5. Carte debout, puce et connecteur tournés vers le doigt : engagez le bas sous les 2 lèvres du cadre, poussez le haut jusqu'au clic des 2 clips. Le câble sort par l'encoche en haut du cadre.
 
