@@ -94,6 +94,16 @@ PWM libres pour 5 moteurs.
 - Réducteur 5:1 (pièces du poignet : `couronne_1etage_poignet`, `flasque_porte_sat_poignet`, `solaire_entree_poignet`,
   3 × `satellite_poignet`), puis un pignon et 2 crémaillères. Ouverture de 0 à 60 mm, environ 4 N par doigt (estimation).
 - **Réversible : sans courant, elle lâche l'objet.**
+- **Réducteur planétaire à chevrons** lui aussi (solaire, 3 satellites, couronne ; hélice 25°, pointe à mi-hauteur des
+  satellites). Pièces propres à la pince (le poignet du bras garde les siennes) : `pince_v2_solaire_chevron`,
+  `pince_v2_satellite_chevron_x3`, `pince_v2_couronne_chevron_bas` / `_haut`. Seule la flasque vient du poignet.
+  La couronne est coupée en deux à la pointe : chaque moitié n'a qu'une hélice et **se visse en tournant** sur les satellites.
+  Montage de la cage : flasque à plat, solaire au milieu, puis les 3 satellites (2 × 623ZZ chacun) amenés **de côté** jusqu'à
+  engrener (impossible par le dessus), vis M3×16 + rondelle par-dessous, rondelles sur les satellites, porte-satellites, serrer.
+  Couronne bas sur l'embase → descendre la cage sur l'hexagone en tournant le pignon → couronne haut en tournant jusqu'à ce
+  que ses 6 trous tombent en face de ceux du bas (sinon la ressortir et décaler d'une dent).
+- **Inserts** : [planche](img/pince_v2_inserts.png). Embase : 4 × M3 longueur 5 à 5,7, Ø ext. 4,5–4,6 (trous Ø4,0, par le dessus).
+  Doigts : 2 × M2 longueur 3, Ø ext. 3,2 chacun (trous Ø3,1, côté patin).
 - **Pignon et crémaillères à chevrons** (herringbone, hélice 25°) : se centrent tout seuls en hauteur, engrènent en douceur,
   s'impriment sans support. Les crémaillères se glissent **par les bouts du canal** (pas par le dessus).
 - **Nappe du capteur dans le doigt** (cotes de la photo DFRobot : film 50 mm, partie large 12 × ~29, queue ~6,7 mm ; trajet 42 mm, ~4 mm de mou) : la tête se glisse

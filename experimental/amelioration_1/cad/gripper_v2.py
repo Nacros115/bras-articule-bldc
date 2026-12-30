@@ -9,7 +9,7 @@ Repere : celui de gripper.py (z = 0 sur la bride de J5, x = sens d'ouverture). s
 La cremaillere B et le doigt B sont les pieces A tournees de 180 deg autour de z : memes fichiers, x2.
     python3 gripper_v2.py     -> controle des collisions + export STL / STEP
 """
-import math, os, sys
+import math, os, sys, functools
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, "..", "..", "..", "cad"))
 import cadquery as cq
@@ -88,8 +88,64 @@ def base():
     return b
 
 
+# ---- reducteur planetaire a chevrons (herringbone) -------------------------------------------------------------
+# Pointe des chevrons a mi-hauteur des satellites. Sens des helices : solaire +, satellites -, couronne - (une roue
+# exterieure qui engrene une autre exterieure a l'helice inverse ; avec une couronne, la meme).
+ZA_LOC = pw.gap + pw.plate_t + pw.boss_h + pw.face / 2     # hauteur de la pointe, repere du reducteur
+TB = math.tan(math.radians(BETA))
+
+
+def chevron(pts, z0, z1, za, k):
+    """Roue a chevrons. pts(a) = contour tourne de a (rad) ; k = rotation des dents (rad/mm) en s'eloignant de za."""
+    out = None
+    if z0 < za:
+        a = k * (za - z0)
+        out = cq.Workplane("XY").workplane(offset=z0).polyline(pts(a)).close().twistExtrude(za - z0, -math.degrees(a))
+    if z1 > za:
+        h = cq.Workplane("XY").workplane(offset=za).polyline(pts(0.0)).close().twistExtrude(z1 - za, math.degrees(k * (z1 - za)))
+        out = h if out is None else out.union(h)
+    return out
+
+
+@functools.lru_cache(None)
+def sun_chevron():
+    z_top = gb.stage_base(pw, 0) + pw.plate_t + pw.boss_h + pw.face - 0.3
+    k = TB / (pw.m * pw.zs / 2)
+    t = chevron(lambda a: gear_points(pw.zs, pw.m, alpha_deg=pw.alpha, backlash=pw.backlash, rot=a), -0.7, z_top, ZA_LOC, k)
+    bore = cq.Workplane("XY").workplane(offset=-2).polygon(6, (pw.hex_af + 0.2) / math.cos(math.pi / 6)).extrude(9.5)
+    return t.cut(bore).translate((0, 0, ZG))
+
+
+@functools.lru_cache(None)
+def planet_chevron():
+    """Satellite centre sur l'origine, z de 0 a face."""
+    k = -TB / (pw.m * pw.zp / 2)
+    pr = gb.planet_rot(pw)
+    g_ = chevron(lambda a: gear_points(pw.zp, pw.m, alpha_deg=pw.alpha, backlash=pw.backlash, rot=pr + a), 0, pw.face, pw.face / 2, k)
+    return g_.cut(cyl(pw.planet_bore, -1, pw.face + 2))
+
+
+@functools.lru_cache(None)
+def ring_halves():
+    """Couronne a chevrons coupee en deux a la pointe : chaque moitie a une seule helice et se visse (en tournant)
+    sur les satellites deja en place. Retour (bas, haut) en position."""
+    h = RING_H
+    k = -TB / (pw.m * pw.zr / 2)
+    rr = gb.ring_rot(pw)
+    cut = chevron(lambda a: gear_points(pw.zr, pw.m, alpha_deg=pw.alpha, ha=1.25, hf=1.0, backlash=-pw.backlash, rot=rr + a),
+                  -1, h + 1, ZA_LOC, k)
+    out = []
+    for z0, z1 in ((0.0, ZA_LOC), (ZA_LOC, h)):
+        b = cyl(pw.ring_od, z0, z1 - z0).cut(cut)
+        for x, y in polar(pw.bolt_circle / 2, pw.n_bolts):
+            b = b.cut(cyl(3.4, z0 - 1, z1 - z0 + 2, x, y))
+        out.append(b.translate((0, 0, ZG)))
+    return out
+
+
 def ring():
-    return gb.ring_housing(pw, 1).translate((0, 0, ZG))
+    b, h = ring_halves()
+    return b.union(h)
 
 
 def carrier(s=S_MIN):
@@ -198,15 +254,15 @@ def planets():
     a = gb.center_dist(pw); out = []
     z = ZG + pw.gap + pw.plate_t + pw.boss_h
     for i in range(3):
-        out.append(gb.planet(pw).translate((a, 0, z)).rotate((0, 0, 0), (0, 0, 1), 120 * i))
+        out.append(planet_chevron().translate((a, 0, z)).rotate((0, 0, 0), (0, 0, 1), 120 * i))
     return out
 
 
 def parts(s=10.0):
     R = [("pince_plaque", g1.plate(), "dimgray"), ("pince_socle", g1.socle(), "socle"), ("moteur_2804", g1.motor_dummy(), "black"),
          ("support_encodeur", g1.encoder_support_placed(), "steelblue"),
-         ("adaptateur", adapter(), "firebrick"), ("embase", base(), "embase"), ("couronne", ring(), "couronne"),
-         ("solaire", gb.sun_input(pw).translate((0, 0, ZG)), "gold"),
+         ("adaptateur", adapter(), "firebrick"), ("embase", base(), "embase"), ("couronne_bas", ring_halves()[0], "couronne"),
+         ("couronne_haut", ring_halves()[1], "couronne"), ("solaire", sun_chevron(), "gold"),
          ("flasque", gb.lower_plate(pw).translate((0, 0, ZG + pw.gap)), "steelblue"),
          ("porte_sat_pignon", carrier(s), "orange"), ("corps", body(), "corps"), ("couvercle", lid(), "lid"),
          ("roulement_623", cyl(10.0, ZL + 1.5, 4.0).cut(cyl(3.0, ZL, 9)), "lightgray"),
@@ -233,6 +289,10 @@ PIECES = {   # nom -> (piece posee pour l'impression, quantite)
     "pince_v2_corps": lambda: body(),
     "pince_v2_couvercle": lambda: lid(),
     "pince_v2_cremaillere_x2": lambda: rack_A(S_MIN),
+    "pince_v2_solaire_chevron": lambda: sun_chevron(),
+    "pince_v2_satellite_chevron_x3": lambda: planet_chevron(),
+    "pince_v2_couronne_chevron_bas": lambda: ring_halves()[0],
+    "pince_v2_couronne_chevron_haut": lambda: ring_halves()[1],
     "pince_v2_doigt_x2": lambda: finger_A(S_MIN).rotate((0, 0, 0), (1, 0, 0), 90),   # couche sur le cote plat (y = -11,9)
 }
 

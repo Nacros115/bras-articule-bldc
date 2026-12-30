@@ -24,7 +24,7 @@ C = dict(plaque=(.35, .35, .38), socle=(.30, .58, .48), moteur=(.12, .12, .13), 
          patin=(.12, .12, .13), roul=(.7, .7, .72),
          insert=(.85, .62, .2), bleu=(.1, .35, .95), rouge=(.9, .08, .08), metal=(.25, .25, .27))
 NOM = {"pince_plaque": "plaque", "pince_socle": "socle", "moteur_2804": "moteur", "support_encodeur": "enc", "adaptateur": "adapt",
-       "embase": "embase", "couronne": "couronne", "solaire": "solaire", "flasque": "flasque", "porte_sat_pignon": "porte",
+       "embase": "embase", "couronne": "couronne", "couronne_bas": "couronne", "couronne_haut": "couronne", "solaire": "solaire", "flasque": "flasque", "porte_sat_pignon": "porte",
        "corps": "corps", "couvercle": "couv", "roulement_623": "roul", "vis_623": "rouge"}
 S = 10.0
 P = {}
@@ -151,7 +151,7 @@ vues.append(("1. Inserts de l'embase, puis embase → socle", rendu(it, fl, lb, 
 
 # 2 : adaptateur moteur + cage des satellites
 A, F = 24.0, -16.0
-it = pieces(BAS) + pieces(["adaptateur"], A) + pieces(["flasque"], A + F) + pieces(["satellite_0", "satellite_1", "satellite_2"], A) + \
+it = pieces(BAS) + pieces(["adaptateur"], A) + pieces(["flasque"], A + F) + pieces(["solaire"], A) + pieces(["satellite_0", "satellite_1", "satellite_2"], A) + \
      pieces(["porte_sat_pignon"], A + 18)
 z0 = g1.Z_ROTOR + 0.5
 it += [(f"v_a{i}", vis(x, y, z0 + 3.0, 5, d=2.5), "metal", A + 14) for i, (x, y) in enumerate(ROT)]
@@ -165,14 +165,15 @@ fl = [((ROT[0][0], ROT[0][1], z0 + 3 + A + 8), (ROT[0][0], ROT[0][1], z0 + 3 + A
 lb = [("4x M2,5x5 dans le rotor\n(vis du moteur)", (34, -30, z0 + A + 20), "metal"),
       ("3x M3x16 tête bombée + rondelle\nvissées dans le porte-satellites", (-58, 10, zf + A + F - 30), "rouge"),
       ("porte-satellites + pignon", (36, 30, 96 + A), "porte"),
+      ("solaire à chevrons\n(sur l'hexagone de l'adaptateur)", (-46, -24, ZG + A + 14), "solaire"),
       ("3 rondelles M3 sur les satellites", (40, -20, zr + A + 16), "metal")]
 vues.append(("2. Adaptateur sur le 2804, cage des satellites", rendu(it, fl, lb, "/tmp/v2_2.png", (0, 150)),
-             "• Adaptateur : 4× M2,5×5 dans le rotor du 2804.\n"
+             "• Adaptateur : 4× M2,5×5 dans le rotor du 2804. Le solaire s'enfile sur son hexagone.\n"
              "• Satellites (2× 623ZZ chacun) entre flasque et porte-satellites :\n  3× M3×16 tête bombée + rondelle M3 par-dessous, taraudées dans le plastique.\n• 1 rondelle M3 (Ø7 × 0,5) sur chaque satellite, sous le porte-satellites."))
 
 # 3 : tirants + vis du pignon
 T = 34.0
-it = pieces(BAS + ["adaptateur", "embase", "couronne", "solaire", "flasque", "satellite_0", "satellite_1", "satellite_2",
+it = pieces(BAS + ["adaptateur", "embase", "couronne_bas", "couronne_haut", "solaire", "flasque", "satellite_0", "satellite_1", "satellite_2",
                    "porte_sat_pignon", "corps", "cremaillere_A", "cremaillere_B", "couvercle", "roulement_623"])
 it += [(f"ins_e{i}", insert(x, y, ZG - 5.0), "insert", 0) for i, (x, y) in enumerate(v.TIES)]
 it += [(f"v_t{i}", vis(x, y, ZL + v.LID - 0.35, 40, tete="bombee"), "bleu", T) for i, (x, y) in enumerate(v.TIES)]
@@ -186,7 +187,7 @@ vues.append(("3. Tirants et vis du pignon", rendu(it, fl, lb, "/tmp/v2_3.png", (
 
 # 4 : doigts + patins
 D = 26.0
-it = pieces(BAS + ["adaptateur", "embase", "couronne", "corps", "cremaillere_A", "cremaillere_B", "couvercle", "roulement_623", "vis_623"])
+it = pieces(BAS + ["adaptateur", "embase", "couronne_bas", "couronne_haut", "corps", "cremaillere_A", "cremaillere_B", "couvercle", "roulement_623", "vis_623"])
 it += pieces(["doigt_A", "doigt_B"], D) + pieces(["patin_A", "patin_B"], D)
 it += [(f"t{i}", vis(x, y, ZL + v.LID - 0.35, 40, tete="bombee"), "bleu", 0) for i, (x, y) in enumerate(v.TIES)]
 yc = (v.Y_IN + 0.9 + v.Y_OUT) / 2
