@@ -100,6 +100,7 @@ PWM libres pour 5 moteurs.
   La couronne est coupée en deux à la pointe : chaque moitié n'a qu'une hélice et **se visse en tournant** sur les satellites.
   Montage de la cage : flasque à plat, solaire au milieu, puis les 3 satellites (2 × 623ZZ chacun) amenés **de côté** jusqu'à
   engrener (impossible par le dessus), vis M3×16 + rondelle par-dessous, rondelles sur les satellites, porte-satellites, serrer.
+  Astuce : chaque entrée ne demande qu'environ 6° de rotation (moins d'une dent) en poussant.
   Couronne bas sur l'embase → descendre la cage sur l'hexagone en tournant le pignon → couronne haut en tournant jusqu'à ce
   que ses 6 trous tombent en face de ceux du bas (sinon la ressortir et décaler d'une dent).
 - **Montage du réducteur** (couronne en 2 moitiés, cage des satellites) : [4 étapes](img/pince_v2_montage_reducteur.png).
