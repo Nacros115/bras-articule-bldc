@@ -17,6 +17,7 @@ l'appli de pilotage, les programmes de test et le dépannage.
 | 3 × **AS5048A** | capteurs d'angle de la pince, de J4 et de J5 (boucle fermée), lus par leur sortie PWM |
 | 2 × **DFRobot SEN0705** | capteurs tactiles 4 × 8, un par doigt de la pince |
 | Alimentation **12 V, 10 à 20 A** (conseillé : alimentation de serveur + [carte d'adaptation](https://fr.aliexpress.com/item/1005006882827967.html)) | moteurs ; la FPB, elle, s'alimente par la micro-USB. Mettre un fusible sur le 12 V |
+| **Isolateur USB** (recommandé) | entre le PC et la FPB, protège le port USB du PC pendant le montage et les essais |
 
 Plaque électronique : `cad/out/stl/support_electronique_plaque_FPB_3xMini.stl` (FPB + 3 Mini).
 

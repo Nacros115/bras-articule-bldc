@@ -75,7 +75,7 @@ DFRobot SEN0705.
 - [Tutoriel de montage](#tutoriel-de-montage)
 - [Premiers essais sur le vrai bras (29/12)](#premiers-essais-sur-le-vrai-bras-2912)
 - [FlyCat 5010, ESC PULPY G40A et banc de test boucle fermée](#flycat-5010-esc-pulpy-g40a-et-banc-de-test-boucle-fermée)
-- [Alimentation conseillée](#alimentation-conseillée)
+- [Alimentation conseillée](#alimentation-conseillée) · [Protéger le port USB du PC](#protéger-le-port-usb-du-pc)
 - [Améliorations prévues](#améliorations-prévues) · expérimentales : [1](experimental/amelioration_1/README.md) · [2, habillage](experimental/amelioration_2_habillage/README.md) · [3, cartes moteur](experimental/amelioration_3_cartes_moteur/README.md)
 - [Ce qui est vérifié, ce qui ne l'est pas](#ce-qui-est-vérifié-ce-qui-ne-lest-pas)
 
@@ -192,6 +192,7 @@ Les prix et les stocks changent, ils ne sont pas indiqués.
 | Barrette de broches 2,54 mm | À souder sur J3-9 et J3-10 | 1 | FPB-RA6T3 | [Amazon](https://www.amazon.fr/s?k=barrette+broches+2%2C54+mm) · [AliExpress](https://fr.aliexpress.com/w/wholesale-2.54mm-pin-header.html) |
 | Gaine thermorétractable | Assortiment | 1 | Soudures | [Amazon](https://www.amazon.fr/s?k=gaine+thermor%C3%A9tractable+assortiment) · [AliExpress](https://fr.aliexpress.com/w/wholesale-heat-shrink-tube-kit.html) |
 | Câble micro-USB (données) | USB-A vers micro-USB | 1 | FPB vers PC | [Amazon](https://www.amazon.fr/s?k=c%C3%A2ble+micro+USB+donn%C3%A9es) · [AliExpress](https://fr.aliexpress.com/w/wholesale-micro-usb-data-cable.html) |
+| Isolateur USB | USB-A, avec assez de courant en 5 V pour la FPB | 1 | Entre le PC et la FPB | [Amazon](https://www.amazon.fr/s?k=isolateur+USB) · [AliExpress](https://fr.aliexpress.com/w/wholesale-usb-isolator.html) |
 
 **Roulements**
 
@@ -1011,7 +1012,14 @@ Guide généré à partir de la CAO paramétrique (`cad/build.py`). Les cotes de
 
 ![Essai du bras en boucle ouverte](docs/img/essai_bras_boucle_ouverte.gif)
 
+**Nouveau (30/12) : la pince tient un étui par sa dragonne et le bras le porte, sans aide de la main.**
+
+| La pince se referme | Le bras porte l'étui | Le bras bouge avec l'étui |
+|---|---|---|
+| ![](docs/img/pince_se_ferme.gif) | ![](docs/img/bras_porte_etui.gif) | ![](docs/img/bras_leve_etui.gif) |
+
 Vidéos (coupées aux moments utiles, sans le son) :
+- [`demo_pince_porte_etui.mp4`](docs/videos/demo_pince_porte_etui.mp4) : la pince et le bras avec l'étui, 34 secondes ;
 - [`essai_bras_complet_boucle_ouverte.mp4`](docs/videos/essai_bras_complet_boucle_ouverte.mp4) : le bras complet commandé depuis l'appli, puis vu de près ;
 - [`essai_actionneur_reducteur.mp4`](docs/videos/essai_actionneur_reducteur.mp4) : un actionneur avec son réducteur planétaire, tenu à la main pour sentir le couple ;
 - [`mise_sous_tension_electronique.mp4`](docs/videos/mise_sous_tension_electronique.mp4) : mise sous tension de la plaque électronique (FPB-RA6T3, shield CNC, 3 SimpleFOC Mini).
@@ -1087,6 +1095,12 @@ Vérifiez que le connecteur de la carte correspond à votre alimentation avant d
 
 > ⚠️ Une alimentation de serveur peut débiter bien plus que ce que les fils du bras supportent. Mettez un **fusible** sur la sortie
 > 12 V, adapté à la section des fils. Pour les premiers essais, utilisez plutôt une alimentation de labo limitée en courant.
+
+## Protéger le port USB du PC
+
+**Un isolateur USB est recommandé** entre le PC et la carte FPB pendant le montage et les essais. Le GND du 12 V est relié à celui
+de la FPB, donc à celui du PC : une erreur de câblage ou un court-circuit peut abîmer le port USB, voire le PC. L'isolateur coupe ce lien.
+Prenez un modèle qui fournit assez de courant en 5 V, car la FPB s'alimente par ce câble.
 
 ## Améliorations prévues
 

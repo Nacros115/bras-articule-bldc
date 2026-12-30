@@ -35,6 +35,7 @@ B = [
 ("Câblage", "Barrette de broches 2,54 mm", "À souder sur J3-9 et J3-10", 1, 1, "FPB-RA6T3", A("barrette broches 2,54 mm"), E("2.54mm pin header"), N, "2 broches utilisées"),
 ("Câblage", "Gaine thermorétractable", "Assortiment", 1, 1, "Soudures", A("gaine thermorétractable assortiment"), E("heat shrink tube kit"), N, "Quantité en lots"),
 ("Câblage", "Câble micro-USB (données)", "USB-A vers micro-USB", 1, 1, "FPB vers PC", A("câble micro USB données"), E("micro usb data cable"), N, "Pas un câble de charge seule"),
+("Câblage", "Isolateur USB", "USB-A, avec assez de courant en 5 V pour la FPB", 1, 1, "Entre le PC et la FPB", A("isolateur USB"), E("usb isolator"), N, "Recommandé : protège le port USB du PC pendant le montage et les essais"),
 ("Roulements", "Roulement 623ZZ", "3 × 10 × 4", 48, 53, "2 par satellite (24 satellites)", A("roulement 623ZZ 3x10x4"), E("623zz bearing"), N, "5 de rechange"),
 ("Roulements", "Roulement 6806-2RS", "30 × 42 × 7", 3, 4, "Sortie J1, J2, J3", F("https://www.amazon.fr/BAFAFA-roulements-6806-2RS-%C3%A9tanch%C3%A9it%C3%A9-inf%C3%A9rieur/dp/B0D92RF9CL"), E("6806 2rs bearing"), N, "Lot de 4"),
 ("Roulements", "Roulement 6805-2RS", "25 × 37 × 7", 2, 2, "Sortie J4, J5", F("https://www.amazon.fr/6806-2RS-Bearings-RUAJOGYNVM-6805-2RS-25x37x7mm/dp/B0DN9G2ML4"), E("6805 2rs bearing"), N, "Lot de 2 : choisir la taille 6805-2RS sur la fiche"),
