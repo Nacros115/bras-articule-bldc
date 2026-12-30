@@ -96,7 +96,7 @@ PWM libres pour 5 moteurs.
 - **Réversible : sans courant, elle lâche l'objet.**
 - **Pignon et crémaillères à chevrons** (herringbone, hélice 25°) : se centrent tout seuls en hauteur, engrènent en douceur,
   s'impriment sans support. Les crémaillères se glissent **par les bouts du canal** (pas par le dessus).
-- **Nappe du capteur dans le doigt** (cotes réelles du SEN0705 : film 50 mm, tête 24,5 × 12, queue ~5,5 mm) : la tête se glisse
+- **Nappe du capteur dans le doigt** (cotes de la photo DFRobot : film 50 mm, partie large 12 × ~29, queue ~6,7 mm ; trajet 42 mm, ~4 mm de mou) : la tête se glisse
   par le haut du patin, la queue traverse patin + doigt par une fente sous la tête, remonte le dos du doigt et entre **par le bas**
   dans le connecteur ([coupe](img/pince_v2_trajet_nappe.png)). ~3 mm de mou prévus.
 - **Carte clipsée debout** au dos du doigt, puce et connecteur tournés vers le doigt : 2 lèvres en bas, 2 clips en haut, ni vis

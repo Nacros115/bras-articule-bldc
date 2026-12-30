@@ -195,9 +195,11 @@ class G:
     rack_len: float = 36.0
     m: float = 1.0            # module pignon / cremailleres
     pinion_z: int = 12
-    # capteur DFRobot SEN0705 (4x8), cotes du fabricant : film 50 mm de long ; tete 12 x 24,5 (zone sensible 20 x 10 a
-    # 1,5 mm du bout), puis un col qui se retrecit et une queue d'environ 5,5 mm (languette ~7 mm) qui entre dans le
-    # connecteur FPC de la carte 20 x 12. Tete debout dans le patin, queue vers le bas.
+    # capteur DFRobot SEN0705 (4x8), cotes mesurees sur la photo du fabricant (echelle : 50 mm de long) : partie large
+    # 12 mm sur ~29 mm (zone sensible 20 x 10 de 1,7 a 21,7 mm du bout), col de ~3,5 mm, puis queue de ~6,7 mm de large
+    # dont les ~4 derniers mm (contacts) entrent dans le connecteur FPC de la carte 20 x 12.
+    # Trajet dans le doigt : 25,5 (fente du patin) + 9,1 (traversee) + 6 (remontee) + 1,6 = 42,2 mm -> 7,8 mm pour
+    # l'insertion (~4) et ~4 mm de mou. La partie large passe encore les fentes (13 mm) : le pli se fait dedans.
     film_w: float = 12.0      # suivant y
     film_h: float = 24.5      # tete suivant z
     film_t: float = 0.5
