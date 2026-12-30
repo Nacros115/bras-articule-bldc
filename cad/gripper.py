@@ -286,15 +286,46 @@ def finger(th, sx):
         f = f.cut(cq.Workplane("YZ").workplane(offset=lo - 1).center(yc, pz + dz).circle(0.8).extrude(hi - lo + 2))
     zs = pz - g.film_h / 2 - 1.5
     f = f.cut(box(lo - 1, hi + 1, -6.5, 6.5, zs - 0.8, zs + 0.8))
-    # cadre de la carte adaptatrice au dos du doigt
-    xb0 = hi if sx > 0 else lo - 5.0
+    # cadre de la carte adaptatrice au dos du doigt, carte tenue par 4 clips
+    fr, rel = cadre_carte(x_out, sx, pz)
+    return f.cut(rel).union(fr)
+
+
+CARTE_EP = 1.6     # epaisseur de la carte adaptatrice du SEN0705 (A MESURER : changer ici si besoin)
+CLIP_T, CLIP_D, CLIP_RELIEF = 0.9, 0.45, 4.0     # bras du clip : epaisseur, accroche, longueur noyee dans le doigt
+
+
+def cadre_carte(x_dos, sens, pz, prof=5.0):
+    """Cadre de la carte adaptatrice au dos du doigt, avec 4 clips (2 en haut, 2 en bas, symetriques en y).
+    x_dos = face arriere du doigt, sens = +1 / -1 vers l'exterieur. La carte s'appuie sur le dos du doigt et
+    s'enfonce d'un coup : les clips (flexion suivant z, dans le plan des couches) s'ecartent puis se referment
+    sur sa face exterieure. Les bras des clips prennent racine 4 mm a l'interieur du doigt (fentes de degagement)
+    pour rester souples : deformation ~2 % en PETG a l'emboitement.
+    Retour : (cadre a ajouter, degagements a retirer du doigt avant l'ajout)."""
+    X = lambda a, b: (x_dos + sens * a, x_dos + sens * b)
+    bx = lambda a, b, y0, y1, z0, z1: box(min(X(a, b)), max(X(a, b)), y0, y1, z0, z1)
+    w2 = g.adapter_w / 2
     zb0, zb1 = pz - g.adapter_h / 2, pz + g.adapter_h / 2
-    fr = box(xb0, xb0 + 5.0, -g.adapter_w / 2 - 1.6, g.adapter_w / 2 + 1.6, zb0 - 1.6, zb1 + 1.6)
-    fr = fr.cut(box(xb0 - 1, xb0 + 6, -g.adapter_w / 2, g.adapter_w / 2, zb0, zb1))
-    fr = fr.cut(box(xb0 - 1, xb0 + 6, -6.5, 6.5, zb0 - 3, zb0 + 1))
-    fr = fr.cut(box(xb0 - 1, xb0 + 6, -4, 4, zb1 - 1, zb1 + 3))      # sortie du cable (centree : doigts A et B identiques)
-    f = f.union(fr)
-    return f
+    fr = bx(0, prof, -w2 - 1.6, w2 + 1.6, zb0 - 1.6, zb1 + 1.6).cut(bx(-1, prof + 1, -w2, w2, zb0, zb1))
+    fr = fr.cut(bx(-1, prof + 1, -6.5, 6.5, zb0 - 3, zb0 + 1))      # passage de la queue du film
+    fr = fr.cut(bx(-1, prof + 1, -4, 4, zb1 - 1, zb1 + 3))          # sortie du cable (centree : doigts A et B identiques)
+    lip0 = CARTE_EP + 0.15
+    rel = None
+    for zw, sz, ya, yb in ((zb0, 1, 7.0, w2 - 0.5), (zb1, -1, 6.5, w2 - 0.5)):     # sz : vers l'interieur du cadre
+        for sy in (1, -1):
+            y0, y1 = sorted((sy * ya, sy * yb))
+            zout = (zw - sz * 1.6, zw)
+            fr = fr.cut(bx(-1, prof + 1, y0 - 0.5, y1 + 0.5, min(zout), max(zout)))          # le bras remplace la paroi
+            r = bx(-CLIP_RELIEF, 0.01, y0 - 0.5, y1 + 0.5, min(zw - sz * (CLIP_T + 0.6), zw + sz * 0.6),
+                   max(zw - sz * (CLIP_T + 0.6), zw + sz * 0.6))
+            rel = r if rel is None else rel.union(r)
+            arm = bx(-CLIP_RELIEF - 0.6, lip0 + 2.3, y0, y1, min(zw, zw - sz * CLIP_T), max(zw, zw - sz * CLIP_T))
+            # accroche : face plate cote carte, rampe d'entree vers l'exterieur
+            xa, xb, xc = X(lip0, lip0 + 0.8)[0], X(lip0, lip0 + 0.8)[1], X(lip0 + 2.3, 0)[0]
+            pts = [(xa, zw), (xa, zw + sz * CLIP_D), (xb, zw + sz * CLIP_D), (xc, zw)]
+            lip = cq.Workplane("XZ").polyline(pts).close().extrude(-(y1 - y0)).translate((0, y0, 0))
+            fr = fr.union(arm).union(lip)
+    return fr, rel
 
 
 def pad(th, sx):
@@ -333,8 +364,8 @@ def adapter_board(th, sx):
     cpt, x_pad, x_in = finger_frame(th, sx)
     x_out = cpt[0] + sx * 5.0
     pz = cpt[1] + H_PAR + 6.0 + g.pad_h / 2
-    xb0 = x_out + 0.3 if sx > 0 else x_out - 1.9
-    return box(xb0, xb0 + 1.6, -10, 10, pz - 6, pz + 6)
+    xb0 = x_out if sx > 0 else x_out - CARTE_EP
+    return box(xb0, xb0 + CARTE_EP, -10, 10, pz - 6, pz + 6)
 
 
 def pins(th):

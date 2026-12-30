@@ -94,9 +94,15 @@ PWM libres pour 5 moteurs.
 - Réducteur 5:1 (pièces du poignet : `couronne_1etage_poignet`, `flasque_porte_sat_poignet`, `solaire_entree_poignet`,
   3 × `satellite_poignet`), puis un pignon et 2 crémaillères. Ouverture de 0 à 60 mm, environ 4 N par doigt (estimation).
 - **Réversible : sans courant, elle lâche l'objet.**
-- Quincaillerie : 7 × 623ZZ, 4 inserts M3, 4 × M3×45, 3 × M3×16 fraisées, 1 × M3×16 CHC, 4 × M3×12, 4 × M3×10 fraisées.
-- Poser les deux crémaillères en même temps, doigts fermés et symétriques, puis le couvercle ([vue éclatée](img/pince_v2_eclate.png)).
-- Où vont les inserts et les vis : [planche](img/pince_v2_vis_inserts.png). Seule l'embase reçoit des inserts (4 × M3, pour les tirants) ;
+- **Pignon et crémaillères à chevrons** (herringbone, hélice 25°) : se centrent tout seuls en hauteur, engrènent en douceur,
+  s'impriment sans support. Les crémaillères se glissent **par les bouts du canal** (pas par le dessus).
+- **Carte du capteur clipsée** au dos de chaque doigt (4 clips, ni vis ni colle) : [gros plan](img/pince_v2_clips_carte.png).
+  Même cadre sur le doigt de la pince v1 (`cad/out/stl/pince_doigt_x2.stl`). Épaisseur de carte prévue 1,6 mm (`CARTE_EP`, à mesurer).
+- Compacte : embase de 6 mm, toutes les têtes noyées (−2 mm de hauteur).
+- Quincaillerie : 7 × 623ZZ, 4 inserts M3, 6 rondelles M3 (Ø7 × 0,5) ; **tête bombée** : 4 × M3×40 (tirants), 3 × M3×16 (satellites),
+  4 × M3×8 (embase) ; **CHC** : 1 × M3×16 (pignon), 4 × M3×12 (doigts) ; 4 × M2×8 (patins, comme la v1).
+- Glisser les crémaillères par les deux bouts du canal (A à gauche, B à droite), pousser jusqu'à doigts fermés et symétriques, puis le couvercle ([vue éclatée](img/pince_v2_eclate.png)).
+- Où vont les inserts et les vis : [planche](img/pince_v2_vis_inserts.png). Aucune pièce n'a besoin de support (doigts couchés sur le côté plat, le reste tel qu'exporté). Seule l'embase reçoit des inserts (4 × M3, pour les tirants) ;
   les vis des satellites, du pignon, des doigts et des patins sont taraudées directement dans le plastique.
 
 ## 4. Firmware

@@ -29,7 +29,7 @@ NOM = {"pince_plaque": "plaque", "pince_socle": "socle", "moteur_2804": "moteur"
 S = 10.0
 P = {}
 for n, s, c in v.parts(S):
-    if n.startswith("tirant"): continue
+    if n.startswith(("tirant", "vis_sat", "rondelle")): continue
     k = NOM.get(n) or next(kk for kk in ("satellite", "cremaillere", "doigt", "patin") if n.startswith(kk))
     k = {"satellite": "sat", "cremaillere": "crem"}.get(k, k)
     P[n] = (s, k)
@@ -38,7 +38,10 @@ for n, s, c in v.parts(S):
 def vis(x, y, z, L, ax=(0, 0, -1), d=3.0, tete="chc"):
     """Vis : dessus de la tete en (x,y,z), tige dans la direction ax."""
     a = cq.Vector(*ax); o = cq.Vector(x, y, z)
-    if tete == "fraisee":
+    if tete == "bombee":           # ISO 7380 : O5,7 x 1,65
+        hd = cq.Workplane("XY").add(cq.Solid.makeCylinder(2.85, 1.65, o, a)).faces(">Z" if ax[2] < 0 else "<Z").fillet(1.0).val()
+        t = cq.Solid.makeCylinder(d / 2, L, o + a * 1.65, a)
+    elif tete == "fraisee":
         D = 2 * d; h = (D - d) / 2
         hd = cq.Solid.makeCone(D / 2, d / 2, h, o, a)
         t = cq.Solid.makeCylinder(d / 2, L, o, a)
@@ -136,15 +139,15 @@ E = 30.0
 it = pieces(BAS + ["adaptateur"]) + pieces(["embase"], E)
 it += [(f"ins_s{i}", insert(x, y, ZS - 5.0), "insert", 0) for i, (x, y) in enumerate(FORK)]
 it += [(f"ins_e{i}", insert(x, y, ZG - 5.0), "insert", E + 14) for i, (x, y) in enumerate(v.TIES)]
-it += [(f"v_e{i}", vis(x, y, ZG - 3.0, 10, tete="fraisee"), "bleu", E + 32) for i, (x, y) in enumerate(FORK)]
+it += [(f"v_e{i}", vis(x, y, ZG - 0.35, 8, tete="bombee"), "bleu", E + 32) for i, (x, y) in enumerate(FORK)]
 fl = [((x, y, ZG - 3 + E + 20), (x, y, ZG - 3 + E + 2)) for x, y in FORK[:2]] + \
      [((x, y, ZG + E + 8), (x, y, ZG + E + 1)) for x, y in v.TIES[:1]] + [((FORK[0][0], FORK[0][1], ZS + E - 3), (FORK[0][0], FORK[0][1], ZS + 2))]
 lb = [("4 inserts M3 à chaud\n(trous Ø4 de l'embase)", (-62, 0, ZG + E + 22), "insert"),
-      ("4x M3x10 fraisées", (30, 30, ZG + E + 46), "bleu"),
+      ("4x M3x8 tête bombée", (30, 30, ZG + E + 46), "bleu"),
       ("inserts du socle\n(déjà posés en v1)", (40, -26, ZS - 8), "insert")]
 vues.append(("1. Inserts de l'embase, puis embase → socle", rendu(it, fl, lb, "/tmp/v2_1.png", (0, 130)),
              "• Poser les 4 inserts M3 à chaud dans l'embase (côté dessus, à fleur).\n"
-             "• Visser l'embase sur le socle : 4× M3×10 fraisées dans les inserts de la v1."))
+             "• Visser l'embase sur le socle : 4× M3×8 tête bombée (têtes noyées)\n  dans les inserts de la v1."))
 
 # 2 : adaptateur moteur + cage des satellites
 A, F = 24.0, -16.0
@@ -153,35 +156,39 @@ it = pieces(BAS) + pieces(["adaptateur"], A) + pieces(["flasque"], A + F) + piec
 z0 = g1.Z_ROTOR + 0.5
 it += [(f"v_a{i}", vis(x, y, z0 + 3.0, 5, d=2.5), "metal", A + 14) for i, (x, y) in enumerate(ROT)]
 zf = ZG + pw.gap
-it += [(f"v_s{i}", vis(x, y, zf, 16, ax=(0, 0, 1), tete="fraisee"), "rouge", A + F - 18) for i, (x, y) in enumerate(SAT)]
+it += [(f"v_s{i}", vis(x, y, ZG + 0.1 - 1.65, 16, ax=(0, 0, 1), tete="bombee"), "rouge", A + F - 18) for i, (x, y) in enumerate(SAT)]
+it += [(f"r_s{i}", cyl(7.0, ZG + 0.1, 0.5, x, y).cut(cyl(3.2, ZG - 1, 3, x, y)), "roul", A + F - 9) for i, (x, y) in enumerate(SAT)]
+zr = ZG + pw.gap + pw.plate_t + pw.boss_h + pw.face
+it += [(f"r_c{i}", cyl(7.0, zr, 0.5, x, y).cut(cyl(3.2, zr - 1, 3, x, y)), "roul", A + 9) for i, (x, y) in enumerate(SAT)]
 fl = [((ROT[0][0], ROT[0][1], z0 + 3 + A + 8), (ROT[0][0], ROT[0][1], z0 + 3 + A + 1)),
       ((SAT[0][0], SAT[0][1], zf + A + F - 12), (SAT[0][0], SAT[0][1], zf + A + F - 1))]
 lb = [("4x M2,5x5 dans le rotor\n(vis du moteur)", (34, -30, z0 + A + 20), "metal"),
-      ("3x M3x16 fraisées par-dessous\nvissées dans le porte-satellites", (-58, 10, zf + A + F - 30), "rouge"),
-      ("porte-satellites + pignon", (36, 30, 96 + A), "porte")]
+      ("3x M3x16 tête bombée + rondelle\nvissées dans le porte-satellites", (-58, 10, zf + A + F - 30), "rouge"),
+      ("porte-satellites + pignon", (36, 30, 96 + A), "porte"),
+      ("3 rondelles M3 sur les satellites", (40, -20, zr + A + 16), "metal")]
 vues.append(("2. Adaptateur sur le 2804, cage des satellites", rendu(it, fl, lb, "/tmp/v2_2.png", (0, 150)),
              "• Adaptateur : 4× M2,5×5 dans le rotor du 2804.\n"
-             "• Satellites (2× 623ZZ chacun) entre flasque et porte-satellites :\n  3× M3×16 fraisées par-dessous, taraudées dans le plastique."))
+             "• Satellites (2× 623ZZ chacun) entre flasque et porte-satellites :\n  3× M3×16 tête bombée + rondelle M3 par-dessous, taraudées dans le plastique.\n• 1 rondelle M3 (Ø7 × 0,5) sur chaque satellite, sous le porte-satellites."))
 
 # 3 : tirants + vis du pignon
 T = 34.0
 it = pieces(BAS + ["adaptateur", "embase", "couronne", "solaire", "flasque", "satellite_0", "satellite_1", "satellite_2",
                    "porte_sat_pignon", "corps", "cremaillere_A", "cremaillere_B", "couvercle", "roulement_623"])
 it += [(f"ins_e{i}", insert(x, y, ZG - 5.0), "insert", 0) for i, (x, y) in enumerate(v.TIES)]
-it += [(f"v_t{i}", vis(x, y, ZL + v.LID, 45), "bleu", T) for i, (x, y) in enumerate(v.TIES)]
+it += [(f"v_t{i}", vis(x, y, ZL + v.LID - 0.35, 40, tete="bombee"), "bleu", T) for i, (x, y) in enumerate(v.TIES)]
 it += [("v_p", vis(0, 0, ZL + 7.5, 16), "rouge", T)]
 fl = [((x, y, ZL + v.LID + T - 6), (x, y, ZL + v.LID + 1)) for x, y in v.TIES[2:]] + [((0, 0, ZL + T - 10), (0, 0, ZL + 9))]
-lb = [("4x M3x45 (tirants)\njusque dans les inserts de l'embase", (-46, -34, ZL + T + 10), "bleu"),
+lb = [("4x M3x40 tête bombée (tirants)\njusque dans les inserts de l'embase", (-46, -34, ZL + T + 10), "bleu"),
       ("1x M3x16 CHC a travers le 623\nvissée dans le pignon", (34, 34, ZL + T + 24), "rouge")]
 vues.append(("3. Tirants et vis du pignon", rendu(it, fl, lb, "/tmp/v2_3.png", (0, 150)),
-             "• 4× M3×45 par le dessus : couvercle → corps → couronne → inserts de l'embase.\n"
+             "• 4× M3×40 tête bombée par le dessus (têtes noyées) : couvercle → corps → couronne → inserts de l'embase.\n"
              "• Serrer en croix, petit à petit. Vis du pignon : juste au contact."))
 
 # 4 : doigts + patins
 D = 26.0
 it = pieces(BAS + ["adaptateur", "embase", "couronne", "corps", "cremaillere_A", "cremaillere_B", "couvercle", "roulement_623", "vis_623"])
 it += pieces(["doigt_A", "doigt_B"], D) + pieces(["patin_A", "patin_B"], D)
-it += [(f"t{i}", vis(x, y, ZL + v.LID, 45), "bleu", 0) for i, (x, y) in enumerate(v.TIES)]
+it += [(f"t{i}", vis(x, y, ZL + v.LID - 0.35, 40, tete="bombee"), "bleu", 0) for i, (x, y) in enumerate(v.TIES)]
 yc = (v.Y_IN + 0.9 + v.Y_OUT) / 2
 for sgn in (1, -1):
     for dx in (3.5, 10.5):

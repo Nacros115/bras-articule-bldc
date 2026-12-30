@@ -15,11 +15,11 @@ sys.path.insert(0, os.path.join(ICI, "..", "..", "..", "cad"))
 import cadquery as cq
 import gripper as g1
 import gearbox as gb
-from gears import cyl, polar, gear_solid
+from gears import cyl, polar, gear_solid, gear_points
 from gripper import box, pw, mo, g
 
 ZS = g1.Z_ADAPT1 + 1.0            # dessus du socle
-EMB = 8.0                         # epaisseur de l'embase
+EMB = 6.0                         # epaisseur de l'embase (6 mm : tetes bombees noyees)
 ZG = ZS + EMB                     # z = 0 du reducteur (bas de la couronne)
 EXTRA = ZG - (g1.Z_ROTOR + 6.5 + pw.gap)   # rehausse de l'adaptateur par rapport au poignet
 RING_H = gb.ring_height(pw, 1)    # 17
@@ -38,14 +38,33 @@ BX, BY = 38.0, 21.5               # demi-dimensions du corps
 S_MIN, S_MAX = 0.5, 30.0
 X_TOW = (-18.0, -4.0)             # tour de la cremaillere, par rapport a la face du patin
 TAIL = 45.0
+BETA = 25.0                       # angle d'helice des chevrons (pignon + cremailleres)
 X_STOP = 37.5                    # au-dela, plus de creux : butee mecanique vers 65 mm d'ouverture
 T_FIN = 6.5
+
+
+VB_D, VB_H = 5.7, 1.65           # vis M3 a tete bombee (ISO 7380)
+LAMAGE = 2.0                      # profondeur des lamages pour ces tetes
+L_TIRANT = 40.0                   # 4 x M3x40 tete bombee
 
 
 def csk(x, y, z_top, d=3.4, D=6.6):
     h = (D - d) / 2
     return cyl(d, z_top - 30, 31, x, y).union(cq.Workplane("XY").add(
         cq.Solid.makeCone(d / 2, D / 2, h, cq.Vector(x, y, z_top - h - 0.2), cq.Vector(0, 0, 1)))).union(cyl(D, z_top - 0.2, 1.2, x, y))
+
+
+Z_CHEV = ZC + (CH_H - 0.5) / 2   # hauteur de la pointe des chevrons (milieu du pignon)
+
+
+def pignon_chevron(z0, h, rot):
+    """Pignon a chevrons (herringbone) : deux moities helicoidales opposees, pointe a mi-hauteur.
+    `rot` = angle d'une dent a la pointe ; plus on s'eloigne de la pointe, plus la dent tourne (sens trigo)."""
+    tw = math.degrees(math.tan(math.radians(BETA)) * (h / 2) / RP)
+    pts = lambda r: gear_points(ZP, MP, alpha_deg=pw.alpha, backlash=0.15, rot=r)
+    bas = cq.Workplane("XY").workplane(offset=z0).polyline(pts(rot + math.radians(tw))).close().twistExtrude(h / 2, -tw)
+    haut = cq.Workplane("XY").workplane(offset=z0 + h / 2).polyline(pts(rot)).close().twistExtrude(h / 2, tw)
+    return bas.union(haut)
 
 
 def adapter():
@@ -59,11 +78,11 @@ def adapter():
 
 
 def base():
-    """Embase : 4 x M3x10 fraisees dans les inserts du socle ; 4 inserts M3 pour les tirants."""
+    """Embase : 4 x M3x8 tete bombee dans les inserts du socle ; 4 inserts M3 pour les tirants."""
     b = cyl(pw.ring_od, ZS, EMB).cut(cyl(26.0, ZS - 1, EMB + 2))
-    b = b.cut(cyl(35.5, ZG - 1.0, 2.0))                     # degagement des tetes de vis des satellites
+    b = b.cut(cyl(35.5, ZG - 2.2, 3.2))                     # degagement des tetes bombees des vis des satellites (tournent)
     for x, y in polar(g1.R_FORK, 4, 0):
-        b = b.cut(csk(x, y, ZG - 3.0)).cut(cyl(6.6, ZG - 3.01, 5, x, y))   # tete noyee : 5 mm de matiere sous la tete
+        b = b.cut(cyl(3.4, ZS - 1, EMB + 2, x, y)).cut(cyl(6.2, ZG - LAMAGE, LAMAGE + 1, x, y))   # tete noyee sous la couronne
     for x, y in TIES:
         b = b.cut(cyl(4.0, ZS - 1, EMB + 2, x, y))
     return b
@@ -76,11 +95,10 @@ def ring():
 def carrier(s=S_MIN):
     """Porte-satellites de sortie + pignon des cremailleres (une seule piece), suspendu a un 623ZZ dans le couvercle."""
     z = pw.gap + pw.plate_t + pw.boss_h + pw.face + pw.boss_h
-    b = gb._carrier_disc(pw).translate((0, 0, ZG + z))
+    b = cyl(pw.carrier_d, ZG + z, pw.carrier_t)          # dessous plat (imprimable sans support) : bossages remplaces par 3 rondelles M3 0,5 mm
     zt = ZG + z + pw.carrier_t
     b = b.union(cyl(20.0, zt, ZC - zt))                # moyeu : palier lisse dans le fond du corps
-    b = b.union(gear_solid(ZP, MP, CH_H - 0.5, z0=ZC, alpha_deg=pw.alpha, backlash=0.15,
-                           rot=math.pi / 2 - (-(s - S_MIN)) / RP))
+    b = b.union(pignon_chevron(ZC, CH_H - 0.5, math.pi / 2 - (-(s - S_MIN)) / RP))
     b = b.union(cyl(5.0, ZL - 0.5, 0.5 + 1.5))               # portee sous la bague interieure du 623
     for x, y in polar(gb.center_dist(pw), pw.n_planets):
         b = b.cut(cyl(2.5, ZG + z - 1, pw.carrier_t + 2, x, y))
@@ -104,7 +122,7 @@ def lid():
     sl = box(-60, -S_MIN + X_TOW[1] + 0.4, Y_IN + 0.6, Y_OUT + 0.3, ZL - 1, ZL + LID + 1)
     b = b.cut(sl).cut(sl.rotate((0, 0, 0), (0, 0, 1), 180))
     for x, y in TIES:
-        b = b.cut(cyl(3.4, ZL - 1, LID + 2, x, y))
+        b = b.cut(cyl(3.4, ZL - 1, LID + 2, x, y)).cut(cyl(6.2, ZL + LID - LAMAGE, LAMAGE + 1, x, y))   # tetes bombees noyees
     for sx in (1, -1):                                       # 2 pontets pour colliers (cables des capteurs)
         x0 = 20.0 if sx > 0 else -26.0
         y0 = BY if sx > 0 else -BY - 4.5
@@ -123,12 +141,16 @@ def rack_A(s):
     yp = RP + 0.05
     ht, hr = p_ / 4 - m * math.tan(a) - bl / 2, p_ / 4 + 1.25 * m * math.tan(a) - bl / 2
     gap0 = -(s - S_MIN)                                      # creux en face de la dent du pignon
+    tb = math.tan(math.radians(BETA))
+    dec = lambda z: -tb * abs(z - Z_CHEV)                    # chevron : decalage de la dent suivant la hauteur
     for k in range(-3, 16):
         t = gap0 + (k + 0.5) * p_
-        if t - hr < x0 or t + hr > -s + X_STOP: continue
+        if t - hr + min(dec(z0), dec(z1)) < x0 or t + hr > -s + X_STOP: continue
         yr = yp + 1.25 * m
-        b = b.union(cq.Workplane("XY").workplane(offset=z0).polyline(
-            [(t - hr, yr + 0.1), (t - hr, yr), (t - ht, yp - m), (t + ht, yp - m), (t + hr, yr), (t + hr, yr + 0.1)]).close().extrude(z1 - z0))
+        prof = lambda d: [(t + d - hr, yr + 0.1), (t + d - hr, yr), (t + d - ht, yp - m), (t + d + ht, yp - m), (t + d + hr, yr), (t + d + hr, yr + 0.1)]
+        b = b.union(cq.Workplane("XY").workplane(offset=z0).polyline(prof(dec(z0))).close()
+                    .workplane(offset=Z_CHEV - z0).polyline(prof(0.0)).close()
+                    .workplane(offset=z1 - Z_CHEV).polyline(prof(dec(z1))).close().loft(ruled=True))
     b = b.union(box(-s + X_STOP, x1, RP - MP + 0.05, Y_IN + 0.1, z0, z1))     # butee d'ouverture : zone sans creux
     tw = box(-s + X_TOW[0], -s + X_TOW[1], Y_IN + 0.9, Y_OUT, z0, ZF + 2.0)      # tour : depasse de 2 mm dans le pied
     b = b.union(tw)
@@ -159,11 +181,8 @@ def finger_A(s):
         f = f.cut(cq.Workplane("YZ").workplane(offset=xi - 6.0).center(0, pz + dz).circle(0.8).extrude(7))
     zs = pz - g.film_h / 2 - 1.5
     f = f.cut(box(xo - 30, xi + 1, -6.5, 6.5, zs - 0.8, zs + 0.8))                 # queue du film
-    zb0, zb1 = pz - g.adapter_h / 2, pz + g.adapter_h / 2
-    fr = box(xo - 5.0, xo, -g.adapter_w / 2 - 1.6, g.adapter_w / 2 + 1.6, zb0 - 1.6, zb1 + 1.6)
-    fr = fr.cut(box(xo - 6, xo + 1, -g.adapter_w / 2, g.adapter_w / 2, zb0, zb1))
-    fr = fr.cut(box(xo - 6, xo + 1, -6.5, 6.5, zb0 - 3, zb0 + 1)).cut(box(xo - 6, xo + 1, -4, 4, zb1 - 1, zb1 + 3))
-    return f.union(fr)
+    fr, rel = g1.cadre_carte(xo, -1, pz)                         # carte adaptatrice tenue par 4 clips
+    return f.cut(rel).union(fr)
 
 
 def pad_A(s):
@@ -197,7 +216,14 @@ def parts(s=10.0):
     for n, f in (("cremaillere", rack_A), ("doigt", finger_A), ("patin", pad_A)):
         b = f(s); R += [(n + "_A", b, n), (n + "_B", rot(b), n)]
     for i, (x, y) in enumerate(TIES):
-        R.append((f"tirant_{i}", cyl(3.0, ZL + LID - 45.0, 45.0, x, y).union(cyl(5.5, ZL + LID, 3.0, x, y)), "lightgray"))
+        zt = ZL + LID - LAMAGE
+        R.append((f"tirant_{i}", cyl(3.0, zt - L_TIRANT, L_TIRANT, x, y).union(cyl(VB_D, zt, VB_H, x, y)), "lightgray"))
+    zf = ZG + pw.gap + 0.1 - 0.5     # M3x16 tete bombee + rondelle M3 (O7 x 0,5) posee dans le fraisage O7,2 de la flasque
+    zr = ZG + pw.gap + pw.plate_t + pw.boss_h + pw.face
+    for i, (x, y) in enumerate(polar(gb.center_dist(pw), pw.n_planets)):
+        R.append((f"vis_sat_{i}", cyl(VB_D, zf - VB_H, VB_H, x, y).union(cyl(3.0, zf, 16.0, x, y)), "lightgray"))
+        R.append((f"rondelle_vis_{i}", cyl(7.0, zf, 0.5, x, y).cut(cyl(3.2, zf - 1, 3, x, y)), "lightgray"))
+        R.append((f"rondelle_{i}", cyl(7.0, zr, 0.5, x, y).cut(cyl(3.2, zr - 1, 3, x, y)), "lightgray"))
     return R
 
 
@@ -217,6 +243,8 @@ if __name__ == "__main__":
     ok = True
     vol = lambda w: sum(o.Volume() for o in w.vals())
     permis = {frozenset(x) for x in (("porte_sat_pignon", "vis_623"),)}
+    permis |= {frozenset((f"vis_sat_{i}", n)) for i in range(3) for n in ("porte_sat_pignon", "flasque", f"satellite_{i}", f"rondelle_{i}", f"rondelle_vis_{i}")}
+    permis |= {frozenset((f"rondelle_vis_{i}", "flasque")) for i in range(3)}
     for s in (S_MIN, 1.3, 8.0, 15.0, 22.7, S_MAX):
         L = parts(s)
         for i in range(len(L)):
