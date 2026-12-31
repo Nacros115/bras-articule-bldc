@@ -1042,6 +1042,16 @@ au début : deux phases étaient inversées dans le câblage, corrigé.
 Prochaines étapes : poser les inserts, raccorder les 3 AS5048A (`test_as5048a_pwm`) puis passer en `MODE C`,
 et redescendre `TENSION_BLDC` (commande `U`).
 
+## Dernière mise à jour : essai de prise d'objet, les câbles gênent (31/12)
+
+Vidéo : [essai de prise d'un objet](docs/videos/essai_prise_objet_cables.mp4).
+
+Le problème, ce sont les câbles : ils gênent certains mouvements, et pour l'instant je ne peux pas faire mieux. Prendre un
+objet est donc compliqué : il faut tenir le socle du bras d'une main et manœuvrer le robot avec l'appli de l'autre.
+
+Piste pour la suite : une carte dans le poignet qui pilote les 3 moteurs brushless et lit les encodeurs et les capteurs
+tactiles, reliée au reste par un bus CAN à 4 fils (12 V, GND, CAN H, CAN L) au lieu d'une vingtaine de fils.
+
 ## Pince v2 montée sur le bras, capteurs en place (31/12)
 
 ![Bras avec la pince v2, piloté par l'appli](docs/img/bras_pince_v2.jpg)
