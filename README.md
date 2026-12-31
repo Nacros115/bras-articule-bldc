@@ -1080,6 +1080,22 @@ Imprimée et en cours de montage : photos, vidéo, retour d'expérience et tutor
 
 ![Réducteur à chevrons monté sur le poignet](experimental/amelioration_1/photos/pince_v2_reducteur_graisse.jpg)
 
+## Timelapses d'impression 3D des pièces
+
+Pièces imprimées en PETG. L'arrière-plan est flouté sur certaines vidéos.
+
+| Pièce | Vidéo |
+|---|---|
+| Base du bras (2e partie) | [`base_PETG_3h26m_2ieme_partie.mp4`](docs/videos/impression_3d/base_PETG_3h26m_2ieme_partie.mp4) |
+| Bras (début de l'impression) | [`bras_PETG_3h19m.mp4`](docs/videos/impression_3d/bras_PETG_3h19m.mp4) |
+| Couronne 2 étages (3e partie) | [`couronne_2etages_PETG_3h28m-3iem_partie.mp4`](docs/videos/impression_3d/couronne_2etages_PETG_3h28m-3iem_partie.mp4) |
+| Solaire d'entrée du poignet (plateau 1) | [`solaire_entree_poignet_plate01_PETG_0.24_7h1m.mp4`](docs/videos/impression_3d/solaire_entree_poignet_plate01_PETG_0.24_7h1m.mp4) |
+| Entretoise du carter 5010, 7 mm | [`entretoise_carter_5010_7mm_PETG_4h52m.mp4`](docs/videos/impression_3d/entretoise_carter_5010_7mm_PETG_4h52m.mp4) |
+| Adaptateur rotor 2805, rehausse 8,8 mm | [`adaptateur_rotor_2805_rehausse_8.8mm_PETG_4h59m.mp4`](docs/videos/impression_3d/adaptateur_rotor_2805_rehausse_8.8mm_PETG_4h59m.mp4) |
+| Support encodeur 2804 | [`support_encodeur_2804_PETG_2h7m.mp4`](docs/videos/impression_3d/support_encodeur_2804_PETG_2h7m.mp4) |
+| Platine électronique (plateau 1) | [`platine_electronique_plate01_PETG_0.24_1h30m.mp4`](docs/videos/impression_3d/platine_electronique_plate01_PETG_0.24_1h30m.mp4) |
+| AC2, corps | [`AC2_corps_PETG_2h34m.mp4`](docs/videos/impression_3d/AC2_corps_PETG_2h34m.mp4) |
+
 ## FlyCat 5010, ESC PULPY G40A et banc de test boucle fermée
 
 **Les FlyCat 5010 ne sont plus utilisés** : il ne reste plus de moteur 5010 ni d'ESC assez puissant pour les piloter,
