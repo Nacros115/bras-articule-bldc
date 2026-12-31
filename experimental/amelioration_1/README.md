@@ -143,7 +143,8 @@ Ce qu'on a appris :
 - Avec le premier jeu (0,3 mm par engrènement), les 2 moitiés de couronne restaient **écartées** (photo en bas à droite) :
   trop juste en FDM pour des hélices. Jeu porté à **0,6 mm** et dégagement de 0,4 mm au joint ; solaire, satellites et
   couronnes à réimprimer. Ne pas fermer l'écart en serrant les tirants : ça bloque le réducteur.
-- Prochaines étapes : réimpression du réducteur, crémaillères, doigts avec capteurs, puis premiers essais moteur.
+- 31/12 : pince montée sur le bras, encodeurs de la boucle fermée et capteurs tactiles fonctionnels ([vidéos](../../README.md#pince-v2-montée-sur-le-bras-capteurs-en-place-3112)).
+  Les nouveaux patins TPU n'ont pas pu être imprimés, faute de temps.
 
 ## 4. Firmware
 

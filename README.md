@@ -1042,6 +1042,23 @@ au début : deux phases étaient inversées dans le câblage, corrigé.
 Prochaines étapes : poser les inserts, raccorder les 3 AS5048A (`test_as5048a_pwm`) puis passer en `MODE C`,
 et redescendre `TENSION_BLDC` (commande `U`).
 
+## Pince v2 montée sur le bras, capteurs en place (31/12)
+
+![Bras avec la pince v2, piloté par l'appli](docs/img/bras_pince_v2.jpg)
+
+- La pince v2 (crémaillères, réducteur à chevrons) est montée sur le poignet et pilotée par l'appli Processing.
+- **Tous les capteurs de la boucle fermée fonctionnent** : les 3 AS5048A (pince, J4, J5) renvoient leur angle.
+- **Les 2 capteurs tactiles fonctionnent** : les cartes de pression des deux doigts s'affichent dans l'appli.
+- Les **nouveaux patins en TPU** de la pince v2 n'ont pas pu être imprimés, faute de temps : les films des capteurs sont
+  montés, les patins viendront ensuite.
+- Le câblage vers le poignet reste lourd (une vingtaine de fils) : piste suivante, une carte dans le poignet reliée par
+  un bus CAN à 4 fils.
+
+Vidéos :
+- [le bras et la pince v2 pilotés depuis l'appli](docs/videos/bras_pince_v2_pilote_par_appli.mp4) ;
+- [capteurs tactiles et encodeurs dans l'appli](docs/videos/capteurs_tactiles_et_encodeurs_appli.mp4) ;
+- [montage du film du capteur tactile dans le doigt](docs/videos/pince_v2_montage_capteur_tactile.mp4).
+
 ## Pince v2 à crémaillères : premier montage (30/12)
 
 Pince parallèle à crémaillères, réducteur planétaire et pignon à chevrons, capteurs tactiles clipsés dans les doigts.
@@ -1172,6 +1189,9 @@ Vérifié :
 - le firmware en simulation PC : calibration, suivi, cinématique, butées, défaut de suivi, pince et capteurs simulés.
 
 Vérifié sur le vrai bras (29/12, boucle ouverte) : le firmware Arduino complet, l'appli Processing, les 3 pas-à-pas et les 3 BLDC.
+
+Vérifié sur le vrai bras (31/12, pince v2 montée) : les **3 encodeurs AS5048A de la boucle fermée** (pince, J4, J5) et les
+**2 capteurs tactiles** (doigt 1 sur Serial1, doigt 2 sur l'UART logicielle) remontent leurs mesures dans l'appli.
 
 Pas vérifié :
 - la boucle fermée avec les AS5048A, le 2e capteur tactile (UART logicielle) et la version FSP ;
