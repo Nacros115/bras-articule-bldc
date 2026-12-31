@@ -1046,6 +1046,9 @@ et redescendre `TENSION_BLDC` (commande `U`).
 
 Vidéo : [essai de prise d'un objet](docs/videos/essai_prise_objet_cables.mp4).
 
+Vidéo : [le bras piloté depuis l'appli pour prendre une pièce](docs/videos/bras_prise_de_piece.mp4)
+(vidéo montée, coupée aux moments où j'interviens à la main).
+
 Le problème, ce sont les câbles : ils gênent certains mouvements, et pour l'instant je ne peux pas faire mieux. Prendre un
 objet est donc compliqué : il faut tenir le socle du bras d'une main et manœuvrer le robot avec l'appli de l'autre.
 
